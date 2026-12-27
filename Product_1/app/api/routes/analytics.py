@@ -1,25 +1,34 @@
-"""Executive analytics overview, audit log viewer, and read-only reviewed outcomes endpoints."""
+"""Executive analytics, SLA, activity feed, methodology, and audit log endpoints."""
+
+from __future__ import annotations
 
 import json
-from collections import Counter
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import CurrentUser, require_admin, require_any_user
 from app.database.connection import get_db
 from app.models.audit import AuditLog
-from app.models.customer import Customer
-from app.models.device import Device
-from app.models.ingestion import IngestionRun, QuarantineRecord
-from app.models.investigation import Investigation
-from app.models.login_event import LoginEvent
 from app.models.reviewed_outcome import ReviewedOutcome
-from app.models.risk_snapshot import RiskSnapshot
-from app.models.transaction import Transaction
-from app.services.normalization_service import normalize_timestamp_utc
+from app.schemas.analytics import (
+    ActivityFeedResponse,
+    InvestigationAnalyticsResponse,
+    RiskDistributionResponse,
+    RiskReasonsResponse,
+    SlaAnalyticsResponse,
+)
+from app.services.analytics_service import (
+    get_activity_feed,
+    get_executive_overview,
+    get_investigation_analytics,
+    get_live_methodology_payload,
+    get_risk_distribution_analytics,
+    get_risk_reasons_analytics,
+    get_sla_analytics,
+)
 
 router = APIRouter(tags=["Analytics & Audit"])
 
@@ -30,155 +39,102 @@ def analytics_overview(
     current_user: CurrentUser = Depends(require_any_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    total_customers = db.scalar(select(func.count()).select_from(Customer)) or 0
-    total_devices = db.scalar(select(func.count()).select_from(Device)) or 0
-    total_logins = db.scalar(select(func.count()).select_from(LoginEvent)) or 0
-    total_txns = db.scalar(select(func.count()).select_from(Transaction)) or 0
-    total_quarantine = db.scalar(select(func.count()).select_from(QuarantineRecord)) or 0
-    total_runs = db.scalar(select(func.count()).select_from(IngestionRun)) or 0
+    return get_executive_overview(db, as_of=as_of, actor=current_user.username, actor_role=current_user.role)
 
-    available_cutoffs = sorted(db.execute(select(RiskSnapshot.as_of).distinct()).scalars().all())
-    if as_of:
-        target_as_of = normalize_timestamp_utc(as_of)
-    elif available_cutoffs:
-        target_as_of = available_cutoffs[-1]
-    else:
-        target_as_of = None
 
-    cat_counts = {"low": 0, "medium": 0, "high": 0, "critical": 0}
-    obs_counts: dict[str, int] = {}
-    customers_assessed = 0
-    latest_scored_at = None
-    reason_counter: Counter[str] = Counter()
+@router.get("/analytics/risk-distribution", response_model=RiskDistributionResponse)
+def analytics_risk_distribution(
+    as_of: Optional[str] = Query(default=None),
+    category: Optional[str] = Query(default=None),
+    assessment_status: Optional[str] = Query(default=None),
+    reason_code: Optional[str] = Query(default=None),
+    current_user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    return get_risk_distribution_analytics(
+        db,
+        as_of=as_of,
+        category=category,
+        assessment_status=assessment_status,
+        reason_code=reason_code,
+        actor=current_user.username,
+        actor_role=current_user.role,
+    )
 
-    if target_as_of:
-        raw_snaps = db.execute(
-            select(RiskSnapshot)
-            .where(RiskSnapshot.as_of == target_as_of)
-            .order_by(RiskSnapshot.id.asc())
-        ).scalars().all()
-        # Deduplicate revisions so forced recomputes never double-count a customer
-        latest_by_cust: dict[str, RiskSnapshot] = {}
-        for rs in raw_snaps:
-            latest_by_cust[rs.customer_id] = rs
-        snaps = list(latest_by_cust.values())
-        customers_assessed = len(snaps)
-        for s in snaps:
-            cat_counts[s.category] = cat_counts.get(s.category, 0) + 1
-            obs_counts[s.observation_status] = obs_counts.get(s.observation_status, 0) + 1
-            if latest_scored_at is None or s.computed_at > latest_scored_at:
-                latest_scored_at = s.computed_at
-            for r in s.reasons:
-                reason_counter[r.reason_code] += 1
 
-    inv_status_counts: dict[str, int] = {}
-    for st, cnt in db.execute(select(Investigation.status, func.count()).group_by(Investigation.status)).all():
-        inv_status_counts[st] = int(cnt)
-    open_investigations = inv_status_counts.get("open", 0) + inv_status_counts.get("under_review", 0)
+@router.get("/analytics/risk-reasons", response_model=RiskReasonsResponse)
+def analytics_risk_reasons(
+    as_of: Optional[str] = Query(default=None),
+    category: Optional[str] = Query(default=None),
+    assessment_status: Optional[str] = Query(default=None),
+    reason_code: Optional[str] = Query(default=None),
+    _user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    return get_risk_reasons_analytics(
+        db,
+        as_of=as_of,
+        category=category,
+        assessment_status=assessment_status,
+        reason_code=reason_code,
+    )
 
-    # Daily event activity (transactions + logins)
-    tx_daily = {
-        day: int(cnt)
-        for day, cnt in db.execute(
-            select(func.substr(Transaction.transaction_timestamp, 1, 10), func.count())
-            .group_by(func.substr(Transaction.transaction_timestamp, 1, 10))
-            .order_by(func.substr(Transaction.transaction_timestamp, 1, 10))
-        ).all()
-    }
-    login_daily = {
-        day: int(cnt)
-        for day, cnt in db.execute(
-            select(func.substr(LoginEvent.event_timestamp, 1, 10), func.count())
-            .group_by(func.substr(LoginEvent.event_timestamp, 1, 10))
-            .order_by(func.substr(LoginEvent.event_timestamp, 1, 10))
-        ).all()
-    }
-    all_days = sorted(set(tx_daily) | set(login_daily))
-    daily_activity = [
-        {"date": d, "logins": login_daily.get(d, 0), "transactions": tx_daily.get(d, 0)}
-        for d in all_days
-    ]
 
-    latest_run = db.execute(
-        select(IngestionRun).order_by(IngestionRun.started_at.desc(), IngestionRun.run_id.desc()).limit(1)
-    ).scalar_one_or_none()
+@router.get("/analytics/investigations", response_model=InvestigationAnalyticsResponse)
+def analytics_investigations(
+    status: Optional[str] = Query(default=None),
+    assigned_to: Optional[str] = Query(default=None),
+    date_from: Optional[str] = Query(default=None),
+    date_to: Optional[str] = Query(default=None),
+    current_user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    return get_investigation_analytics(
+        db,
+        status=status,
+        assigned_to=assigned_to,
+        date_from=date_from,
+        date_to=date_to,
+        actor=current_user.username,
+        actor_role=current_user.role,
+    )
 
-    # Recent audit events visible to admins (non-admins see summary only)
-    recent_audit: list[dict[str, Any]] = []
-    if current_user.role == "admin":
-        a_rows = db.execute(
-            select(AuditLog).order_by(AuditLog.id.desc()).limit(10)
-        ).scalars().all()
-        recent_audit = [
-            {
-                "id": a.id,
-                "action": a.action,
-                "actor": a.actor,
-                "actor_role": a.actor_role,
-                "entity_type": a.entity_type,
-                "entity_id": a.entity_id,
-                "status": a.status,
-                "created_at": a.created_at,
-            }
-            for a in a_rows
-        ]
 
-    # Daily score progression across precomputed cutoffs
-    risk_trend = []
-    for cutoff in available_cutoffs:
-        c_rows = db.execute(
-            select(RiskSnapshot.category, func.count())
-            .where(RiskSnapshot.as_of == cutoff)
-            .group_by(RiskSnapshot.category)
-        ).all()
-        cm = {k: int(v) for k, v in c_rows}
-        risk_trend.append(
-            {
-                "as_of": cutoff,
-                "low": cm.get("low", 0),
-                "medium": cm.get("medium", 0),
-                "high": cm.get("high", 0),
-                "critical": cm.get("critical", 0),
-            }
-        )
+@router.get("/analytics/sla", response_model=SlaAnalyticsResponse)
+def analytics_sla(
+    status: Optional[str] = Query(default=None),
+    assigned_to: Optional[str] = Query(default=None),
+    date_from: Optional[str] = Query(default=None),
+    date_to: Optional[str] = Query(default=None),
+    current_user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    return get_sla_analytics(
+        db,
+        status=status,
+        assigned_to=assigned_to,
+        date_from=date_from,
+        date_to=date_to,
+        actor=current_user.username,
+        actor_role=current_user.role,
+    )
 
-    return {
-        "as_of": target_as_of,
-        "available_as_of_cutoffs": available_cutoffs,
-        "data_ready": total_customers > 0,
-        "scoring_ready": customers_assessed > 0,
-        "kpis": {
-            "total_customers": total_customers,
-            "customers_assessed": customers_assessed,
-            "high_priority": cat_counts.get("high", 0),
-            "critical_priority": cat_counts.get("critical", 0),
-            "open_investigations": open_investigations,
-            "total_ingestion_runs": total_runs,
-            "quarantined_records": total_quarantine,
-            "total_devices": total_devices,
-            "total_login_events": total_logins,
-            "total_transactions": total_txns,
-        },
-        "risk_distribution": cat_counts,
-        "observation_status_distribution": obs_counts,
-        "top_reason_codes": [{"reason_code": k, "count": v} for k, v in reason_counter.most_common()],
-        "investigation_status_counts": inv_status_counts,
-        "daily_activity": daily_activity,
-        "risk_trend": risk_trend,
-        "latest_scored_at": latest_scored_at,
-        "latest_ingestion_run": (
-            {
-                "run_id": latest_run.run_id,
-                "status": latest_run.status,
-                "started_at": latest_run.started_at,
-                "completed_at": latest_run.completed_at,
-                "summary": json.loads(latest_run.summary_json) if latest_run.summary_json else {},
-            }
-            if latest_run
-            else None
-        ),
-        "recent_audit_events": recent_audit,
-    }
+
+@router.get("/analytics/activity", response_model=ActivityFeedResponse)
+def analytics_activity(
+    limit: int = Query(default=20, ge=1, le=100),
+    current_user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    return get_activity_feed(db, limit=limit, actor=current_user.username, actor_role=current_user.role)
+
+
+@router.get("/analytics/methodology")
+def analytics_methodology(
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Public live methodology enriched with persisted Isolation Forest metadata."""
+    return get_live_methodology_payload(db)
 
 
 @router.get("/audit-logs")

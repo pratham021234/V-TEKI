@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from app.ui import cases, customer_detail, data_quality, investigation_history, methodology, model_comparison, queue
+from app.ui import analytics, cases, customer_detail, data_quality, investigation_history, methodology, model_comparison, queue
 from app.ui.api_client import ApiError, DEFAULT_API_BASE_URL, RiskRadarClient
 from app.ui.theme import CATEGORY_COLORS, inject_theme, kpi_card, page_header
 
@@ -84,6 +84,7 @@ def _render_sidebar() -> RiskRadarClient:
         st.divider()
         pages = [
             "Executive Overview",
+            "Risk Analytics",
             "Investigation Queue",
             "Customer Investigation",
             "Case Management",
@@ -136,92 +137,111 @@ def _render_overview(client: RiskRadarClient) -> None:
         st.info("Data is ingested, but risk scoring has not run yet. Trigger batch scoring from **Data Quality & Ingestion**.")
 
     kpis = data["kpis"]
-    r1, r2, r3, r4, r5, r6 = st.columns(6)
+    r1, r2, r3, r4 = st.columns(4)
     with r1:
-        kpi_card("Assessed", kpis["customers_assessed"], f"of {kpis['total_customers']} customers")
+        kpi_card("Total Customers", kpis["total_customers"], "Persisted accounts")
     with r2:
-        kpi_card("Critical", kpis["critical_priority"], "Score 80–100", accent=CATEGORY_COLORS["critical"])
+        kpi_card("Assessed Customers", kpis["customers_assessed"], f"Unassessed: {kpis.get('unassessed_customers', 0)}")
     with r3:
-        kpi_card("High Priority", kpis["high_priority"], "Score 60–79", accent=CATEGORY_COLORS["high"])
+        kpi_card("High Risk", kpis["high_priority"], "Score 60–79", accent=CATEGORY_COLORS["high"])
     with r4:
-        kpi_card("Open Cases", kpis["open_investigations"], "Open + under review", accent="#2563EB")
+        kpi_card("Critical Risk", kpis["critical_priority"], "Score 80–100", accent=CATEGORY_COLORS["critical"])
+
+    r5, r6, r7, r8 = st.columns(4)
     with r5:
-        kpi_card("Ingestion Runs", kpis["total_ingestion_runs"], "Tracked runs")
+        kpi_card("Open Cases", kpis["open_investigations"], "Active investigation cases", accent="#2563EB")
     with r6:
-        kpi_card("Quarantined", kpis["quarantined_records"], "Traceable invalid rows", accent="#D97706")
+        kpi_card("Overdue Cases", kpis.get("overdue_cases", 0), "Past calendar-hr SLA", accent="#DC2626")
+    with r7:
+        kpi_card("Pending Review", kpis.get("pending_review_cases", 0), "Awaiting QA review", accent="#7C3AED")
+    with r8:
+        kpi_card("Quarantined Rows", kpis["quarantined_records"], f"Runs: {kpis['total_ingestion_runs']}", accent="#D97706")
 
     st.markdown(
         '<div class="rr-disclaimer"><b>All metrics originate from live SQLite queries via FastAPI.</b> '
-        'Risk scores are deterministic investigation prioritization indices (0–100), not fraud probabilities.</div>',
+        'Unassessed customers are tracked separately from Low risk. Risk scores are prioritization indices (0–100), not fraud probabilities.</div>',
         unsafe_allow_html=True,
     )
 
-    c1, c2 = st.columns([1, 1.4])
+    c1, c2 = st.columns([1, 1.3])
     with c1:
         dist = data["risk_distribution"]
-        d_df = pd.DataFrame([{"Category": k.title(), "Count": dist.get(k, 0)} for k in ["critical", "high", "medium", "low"]])
+        band_keys = ["critical", "high", "medium", "low", "unassessed"]
+        d_df = pd.DataFrame([{"Category": k.title(), "Count": dist.get(k, 0)} for k in band_keys])
         fig_d = px.pie(
             d_df,
             names="Category",
             values="Count",
-            hole=0.55,
+            hole=0.52,
             color="Category",
             color_discrete_map={
                 "Critical": CATEGORY_COLORS["critical"],
                 "High": CATEGORY_COLORS["high"],
                 "Medium": CATEGORY_COLORS["medium"],
                 "Low": CATEGORY_COLORS["low"],
+                "Unassessed": "#94A3B8",
             },
-            title="Risk Priority Distribution",
+            title=f"Risk Distribution (Total Population = {int(d_df['Count'].sum())})",
             height=320,
         )
         fig_d.update_layout(margin=dict(l=10, r=10, t=40, b=10), paper_bgcolor="white")
         st.plotly_chart(fig_d, use_container_width=True)
 
     with c2:
+        cs_counts = data.get("investigation_status_counts", {})
+        ordered_cs = ["OPEN", "IN_PROGRESS", "PENDING_INFORMATION", "ESCALATED", "PENDING_REVIEW", "RESOLVED", "CLOSED"]
+        cs_df = pd.DataFrame([{"Status": s, "Cases": cs_counts.get(s, 0)} for s in ordered_cs])
+        fig_cs = px.bar(
+            cs_df,
+            x="Status",
+            y="Cases",
+            title="Investigation Case Status Distribution",
+            height=320,
+            color_discrete_sequence=["#1E3A8A"],
+        )
+        fig_cs.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+        st.plotly_chart(fig_cs, use_container_width=True)
+
+    # Operational Workload row
+    wl = data.get("workload_summary", {})
+    st.markdown("#### Operational Workload & SLA Snapshot")
+    w1, w2, w3, w4, w5 = st.columns(5)
+    w1.metric("Unassigned Active", wl.get("unassigned_active_cases", 0))
+    w2.metric("Overdue", wl.get("overdue_cases", 0))
+    w3.metric("Approaching SLA", wl.get("at_risk_cases", 0))
+    w4.metric("Avg Case Age (hrs)", f"{wl['avg_case_age_hours']:.1f}" if wl.get("avg_case_age_hours") is not None else "N/A")
+    w5.metric("Avg Resolution (hrs)", f"{wl['avg_resolution_hours']:.1f}" if wl.get("avg_resolution_hours") is not None else "N/A")
+    if wl.get("cases_by_assignee"):
+        st.dataframe(pd.DataFrame(wl["cases_by_assignee"]), use_container_width=True, hide_index=True)
+
+    c3, c4 = st.columns([1.4, 1])
+    with c3:
         trend = data.get("risk_trend", [])
-        if trend:
+        if trend and data.get("trend_sufficient", len(trend) >= 2):
             t_df = pd.DataFrame(trend)
             fig_tr = go.Figure()
-            for cat in ["low", "medium", "high", "critical"]:
+            colors_ext = {**CATEGORY_COLORS, "unassessed": "#94A3B8"}
+            for cat in ["low", "medium", "high", "critical", "unassessed"]:
                 fig_tr.add_trace(go.Scatter(
                     x=t_df["as_of"],
-                    y=t_df[cat],
+                    y=t_df[cat] if cat in t_df.columns else [0] * len(t_df),
                     mode="lines+markers",
                     stackgroup="one",
                     name=cat.title(),
-                    line=dict(color=CATEGORY_COLORS[cat]),
+                    line=dict(color=colors_ext[cat]),
                 ))
             fig_tr.update_layout(
-                title="Population Risk Trend Across Historical Cutoffs",
+                title="Deduplicated Risk-Assessment Snapshots Over Time",
                 xaxis_title="As-Of Cutoff (UTC)",
                 yaxis_title="Customers",
-                height=320,
+                height=300,
                 plot_bgcolor="white",
                 paper_bgcolor="white",
                 margin=dict(l=10, r=10, t=40, b=10),
             )
             st.plotly_chart(fig_tr, use_container_width=True)
         else:
-            st.info("Historical cutoffs will appear after batch scoring with history enabled.")
-
-    c3, c4 = st.columns([1.4, 1])
-    with c3:
-        daily = data.get("daily_activity", [])
-        if daily:
-            da_df = pd.DataFrame(daily)
-            fig_da = go.Figure()
-            fig_da.add_trace(go.Bar(x=da_df["date"], y=da_df["logins"], name="Logins", marker_color="#3B82F6"))
-            fig_da.add_trace(go.Bar(x=da_df["date"], y=da_df["transactions"], name="Transactions", marker_color="#0F172A"))
-            fig_da.update_layout(
-                barmode="group",
-                title="Daily Normalized Activity Volume",
-                height=290,
-                plot_bgcolor="white",
-                paper_bgcolor="white",
-                margin=dict(l=10, r=10, t=40, b=10),
-            )
-            st.plotly_chart(fig_da, use_container_width=True)
+            st.info(data.get("trend_note") or "Historical cutoffs will appear after batch scoring with history enabled.")
 
     with c4:
         reasons = data.get("top_reason_codes", [])
@@ -232,13 +252,13 @@ def _render_overview(client: RiskRadarClient) -> None:
                 x="count",
                 y="reason_code",
                 orientation="h",
-                title="Triggered Reason Codes",
-                height=290,
-                color_discrete_sequence=["#1E3A8A"],
+                title="Triggered Reason Codes (Latest Cutoff)",
+                height=300,
+                color_discrete_sequence=["#0F766E"],
             )
             fig_rc.update_layout(
                 yaxis={"categoryorder": "total ascending", "title": ""},
-                xaxis_title="Customers Triggered",
+                xaxis_title="Affected Customers",
                 plot_bgcolor="white",
                 paper_bgcolor="white",
                 margin=dict(l=10, r=10, t=40, b=10),
@@ -247,35 +267,40 @@ def _render_overview(client: RiskRadarClient) -> None:
         else:
             st.info("No risk reasons triggered at this cutoff.")
 
-    # Latest run & audit snapshot
     b1, b2 = st.columns(2)
     with b1:
-        st.markdown("#### Latest Ingestion Run")
-        lr = data.get("latest_ingestion_run")
-        if lr:
-            s = lr.get("summary", {})
+        st.markdown("#### Data Quality & Ingestion Summary")
+        dq = data.get("data_quality_summary", {})
+        if dq.get("latest_run_id"):
             st.markdown(
                 f'<div class="rr-card">'
-                f'<b>{lr["run_id"]}</b> · Status: <b>{lr["status"].upper()}</b> · '
-                f'Started: <code>{lr["started_at"]}</code><br/>'
-                f'Inserted: <b>{s.get("total_inserted", 0)}</b> · '
-                f'Duplicates skipped: <b>{s.get("duplicates_skipped", 0)}</b> · '
-                f'Quarantined: <b>{s.get("quarantined_records", 0)}</b>'
+                f'<b>{dq["latest_run_id"]}</b> · Status: <b>{str(dq["latest_status"]).upper()}</b><br/>'
+                f'Received: <b>{dq.get("records_received", 0)}</b> · '
+                f'Inserted: <b>{dq.get("records_inserted", 0)}</b> · '
+                f'Normalized: <b>{dq.get("records_normalized", 0)}</b><br/>'
+                f'Duplicates skipped: <b>{dq.get("duplicates_skipped", 0)}</b> · '
+                f'Run quarantined: <b>{dq.get("run_quarantined", 0)}</b> · '
+                f'Current quarantine: <b>{dq.get("current_quarantine_count", 0)}</b>'
                 f"</div>",
                 unsafe_allow_html=True,
             )
+            if st.button("Open Data Quality & Quarantine Screen →", use_container_width=True):
+                st.session_state["active_page"] = "Data Quality & Ingestion"
+                st.rerun()
+        else:
+            st.info("No ingestion runs recorded yet.")
     with b2:
-        st.markdown("#### Recent Audit Events")
+        st.markdown(f"#### Recent Activity (`{data.get('activity_scope', 'scoped')}`)")
         audits = data.get("recent_audit_events", [])
         if audits:
             st.dataframe(
-                pd.DataFrame(audits)[["created_at", "action", "actor", "status"]],
+                pd.DataFrame(audits)[["created_at", "actor", "action", "entity_id", "status"]],
                 use_container_width=True,
                 hide_index=True,
-                height=180,
+                height=190,
             )
         else:
-            st.caption("Full audit history is visible to Administrator accounts.")
+            st.caption("No recent activity events available for your role.")
 
 
 def main() -> None:
@@ -300,6 +325,8 @@ def main() -> None:
 
     if page == "Executive Overview":
         _render_overview(client)
+    elif page == "Risk Analytics":
+        analytics.render(client)
     elif page == "Investigation Queue":
         queue.render(client)
     elif page == "Customer Investigation":

@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-10-31T23:59:59Z",
+  "method_version": "risk-rules-v1.0",
+  "filters": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "category": null,
+    "assessment_status": null,
+    "reason_code": null
+  },
+  "assessed_customers": 288,
+  "items": [
+    {
+      "rule_id": "R01",
+      "reason_code": "FAILED_LOGIN_SPIKE",
+      "label": "Repeated failed logins (24h)",
+      "points_per_trigger": 20,
+      "trigger_definition": "failed_logins_24h >= 5",
+      "affected_customers": 38,
+      "pct_of_assessed": 13.19,
+      "total_contribution_points": 760.0
+    },
+    {
+      "rule_id": "R02",
+      "reason_code": "RAPID_TOPUPS",
+      "label": "Rapid top-up activity (1h)",
+      "points_per_trigger": 15,
+      "trigger_definition": "topups_1h >= 3",
+      "affected_customers": 20,
+      "pct_of_assessed": 6.94,
+      "total_contribution_points": 300.0
+    },
+    {
+      "rule_id": "R03",
+      "reason_code": "SUSPICIOUS_DEVICE_SEQUENCE",
+      "label": "New device + failed logins + high-value activity",
+      "points_per_trigger": 25,
+      "trigger_definition": "new_device_failed_login_high_value_seq == True",
+      "affected_customers": 15,
+      "pct_of_assessed": 5.21,
+      "total_contribution_points": 375.0
+    },
+    {
+      "rule_id": "R04",
+      "reason_code": "HIGH_TOPUP_AMOUNT",
+      "label": "Elevated 24h top-up volume",
+      "points_per_trigger": 15,
+      "trigger_definition": "topup_amount_24h >= 1,000,000 IDR",
+      "affected_customers": 24,
+      "pct_of_assessed": 8.33,
+      "total_contribution_points": 360.0
+    },
+    {
+      "rule_id": "R05",
+      "reason_code": "RAPID_TRANSACTIONS",
+      "label": "Rapid transaction burst (10m)",
+      "points_per_trigger": 15,
+      "trigger_definition": "rapid_transactions_10m >= 3",
+      "affected_customers": 24,
+      "pct_of_assessed": 8.33,
+      "total_contribution_points": 360.0
+    },
+    {
+      "rule_id": "R06",
+      "reason_code": "SHARED_DEVICE_WITH_SIGNALS",
+      "label": "Shared device co-occurring with other risk signals",
+      "points_per_trigger": 10,
+      "trigger_definition": "shared_device_accounts >= 1 AND >= 1 other qualifying rule (R01\u2013R05) triggered",
+      "affected_customers": 6,
+      "pct_of_assessed": 2.08,
+      "total_contribution_points": 60.0
+    }
+  ]
+}

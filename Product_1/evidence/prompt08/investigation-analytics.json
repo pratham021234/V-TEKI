@@ -1,0 +1,54 @@
+{
+  "filters": {
+    "status": null,
+    "assigned_to": null,
+    "date_from": null,
+    "date_to": null
+  },
+  "total_cases": 2,
+  "unique_customers_with_cases": 2,
+  "unique_customers_with_active_cases": 1,
+  "status_distribution": {
+    "OPEN": 1,
+    "IN_PROGRESS": 0,
+    "PENDING_INFORMATION": 0,
+    "ESCALATED": 0,
+    "PENDING_REVIEW": 0,
+    "RESOLVED": 1,
+    "CLOSED": 0
+  },
+  "priority_distribution": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 1,
+    "CRITICAL": 1
+  },
+  "cases_by_assignee": [
+    {
+      "assignee": "analyst",
+      "total": 1,
+      "active": 0,
+      "overdue": 0
+    }
+  ],
+  "unassigned_active_cases": 1,
+  "decisions_by_outcome": {
+    "SUSPICIOUS_ACTIVITY_IDENTIFIED": 1
+  },
+  "reopened_cases": 0,
+  "follow_up_required_cases": 0,
+  "avg_case_age_hours": 0.0,
+  "avg_resolution_hours": 0.0,
+  "cases_created_over_time": [
+    {
+      "date": "2026-12-27",
+      "count": 2
+    }
+  ],
+  "cases_resolved_over_time": [
+    {
+      "date": "2026-12-27",
+      "count": 1
+    }
+  ]
+}

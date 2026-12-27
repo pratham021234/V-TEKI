@@ -1,0 +1,674 @@
+{
+  "as_of": "2026-10-31T23:59:59Z",
+  "available_as_of_cutoffs": [
+    "2026-09-30T23:59:59Z",
+    "2026-10-31T23:59:59Z"
+  ],
+  "data_ready": true,
+  "scoring_ready": true,
+  "kpis": {
+    "total_customers": 300,
+    "customers_assessed": 288,
+    "unassessed_customers": 12,
+    "high_priority": 4,
+    "critical_priority": 10,
+    "open_investigations": 1,
+    "overdue_cases": 1,
+    "pending_review_cases": 0,
+    "total_ingestion_runs": 1,
+    "quarantined_records": 131,
+    "total_devices": 450,
+    "total_login_events": 3000,
+    "total_transactions": 2500
+  },
+  "risk_distribution": {
+    "low": 253,
+    "medium": 21,
+    "high": 4,
+    "critical": 10,
+    "unassessed": 12
+  },
+  "observation_status_distribution": {
+    "assessed": 288,
+    "limited": 0,
+    "unassessed": 12
+  },
+  "top_reason_codes": [
+    {
+      "reason_code": "FAILED_LOGIN_SPIKE",
+      "rule_id": "R01",
+      "label": "Repeated failed logins (24h)",
+      "count": 38,
+      "pct_of_assessed": 13.19
+    },
+    {
+      "reason_code": "RAPID_TOPUPS",
+      "rule_id": "R02",
+      "label": "Rapid top-up activity (1h)",
+      "count": 20,
+      "pct_of_assessed": 6.94
+    },
+    {
+      "reason_code": "SUSPICIOUS_DEVICE_SEQUENCE",
+      "rule_id": "R03",
+      "label": "New device + failed logins + high-value activity",
+      "count": 15,
+      "pct_of_assessed": 5.21
+    },
+    {
+      "reason_code": "HIGH_TOPUP_AMOUNT",
+      "rule_id": "R04",
+      "label": "Elevated 24h top-up volume",
+      "count": 24,
+      "pct_of_assessed": 8.33
+    },
+    {
+      "reason_code": "RAPID_TRANSACTIONS",
+      "rule_id": "R05",
+      "label": "Rapid transaction burst (10m)",
+      "count": 24,
+      "pct_of_assessed": 8.33
+    },
+    {
+      "reason_code": "SHARED_DEVICE_WITH_SIGNALS",
+      "rule_id": "R06",
+      "label": "Shared device co-occurring with other risk signals",
+      "count": 6,
+      "pct_of_assessed": 2.08
+    }
+  ],
+  "investigation_status_counts": {
+    "OPEN": 1,
+    "IN_PROGRESS": 0,
+    "PENDING_INFORMATION": 0,
+    "ESCALATED": 0,
+    "PENDING_REVIEW": 0,
+    "RESOLVED": 1,
+    "CLOSED": 0
+  },
+  "legacy_investigation_status_counts": {},
+  "workload_summary": {
+    "cases_by_assignee": [
+      {
+        "assignee": "analyst",
+        "total": 1,
+        "active": 0,
+        "overdue": 0
+      }
+    ],
+    "unassigned_active_cases": 1,
+    "overdue_cases": 1,
+    "at_risk_cases": 0,
+    "avg_case_age_hours": 0.0,
+    "avg_resolution_hours": 0.0
+  },
+  "sla_summary": {
+    "sla_basis": "elapsed_calendar_hours_utc",
+    "evaluated_at_utc": "2026-12-27T05:44:59Z",
+    "targets_hours": {
+      "CRITICAL": 4,
+      "HIGH": 24,
+      "MEDIUM": 72,
+      "LOW": 120
+    },
+    "filters": {
+      "status": null,
+      "assigned_to": null,
+      "date_from": null,
+      "date_to": null
+    },
+    "total_cases": 2,
+    "active_cases_count": 1,
+    "completed_cases_count": 1,
+    "within_sla": 0,
+    "at_risk": 0,
+    "overdue": 1,
+    "resolved_within_sla": 1,
+    "resolved_after_sla": 0,
+    "non_breached_cases": 1,
+    "breached_cases": 1,
+    "sla_compliance_pct": 100.0,
+    "completed_sla_compliance_pct": 100.0,
+    "overall_sla_compliance_pct": 50.0,
+    "sla_compliance_scope": "completed_cases_only",
+    "sla_compliance_explanation": "Completed SLA rate (100.0%) = MET (1) / (MET + CLOSED_LATE) (1); excludes active overdue cases (1). Overall non-breached SLA rate (50.0%) = (ON_TRACK + AT_RISK + MET) (1) / total cases (2). SLA clock uses elapsed calendar hours UTC without pausing for PENDING_INFORMATION or reopens.",
+    "distribution": {
+      "ON_TRACK": 0,
+      "AT_RISK": 0,
+      "OVERDUE": 1,
+      "MET": 1,
+      "CLOSED_LATE": 0
+    }
+  },
+  "data_quality_summary": {
+    "latest_run_id": "ING-001",
+    "latest_status": "completed",
+    "records_received": 6506,
+    "records_inserted": 6290,
+    "records_normalized": 146,
+    "duplicates_skipped": 85,
+    "run_quarantined": 131,
+    "current_quarantine_count": 131
+  },
+  "daily_activity": [
+    {
+      "date": "2026-09-01",
+      "logins": 26,
+      "transactions": 34
+    },
+    {
+      "date": "2026-09-02",
+      "logins": 59,
+      "transactions": 49
+    },
+    {
+      "date": "2026-09-03",
+      "logins": 95,
+      "transactions": 97
+    },
+    {
+      "date": "2026-09-04",
+      "logins": 38,
+      "transactions": 30
+    },
+    {
+      "date": "2026-09-05",
+      "logins": 35,
+      "transactions": 25
+    },
+    {
+      "date": "2026-09-06",
+      "logins": 38,
+      "transactions": 37
+    },
+    {
+      "date": "2026-09-07",
+      "logins": 42,
+      "transactions": 30
+    },
+    {
+      "date": "2026-09-08",
+      "logins": 25,
+      "transactions": 30
+    },
+    {
+      "date": "2026-09-09",
+      "logins": 44,
+      "transactions": 48
+    },
+    {
+      "date": "2026-09-10",
+      "logins": 53,
+      "transactions": 56
+    },
+    {
+      "date": "2026-09-11",
+      "logins": 35,
+      "transactions": 27
+    },
+    {
+      "date": "2026-09-12",
+      "logins": 83,
+      "transactions": 84
+    },
+    {
+      "date": "2026-09-13",
+      "logins": 38,
+      "transactions": 32
+    },
+    {
+      "date": "2026-09-14",
+      "logins": 42,
+      "transactions": 37
+    },
+    {
+      "date": "2026-09-15",
+      "logins": 51,
+      "transactions": 35
+    },
+    {
+      "date": "2026-09-16",
+      "logins": 45,
+      "transactions": 30
+    },
+    {
+      "date": "2026-09-17",
+      "logins": 38,
+      "transactions": 27
+    },
+    {
+      "date": "2026-09-18",
+      "logins": 46,
+      "transactions": 46
+    },
+    {
+      "date": "2026-09-19",
+      "logins": 32,
+      "transactions": 24
+    },
+    {
+      "date": "2026-09-20",
+      "logins": 32,
+      "transactions": 34
+    },
+    {
+      "date": "2026-09-21",
+      "logins": 94,
+      "transactions": 87
+    },
+    {
+      "date": "2026-09-22",
+      "logins": 41,
+      "transactions": 23
+    },
+    {
+      "date": "2026-09-23",
+      "logins": 31,
+      "transactions": 34
+    },
+    {
+      "date": "2026-09-24",
+      "logins": 34,
+      "transactions": 32
+    },
+    {
+      "date": "2026-09-25",
+      "logins": 33,
+      "transactions": 32
+    },
+    {
+      "date": "2026-09-26",
+      "logins": 67,
+      "transactions": 48
+    },
+    {
+      "date": "2026-09-27",
+      "logins": 34,
+      "transactions": 17
+    },
+    {
+      "date": "2026-09-28",
+      "logins": 43,
+      "transactions": 33
+    },
+    {
+      "date": "2026-09-29",
+      "logins": 27,
+      "transactions": 28
+    },
+    {
+      "date": "2026-09-30",
+      "logins": 87,
+      "transactions": 73
+    },
+    {
+      "date": "2026-10-01",
+      "logins": 34,
+      "transactions": 33
+    },
+    {
+      "date": "2026-10-02",
+      "logins": 34,
+      "transactions": 23
+    },
+    {
+      "date": "2026-10-03",
+      "logins": 30,
+      "transactions": 31
+    },
+    {
+      "date": "2026-10-04",
+      "logins": 44,
+      "transactions": 51
+    },
+    {
+      "date": "2026-10-05",
+      "logins": 32,
+      "transactions": 32
+    },
+    {
+      "date": "2026-10-06",
+      "logins": 35,
+      "transactions": 36
+    },
+    {
+      "date": "2026-10-07",
+      "logins": 36,
+      "transactions": 41
+    },
+    {
+      "date": "2026-10-08",
+      "logins": 28,
+      "transactions": 24
+    },
+    {
+      "date": "2026-10-09",
+      "logins": 83,
+      "transactions": 75
+    },
+    {
+      "date": "2026-10-10",
+      "logins": 49,
+      "transactions": 29
+    },
+    {
+      "date": "2026-10-11",
+      "logins": 38,
+      "transactions": 25
+    },
+    {
+      "date": "2026-10-12",
+      "logins": 53,
+      "transactions": 40
+    },
+    {
+      "date": "2026-10-13",
+      "logins": 34,
+      "transactions": 29
+    },
+    {
+      "date": "2026-10-14",
+      "logins": 52,
+      "transactions": 43
+    },
+    {
+      "date": "2026-10-15",
+      "logins": 63,
+      "transactions": 52
+    },
+    {
+      "date": "2026-10-16",
+      "logins": 35,
+      "transactions": 23
+    },
+    {
+      "date": "2026-10-17",
+      "logins": 29,
+      "transactions": 39
+    },
+    {
+      "date": "2026-10-18",
+      "logins": 67,
+      "transactions": 49
+    },
+    {
+      "date": "2026-10-19",
+      "logins": 33,
+      "transactions": 35
+    },
+    {
+      "date": "2026-10-20",
+      "logins": 57,
+      "transactions": 54
+    },
+    {
+      "date": "2026-10-21",
+      "logins": 31,
+      "transactions": 30
+    },
+    {
+      "date": "2026-10-22",
+      "logins": 47,
+      "transactions": 47
+    },
+    {
+      "date": "2026-10-23",
+      "logins": 35,
+      "transactions": 23
+    },
+    {
+      "date": "2026-10-24",
+      "logins": 44,
+      "transactions": 33
+    },
+    {
+      "date": "2026-10-25",
+      "logins": 35,
+      "transactions": 33
+    },
+    {
+      "date": "2026-10-26",
+      "logins": 65,
+      "transactions": 43
+    },
+    {
+      "date": "2026-10-27",
+      "logins": 59,
+      "transactions": 22
+    },
+    {
+      "date": "2026-10-28",
+      "logins": 52,
+      "transactions": 25
+    },
+    {
+      "date": "2026-10-29",
+      "logins": 52,
+      "transactions": 33
+    },
+    {
+      "date": "2026-10-30",
+      "logins": 33,
+      "transactions": 29
+    },
+    {
+      "date": "2026-10-31",
+      "logins": 293,
+      "transactions": 199
+    }
+  ],
+  "risk_trend": [
+    {
+      "as_of": "2026-09-30T23:59:59Z",
+      "method_version": "risk-rules-v1.0",
+      "low": 278,
+      "medium": 0,
+      "high": 0,
+      "critical": 0,
+      "unassessed": 22,
+      "total": 300
+    },
+    {
+      "as_of": "2026-10-31T23:59:59Z",
+      "method_version": "risk-rules-v1.0",
+      "low": 253,
+      "medium": 21,
+      "high": 4,
+      "critical": 10,
+      "unassessed": 12,
+      "total": 300
+    }
+  ],
+  "trend_sufficient": true,
+  "trend_note": "Risk-assessment activity across stored UTC cutoffs (deduplicated per customer within latest method_version per cutoff). Score changes reflect observed activity, not confirmed fraud.",
+  "latest_scored_at": "2026-12-27T05:44:58Z",
+  "latest_ingestion_run": {
+    "run_id": "ING-001",
+    "status": "completed",
+    "started_at": "2026-12-27T05:44:51Z",
+    "completed_at": "2026-12-27T05:44:54Z",
+    "summary": {
+      "run_id": "ING-001",
+      "dataset_scope": "all",
+      "status": "completed",
+      "source_dir": "D:\\Projects\\V-TEKI\\Product_1\\data\\raw",
+      "customers_inserted": 300,
+      "devices_inserted": 450,
+      "login_events_inserted": 3000,
+      "transactions_inserted": 2500,
+      "reviewed_outcomes_inserted": 40,
+      "total_rows_processed": 6506,
+      "total_inserted": 6290,
+      "total_updated": 0,
+      "total_normalized": 146,
+      "duplicates_skipped": 85,
+      "conflicts_quarantined": 0,
+      "quarantined_records": 131,
+      "quarantined_new": 131,
+      "datasets": {
+        "customers": {
+          "total": 302,
+          "inserted": 300,
+          "updated": 0,
+          "normalized": 6,
+          "duplicates_skipped": 0,
+          "conflicts_quarantined": 0,
+          "quarantined": 2,
+          "quarantined_new": 2,
+          "quarantined_existing_skipped": 0
+        },
+        "devices": {
+          "total": 456,
+          "inserted": 450,
+          "updated": 0,
+          "normalized": 0,
+          "duplicates_skipped": 0,
+          "conflicts_quarantined": 0,
+          "quarantined": 6,
+          "quarantined_new": 6,
+          "quarantined_existing_skipped": 0
+        },
+        "login_events": {
+          "total": 3101,
+          "inserted": 3000,
+          "updated": 0,
+          "normalized": 70,
+          "duplicates_skipped": 45,
+          "conflicts_quarantined": 0,
+          "quarantined": 56,
+          "quarantined_new": 56,
+          "quarantined_existing_skipped": 0
+        },
+        "transactions": {
+          "total": 2605,
+          "inserted": 2500,
+          "updated": 0,
+          "normalized": 70,
+          "duplicates_skipped": 40,
+          "conflicts_quarantined": 0,
+          "quarantined": 65,
+          "quarantined_new": 65,
+          "quarantined_existing_skipped": 0
+        },
+        "reviewed_outcomes": {
+          "total": 42,
+          "inserted": 40,
+          "updated": 0,
+          "normalized": 0,
+          "duplicates_skipped": 0,
+          "conflicts_quarantined": 0,
+          "quarantined": 2,
+          "quarantined_new": 2,
+          "quarantined_existing_skipped": 0
+        }
+      },
+      "quarantine_reason_counts": {
+        "MISSING_CUSTOMER_ID": 38,
+        "INVALID_TIMESTAMP": 23,
+        "UNKNOWN_CUSTOMER_REFERENCE": 18,
+        "UNKNOWN_DEVICE_REFERENCE": 13,
+        "NEGATIVE_OR_ZERO_AMOUNT": 12,
+        "INVALID_LOGIN_STATUS": 8,
+        "UNKNOWN_TRANSACTION_TYPE": 8,
+        "INVALID_AMOUNT": 5,
+        "MISSING_DEVICE_ID": 4,
+        "INVALID_REVIEW_OUTCOME": 1,
+        "PRE_PERIOD_REVIEW_DATE": 1
+      }
+    }
+  },
+  "recent_audit_events": [
+    {
+      "id": 9,
+      "action": "CASE_RESOLVED",
+      "actor": "analyst",
+      "actor_role": "analyst",
+      "entity_type": "investigation_case",
+      "entity_id": "RR-CASE-000001",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 8,
+      "action": "CASE_STATUS_CHANGED",
+      "actor": "analyst",
+      "actor_role": "analyst",
+      "entity_type": "investigation_case",
+      "entity_id": "RR-CASE-000001",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 7,
+      "action": "CASE_DECISION_RECORDED",
+      "actor": "analyst",
+      "actor_role": "analyst",
+      "entity_type": "investigation_case_decision",
+      "entity_id": "RR-CASE-000001:dec-1",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 6,
+      "action": "CASE_CREATED",
+      "actor": "admin",
+      "actor_role": "admin",
+      "entity_type": "investigation_case",
+      "entity_id": "RR-CASE-000002",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 5,
+      "action": "CASE_CREATED",
+      "actor": "admin",
+      "actor_role": "admin",
+      "entity_type": "investigation_case",
+      "entity_id": "RR-CASE-000001",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 4,
+      "action": "anomaly_model_trained",
+      "actor": "system",
+      "actor_role": "admin",
+      "entity_type": "anomaly_model",
+      "entity_id": "isolation-forest-v1.0",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:59Z"
+    },
+    {
+      "id": 3,
+      "action": "batch_risk_scoring",
+      "actor": "system",
+      "actor_role": "admin",
+      "entity_type": "risk_batch",
+      "entity_id": "2026-10-31T23:59:59Z",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:58Z"
+    },
+    {
+      "id": 2,
+      "action": "batch_risk_scoring",
+      "actor": "system",
+      "actor_role": "admin",
+      "entity_type": "risk_batch",
+      "entity_id": "2026-09-30T23:59:59Z",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:56Z"
+    },
+    {
+      "id": 1,
+      "action": "ingestion_completed",
+      "actor": "system",
+      "actor_role": "admin",
+      "entity_type": "ingestion_run",
+      "entity_id": "ING-001",
+      "status": "success",
+      "created_at": "2026-12-27T05:44:54Z"
+    }
+  ],
+  "activity_scope": "admin_full",
+  "elapsed_ms": 124.95
+}

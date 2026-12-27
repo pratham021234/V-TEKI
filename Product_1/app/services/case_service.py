@@ -233,11 +233,12 @@ def _compute_sla(case: InvestigationCase, now: datetime | None = None) -> dict[s
             "hours_since_last_activity": idle_hours,
         }
 
-    rem_sec = int((due - ref_now).total_seconds())
-    is_overdue = rem_sec < 0
+    exact_rem_sec = (due - ref_now).total_seconds()
+    rem_sec = int(exact_rem_sec)
+    is_overdue = exact_rem_sec < 0
     if is_overdue:
         sla_status = "OVERDUE"
-    elif rem_sec <= 0.25 * total_window_sec:
+    elif exact_rem_sec <= 0.25 * total_window_sec:
         sla_status = "AT_RISK"
     else:
         sla_status = "ON_TRACK"

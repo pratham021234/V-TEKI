@@ -1,0 +1,25 @@
+{
+  "isolated_db": true,
+  "population_customers": 300,
+  "overview": {
+    "elapsed_ms": 126.49,
+    "select_queries": 25
+  },
+  "risk_distribution": {
+    "elapsed_ms": 34.8,
+    "select_queries": 7
+  },
+  "risk_reasons": {
+    "elapsed_ms": 26.37,
+    "select_queries": 4
+  },
+  "investigation_analytics": {
+    "elapsed_ms": 1.92,
+    "select_queries": 2
+  },
+  "sla_analytics": {
+    "elapsed_ms": 1.26,
+    "select_queries": 1
+  },
+  "n_plus_one_detected": false
+}

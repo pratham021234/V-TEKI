@@ -1,0 +1,145 @@
+{
+  "api_checks": [
+    {
+      "label": "Unauth GET /analytics/overview",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    },
+    {
+      "label": "Public GET /analytics/methodology",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/overview",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/risk-distribution",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/risk-reasons",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/investigations",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/sla",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /analytics/activity",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Analyst GET /analytics/activity",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Analyst GET /audit-logs (403)",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "label": "Admin GET /audit-logs (200)",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "label": "Invalid as_of (422)",
+      "status": 422,
+      "expected": 422,
+      "pass": true
+    }
+  ],
+  "ui_pages": [
+    {
+      "page": "Executive Overview",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 1
+    },
+    {
+      "page": "Risk Analytics",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 1
+    },
+    {
+      "page": "Investigation Queue",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 1
+    },
+    {
+      "page": "Customer Investigation",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 4
+    },
+    {
+      "page": "Case Management",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 1
+    },
+    {
+      "page": "Data Quality & Ingestion",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 5
+    },
+    {
+      "page": "Model Comparison",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 3
+    },
+    {
+      "page": "Case History & Audit",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 1
+    },
+    {
+      "page": "Methodology & Limitations",
+      "exceptions": 0,
+      "errors": 0,
+      "dataframes": 3
+    }
+  ],
+  "db_preservation": {
+    "customers": 300,
+    "devices": 450,
+    "login_events": 3000,
+    "transactions": 2500,
+    "reviewed_outcomes": 40,
+    "quarantine_records": 131,
+    "feature_snapshots": 1500,
+    "risk_snapshots": 1800,
+    "anomaly_models": 1,
+    "anomaly_results": 288,
+    "investigation_cases": 0
+  }
+}

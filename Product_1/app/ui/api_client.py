@@ -94,6 +94,68 @@ class RiskRadarClient:
     def overview(self, as_of: Optional[str] = None) -> dict[str, Any]:
         return self._request("GET", "/analytics/overview", params={"as_of": as_of})
 
+    def analytics_risk_distribution(
+        self,
+        *,
+        as_of: Optional[str] = None,
+        category: Optional[str] = None,
+        assessment_status: Optional[str] = None,
+        reason_code: Optional[str] = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/analytics/risk-distribution",
+            params={"as_of": as_of, "category": category, "assessment_status": assessment_status, "reason_code": reason_code},
+        )
+
+    def analytics_risk_reasons(
+        self,
+        *,
+        as_of: Optional[str] = None,
+        category: Optional[str] = None,
+        assessment_status: Optional[str] = None,
+        reason_code: Optional[str] = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/analytics/risk-reasons",
+            params={"as_of": as_of, "category": category, "assessment_status": assessment_status, "reason_code": reason_code},
+        )
+
+    def analytics_investigations(
+        self,
+        *,
+        status: Optional[str] = None,
+        assigned_to: Optional[str] = None,
+        date_from: Optional[str] = None,
+        date_to: Optional[str] = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/analytics/investigations",
+            params={"status": status, "assigned_to": assigned_to, "date_from": date_from, "date_to": date_to},
+        )
+
+    def analytics_sla(
+        self,
+        *,
+        status: Optional[str] = None,
+        assigned_to: Optional[str] = None,
+        date_from: Optional[str] = None,
+        date_to: Optional[str] = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/analytics/sla",
+            params={"status": status, "assigned_to": assigned_to, "date_from": date_from, "date_to": date_to},
+        )
+
+    def analytics_activity(self, limit: int = 20) -> dict[str, Any]:
+        return self._request("GET", "/analytics/activity", params={"limit": limit})
+
+    def analytics_methodology(self) -> dict[str, Any]:
+        return self._request("GET", "/analytics/methodology")
+
     def manifest(self) -> dict[str, Any]:
         return self._request("GET", "/ingestion/manifest")
 

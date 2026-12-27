@@ -1,0 +1,38 @@
+{
+  "sla_basis": "elapsed_calendar_hours_utc",
+  "evaluated_at_utc": "2026-12-27T05:45:00Z",
+  "targets_hours": {
+    "CRITICAL": 4,
+    "HIGH": 24,
+    "MEDIUM": 72,
+    "LOW": 120
+  },
+  "filters": {
+    "status": null,
+    "assigned_to": null,
+    "date_from": null,
+    "date_to": null
+  },
+  "total_cases": 2,
+  "active_cases_count": 1,
+  "completed_cases_count": 1,
+  "within_sla": 0,
+  "at_risk": 0,
+  "overdue": 1,
+  "resolved_within_sla": 1,
+  "resolved_after_sla": 0,
+  "non_breached_cases": 1,
+  "breached_cases": 1,
+  "sla_compliance_pct": 100.0,
+  "completed_sla_compliance_pct": 100.0,
+  "overall_sla_compliance_pct": 50.0,
+  "sla_compliance_scope": "completed_cases_only",
+  "sla_compliance_explanation": "Completed SLA rate (100.0%) = MET (1) / (MET + CLOSED_LATE) (1); excludes active overdue cases (1). Overall non-breached SLA rate (50.0%) = (ON_TRACK + AT_RISK + MET) (1) / total cases (2). SLA clock uses elapsed calendar hours UTC without pausing for PENDING_INFORMATION or reopens.",
+  "distribution": {
+    "ON_TRACK": 0,
+    "AT_RISK": 0,
+    "OVERDUE": 1,
+    "MET": 1,
+    "CLOSED_LATE": 0
+  }
+}

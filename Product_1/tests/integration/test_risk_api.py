@@ -73,11 +73,12 @@ def test_full_api_workflow(client, db_session, admin_headers, analyst_headers, s
     assert cmp_r.json()["status"] == "available"
     assert cmp_r.json()["retrospective_analysis"] is not None
 
-    # Overview KPIs
+    # Overview KPIs (Prompt 08 separates 12 unassessed no_activity customers from 288 assessed)
     ov = client.get("/api/v1/analytics/overview", headers=analyst_headers)
     assert ov.status_code == 200
     assert ov.json()["kpis"]["total_customers"] == 300
-    assert ov.json()["kpis"]["customers_assessed"] == 300
+    assert ov.json()["kpis"]["customers_assessed"] == 288
+    assert ov.json()["kpis"]["unassessed_customers"] == 12
 
     # Validation error sanitized (422)
     bad = client.post("/api/v1/risk/compare", headers=analyst_headers, json={"as_of": "2026-10-31T23:59:59Z", "top_k": 1})

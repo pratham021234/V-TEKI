@@ -1,0 +1,389 @@
+{
+  "risk_method_version": "risk-rules-v1.0",
+  "feature_version": "features-v1.0",
+  "anomaly_model_version": "isolation-forest-v1.0",
+  "formula": "score = min(100, sum(triggered_rule_points))",
+  "thresholds": {
+    "high_value_tx_threshold_idr": 500000.0,
+    "high_topup_24h_threshold_idr": 1000000.0,
+    "high_topup_threshold_version": "topup-24h-baseline-v1.0",
+    "anomaly_min_samples": 20
+  },
+  "risk_bands": [
+    {
+      "range": "80-100",
+      "category": "critical",
+      "interpretation": "Highest investigation priority \u2014 immediate analyst review."
+    },
+    {
+      "range": "60-79",
+      "category": "high",
+      "interpretation": "Prioritize investigation."
+    },
+    {
+      "range": "30-59",
+      "category": "medium",
+      "interpretation": "Requires monitoring or targeted review."
+    },
+    {
+      "range": "0-29",
+      "category": "low",
+      "interpretation": "Low investigation priority (not a guarantee of safety)."
+    }
+  ],
+  "reason_codes": [
+    {
+      "rule_id": "R01",
+      "code": "FAILED_LOGIN_SPIKE",
+      "label": "Repeated failed logins (24h)",
+      "title": "Repeated failed logins (24h)",
+      "description": "Repeated failed login activity detected within the 24-hour window preceding the cutoff.",
+      "trigger_definition": "failed_logins_24h >= 5",
+      "severity": "high",
+      "points": 20,
+      "required_features": [
+        "failed_logins_24h"
+      ],
+      "required_feature_availability": "event_timestamp < as_of",
+      "evidence_method": "Collect distinct failed login event_ids in [as_of - 24h, as_of).",
+      "observation_window": "[as_of - 24h, as_of)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 1,
+      "active": true,
+      "next_verification_step": "Verify IP addresses, device novelty, and whether the customer triggered a password reset or support ticket."
+    },
+    {
+      "rule_id": "R02",
+      "code": "RAPID_TOPUPS",
+      "label": "Rapid top-up activity (1h)",
+      "title": "Rapid top-up activity (1h)",
+      "description": "Top-up frequency exceeded the configured threshold within the preceding 1-hour window.",
+      "trigger_definition": "topups_1h >= 3",
+      "severity": "medium",
+      "points": 15,
+      "required_features": [
+        "topups_1h"
+      ],
+      "required_feature_availability": "successful top_up transactions < as_of",
+      "evidence_method": "Collect distinct successful top-up transaction_ids in [as_of - 1h, as_of).",
+      "observation_window": "[as_of - 1h, as_of)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 2,
+      "active": true,
+      "next_verification_step": "Confirm funding instrument ownership and check for corresponding rapid cash-out or merchant spend."
+    },
+    {
+      "rule_id": "R03",
+      "code": "SUSPICIOUS_DEVICE_SEQUENCE",
+      "label": "New device + failed logins + high-value activity",
+      "title": "New device + failed logins + high-value activity",
+      "description": "A newly observed device was followed by failed login activity and high-value spending before the cutoff.",
+      "trigger_definition": "new_device_failed_login_high_value_seq == True",
+      "severity": "critical",
+      "points": 25,
+      "required_features": [
+        "new_device_failed_login_high_value_seq"
+      ],
+      "required_feature_availability": "devices, login_events, and successful spend transactions < as_of",
+      "evidence_method": "Trace new device_id (7d), subsequent failed login event_ids, and subsequent high-value successful spend transaction_ids.",
+      "observation_window": "[as_of - 7d, as_of)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 3,
+      "active": true,
+      "next_verification_step": "Inspect device fingerprint and emulator flag; confirm whether the customer recently changed devices or authorized the high-value transaction."
+    },
+    {
+      "rule_id": "R04",
+      "code": "HIGH_TOPUP_AMOUNT",
+      "label": "Elevated 24h top-up volume",
+      "title": "Elevated 24h top-up volume",
+      "description": "Cumulative successful top-up amount in the preceding 24 hours met or exceeded the static synthetic baseline threshold.",
+      "trigger_definition": "topup_amount_24h >= 1,000,000 IDR",
+      "severity": "medium",
+      "points": 15,
+      "required_features": [
+        "topup_amount_24h"
+      ],
+      "required_feature_availability": "successful top_up transactions < as_of (Decimal sum)",
+      "evidence_method": "Sum Decimal amounts of successful top-ups in [as_of - 24h, as_of).",
+      "observation_window": "[as_of - 24h, as_of)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 4,
+      "active": true,
+      "next_verification_step": "Compare cumulative 24h funding against the customer's historical monthly spending pattern."
+    },
+    {
+      "rule_id": "R05",
+      "code": "RAPID_TRANSACTIONS",
+      "label": "Rapid transaction burst (10m)",
+      "title": "Rapid transaction burst (10m)",
+      "description": "Multiple rapid transactions were observed within a 10-minute rolling window during the preceding 24 hours.",
+      "trigger_definition": "rapid_transactions_10m >= 3",
+      "severity": "high",
+      "points": 15,
+      "required_features": [
+        "rapid_transactions_10m"
+      ],
+      "required_feature_availability": "transactions in [as_of - 24h, as_of)",
+      "evidence_method": "Identify the densest rolling 10-minute transaction cluster within [as_of - 24h, as_of).",
+      "observation_window": "Rolling 10m in [as_of - 24h, as_of)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 5,
+      "active": true,
+      "next_verification_step": "Review merchant diversity, transaction spacing, and device consistency across the 10-minute burst."
+    },
+    {
+      "rule_id": "R06",
+      "code": "SHARED_DEVICE_WITH_SIGNALS",
+      "label": "Shared device co-occurring with other risk signals",
+      "title": "Shared device co-occurring with other risk signals",
+      "description": "Shared-device evidence is present alongside at least one other qualifying risk signal. Shared device usage alone contributes zero points.",
+      "trigger_definition": "shared_device_accounts >= 1 AND >= 1 other qualifying rule (R01\u2013R05) triggered",
+      "severity": "medium",
+      "points": 10,
+      "required_features": [
+        "shared_device_accounts"
+      ],
+      "required_feature_availability": "devices observed strictly < as_of",
+      "evidence_method": "List distinct peer customer_ids sharing a device_fingerprint strictly < as_of alongside co-occurring rule IDs.",
+      "observation_window": "< as_of (co-occurring with R01\u2013R05)",
+      "rule_version": "risk-rules-v1.0",
+      "display_order": 6,
+      "active": true,
+      "next_verification_step": "Distinguish legitimate household sharing from multi-account rings by inspecting peer account histories and contact overlap."
+    }
+  ],
+  "features": [
+    {
+      "name": "failed_logins_24h",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct failed login attempts for the customer in the preceding 24-hour window.",
+      "calculation_method": "COUNT(DISTINCT login_events.event_id) WHERE login_status='failed' AND as_of-24h <= event_timestamp < as_of",
+      "source_datasets": [
+        "login_events"
+      ],
+      "lookback_window": "24 hours [as_of - 24h, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0 with observation_status='no_activity' when zero prior events exist.",
+      "default_value": 0,
+      "business_interpretation": "Repeated short-term access failures may signal credential stuffing or takeover attempts."
+    },
+    {
+      "name": "failed_logins_7d",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct failed login attempts for the customer in the preceding 7-day window.",
+      "calculation_method": "COUNT(DISTINCT login_events.event_id) WHERE login_status='failed' AND as_of-7d <= event_timestamp < as_of",
+      "source_datasets": [
+        "login_events"
+      ],
+      "lookback_window": "7 days [as_of - 7d, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0 with observation_status='no_activity' when zero prior events exist.",
+      "default_value": 0,
+      "business_interpretation": "Sustained authentication friction over a full week."
+    },
+    {
+      "name": "new_devices_7d",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of customer devices first observed in the preceding 7-day window.",
+      "calculation_method": "COUNT(DISTINCT devices.device_id) WHERE as_of-7d <= first_seen_at < as_of",
+      "source_datasets": [
+        "devices"
+      ],
+      "lookback_window": "7 days [as_of - 7d, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0 with missing_data_flags=['missing_device_info'] when no device rows exist prior to as_of.",
+      "default_value": 0,
+      "business_interpretation": "Device novelty can indicate a new handset or an unauthorized device takeover."
+    },
+    {
+      "name": "unique_devices_30d",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct devices used in login or transaction events during the preceding 30 days.",
+      "calculation_method": "COUNT(DISTINCT device_id) across login_events and transactions WHERE as_of-30d <= ts < as_of",
+      "source_datasets": [
+        "login_events",
+        "transactions"
+      ],
+      "lookback_window": "30 days [as_of - 30d, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0 when no events exist in the 30-day window; flagged via observation_status if total history is empty.",
+      "default_value": 0,
+      "business_interpretation": "Captures device churn across a month-long behavioral horizon."
+    },
+    {
+      "name": "shared_device_accounts",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct OTHER customer accounts sharing any device_fingerprint observed before as_of.",
+      "calculation_method": "COUNT(DISTINCT peer.customer_id) WHERE peer.device_fingerprint IN customer_fps AND peer.customer_id != customer_id AND peer.first_seen_at < as_of",
+      "source_datasets": [
+        "devices"
+      ],
+      "lookback_window": "All prior history (< as_of)",
+      "temporal_cutoff_behavior": "Only devices with first_seen_at < as_of are considered for both customer and peers.",
+      "missing_data_behavior": "Returns 0 with missing_data_flags=['missing_device_info'] if customer has no prior device records.",
+      "default_value": 0,
+      "business_interpretation": "Context signal ONLY \u2014 legitimate household members share devices; contributes 0 risk points alone."
+    },
+    {
+      "name": "topups_1h",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct SUCCESSFUL top-up transactions in the preceding 1-hour window.",
+      "calculation_method": "COUNT(DISTINCT transaction_id) WHERE transaction_type='top_up' AND status='successful' AND as_of-1h <= transaction_timestamp < as_of",
+      "source_datasets": [
+        "transactions"
+      ],
+      "lookback_window": "1 hour [as_of - 1h, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0 when no successful top-ups occurred in window; unsuccessful attempts are excluded.",
+      "default_value": 0,
+      "business_interpretation": "Detects rapid short-burst wallet funding."
+    },
+    {
+      "name": "topup_amount_24h",
+      "feature_version": "features-v1.0",
+      "data_type": "decimal_float",
+      "description": "Total amount (IDR) of SUCCESSFUL top-up transactions in the preceding 24-hour window (Decimal-safe sum).",
+      "calculation_method": "SUM(Decimal(amount)) WHERE transaction_type='top_up' AND status='successful' AND as_of-24h <= transaction_timestamp < as_of",
+      "source_datasets": [
+        "transactions"
+      ],
+      "lookback_window": "24 hours [as_of - 24h, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of).",
+      "missing_data_behavior": "Returns 0.0 when no successful top-ups occurred in window; Decimal arithmetic prevents float drift.",
+      "default_value": 0.0,
+      "business_interpretation": "Measures short-term wallet funding volume relative to synthetic baseline."
+    },
+    {
+      "name": "high_value_transactions_24h",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Count of distinct transactions meeting or exceeding the fixed deterministic high-value threshold in the preceding 24h.",
+      "calculation_method": "COUNT(DISTINCT transaction_id) WHERE Decimal(amount) >= HIGH_VALUE_TX_THRESHOLD AND as_of-24h <= transaction_timestamp < as_of",
+      "source_datasets": [
+        "transactions"
+      ],
+      "lookback_window": "24 hours [as_of - 24h, as_of)",
+      "temporal_cutoff_behavior": "Lower boundary inclusive; upper boundary strictly exclusive (< as_of). Threshold is static (hv-baseline-v1.0) and never computed from future rows.",
+      "missing_data_behavior": "Returns 0 when no eligible transactions meet threshold.",
+      "default_value": 0,
+      "business_interpretation": "Highlights elevated short-term monetary exposure."
+    },
+    {
+      "name": "rapid_transactions_10m",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Maximum number of distinct transactions occurring within any 10-minute rolling window during the preceding 24 hours.",
+      "calculation_method": "MAX rolling 10-minute window count over distinct transactions WHERE as_of-24h <= transaction_timestamp < as_of",
+      "source_datasets": [
+        "transactions"
+      ],
+      "lookback_window": "Rolling 10m within [as_of - 24h, as_of)",
+      "temporal_cutoff_behavior": "Only transactions strictly < as_of are eligible.",
+      "missing_data_behavior": "Returns 0 when no transactions occurred in the preceding 24h.",
+      "default_value": 0,
+      "business_interpretation": "Identifies rapid burst or scripted transaction sequences."
+    },
+    {
+      "name": "failed_login_to_purchase",
+      "feature_version": "features-v1.0",
+      "data_type": "boolean",
+      "description": "True if a failed login preceded a SUCCESSFUL wallet purchase, transfer, or withdrawal within 2 hours (both in last 7d and < as_of).",
+      "calculation_method": "EXISTS(failed login L, successful spend tx T) WHERE 0 < (T.ts - L.ts) <= 2h AND both in [as_of-7d, as_of)",
+      "source_datasets": [
+        "login_events",
+        "transactions"
+      ],
+      "lookback_window": "7 days [as_of - 7d, as_of) with 2h sequence gap",
+      "temporal_cutoff_behavior": "Both login and transaction must occur strictly before as_of.",
+      "missing_data_behavior": "Returns False when either source has no eligible events in window.",
+      "default_value": false,
+      "business_interpretation": "Captures suspicious failed-access-to-successful-spend progression."
+    },
+    {
+      "name": "new_device_failed_login_high_value_seq",
+      "feature_version": "features-v1.0",
+      "data_type": "boolean",
+      "description": "True if a newly observed device (7d) was followed by failed login(s) and a high-value successful spend transaction (all < as_of).",
+      "calculation_method": "EXISTS(new dev D in [as_of-7d, as_of), failed login L >= D.first_seen_at, high-value successful spend T >= L.ts) all < as_of",
+      "source_datasets": [
+        "devices",
+        "login_events",
+        "transactions"
+      ],
+      "lookback_window": "7 days [as_of - 7d, as_of)",
+      "temporal_cutoff_behavior": "All three entities must satisfy timestamp < as_of.",
+      "missing_data_behavior": "Returns False if any required source entity is absent before as_of.",
+      "default_value": false,
+      "business_interpretation": "Captures the classic account-takeover escalation pattern."
+    },
+    {
+      "name": "event_count_total_prior",
+      "feature_version": "features-v1.0",
+      "data_type": "integer",
+      "description": "Total distinct login and transaction events observed strictly prior to as_of.",
+      "calculation_method": "COUNT(DISTINCT prior_logins) + COUNT(DISTINCT prior_transactions) WHERE ts < as_of",
+      "source_datasets": [
+        "login_events",
+        "transactions"
+      ],
+      "lookback_window": "All prior history (< as_of)",
+      "temporal_cutoff_behavior": "Strictly exclusive (< as_of).",
+      "missing_data_behavior": "Equals 0 for no_activity customers so downstream consumers can distinguish missing history from low risk.",
+      "default_value": 0,
+      "business_interpretation": "History-sufficiency indicator preventing empty histories from masquerading as verified safe accounts."
+    }
+  ],
+  "safeguards": [
+    "Shared-device usage alone contributes 0 risk points (supports legitimate family sharing).",
+    "legacy_blocked is an unverified historical operational flag and contributes 0 risk points.",
+    "Missing observations or no prior activity are surfaced via assessment_status rather than treated as verified zero-risk.",
+    "Post-period reviewed_outcomes are strictly excluded from historical feature and score generation.",
+    "All scores are operational investigation priorities, NOT calibrated fraud probabilities.",
+    "Repeated ingestion or duplicated event IDs do not inflate feature counts or rule points."
+  ],
+  "anomaly_detection": {
+    "algorithm": "scikit-learn IsolationForest",
+    "model_version": "isolation-forest-v1.0",
+    "feature_set_version": "if-features-v1.0",
+    "preprocessing_version": "standard-scaler-v1.0",
+    "training_cutoff": "2026-10-31T23:59:59Z",
+    "training_population_size": 288,
+    "feature_count": 10,
+    "features_used": [
+      "failed_logins_24h",
+      "failed_logins_7d",
+      "new_devices_7d",
+      "unique_devices_30d",
+      "shared_device_accounts",
+      "topups_1h",
+      "topup_amount_24h",
+      "high_value_transactions_24h",
+      "rapid_transactions_10m",
+      "event_count_total_prior"
+    ],
+    "parameters": {
+      "n_estimators": 200,
+      "contamination": 0.05,
+      "random_state": 42
+    },
+    "evaluation_mode": "in_sample_descriptive_ranking",
+    "evaluation_disclosure": "The persisted model was fitted and ranked on the same 288 active customers at the training cutoff. Metrics represent an in-sample descriptive ranking, NOT out-of-sample or independent validation.",
+    "unavailable_condition": "Fewer than 20 customers with prior activity (< as_of).",
+    "interpretation": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+  },
+  "limitations": [
+    "Dataset is synthetic and does not represent real customer populations or true fraud prevalence.",
+    "Reviewed outcomes are sparse (40 cases) and occur post-period; conventional precision, recall, or accuracy claims would be misleading.",
+    "Rule weights are deterministic operational heuristics tuned to the assessment scenario, not statistically calibrated probabilities.",
+    "No real-time streaming, automatic account blocking, or external payment/identity integrations are included."
+  ],
+  "high_value_threshold_version": "hv-baseline-v1.0",
+  "temporal_rule": "lower_boundary <= event_timestamp < as_of_timestamp (UTC)"
+}
