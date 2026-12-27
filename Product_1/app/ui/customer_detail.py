@@ -222,7 +222,13 @@ def render(client: RiskRadarClient) -> None:
 
     with tab_case:
         st.markdown("#### Investigation Case Management")
-        st.caption("Analyst decisions are stored separately from the original synthetic `reviewed_outcomes` table.")
+        if st.button("Open Full Enterprise Case in Case Management →", use_container_width=True):
+            st.session_state["case_prefill_customer_id"] = customer_id
+            st.session_state["case_prefill_risk_snapshot_id"] = current["snapshot_id"]
+            st.session_state["case_prefill_source_type"] = "CUSTOMER_INVESTIGATION"
+            st.session_state["active_page"] = "Case Management"
+            st.rerun()
+        st.caption("Legacy `/api/v1/investigations` panel preserved below for backward compatibility.")
         cases = cases_resp.get("items", [])
         user = st.session_state.get("user", {})
 

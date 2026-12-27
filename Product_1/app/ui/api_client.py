@@ -253,3 +253,102 @@ class RiskRadarClient:
         limit: int = 100,
     ) -> dict[str, Any]:
         return self._request("GET", "/audit-logs", params={"action": action, "actor": actor, "limit": limit})
+
+    # ------------------------------------------------------------------
+    # Prompt 07 — Enterprise Case Management (/api/v1/cases)
+    # ------------------------------------------------------------------
+    def case_users(self) -> dict[str, Any]:
+        return self._request("GET", "/cases/users")
+
+    def case_dashboard(self) -> dict[str, Any]:
+        return self._request("GET", "/cases/dashboard/summary")
+
+    def case_sla_summary(self) -> dict[str, Any]:
+        return self._request("GET", "/cases/sla/summary")
+
+    def case_workload(self) -> dict[str, Any]:
+        return self._request("GET", "/cases/workload")
+
+    def cases_list(
+        self,
+        *,
+        queue: str = "team",
+        status: Optional[str] = None,
+        priority: Optional[str] = None,
+        assigned_to: Optional[str] = None,
+        customer_id: Optional[str] = None,
+        overdue_only: bool = False,
+        search: Optional[str] = None,
+        sort_by: str = "priority_due",
+        offset: int = 0,
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        path = "/cases" if queue == "all" else f"/cases/queues/{queue}"
+        params: dict[str, Any] = {
+            "status": status,
+            "priority": priority,
+            "overdue_only": overdue_only if overdue_only else None,
+            "search": search,
+            "sort_by": sort_by,
+            "offset": offset,
+            "limit": limit,
+        }
+        if queue in ("all", "team"):
+            params["assigned_to"] = assigned_to
+        if queue == "all":
+            params["customer_id"] = customer_id
+        return self._request("GET", path, params=params)
+
+    def case_detail(self, case_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/cases/{case_id}")
+
+    def case_create(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", "/cases", json_body=payload)
+
+    def case_update(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("PATCH", f"/cases/{case_id}", json_body=payload)
+
+    def case_transition(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/transition", json_body=payload)
+
+    def case_reopen(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/reopen", json_body=payload)
+
+    def case_assign(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/assign", json_body=payload)
+
+    def case_unassign(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/unassign", json_body=payload)
+
+    def case_assignments(self, case_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/cases/{case_id}/assignments")
+
+    def case_notes(self, case_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/cases/{case_id}/notes")
+
+    def case_add_note(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/notes", json_body=payload)
+
+    def case_correct_note(self, case_id: int, note_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/notes/{note_id}/corrections", json_body=payload)
+
+    def case_evidence(self, case_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/cases/{case_id}/evidence")
+
+    def case_add_evidence(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/evidence", json_body=payload)
+
+    def case_decisions(self, case_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/cases/{case_id}/decisions")
+
+    def case_add_decision(self, case_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", f"/cases/{case_id}/decisions", json_body=payload)
+
+    def case_timeline(
+        self, case_id: int, *, event_type: Optional[str] = None, offset: int = 0, limit: int = 50
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            f"/cases/{case_id}/timeline",
+            params={"event_type": event_type, "offset": offset, "limit": limit},
+        )

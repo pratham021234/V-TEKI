@@ -117,7 +117,7 @@ def render(client: RiskRadarClient) -> None:
 
     # Quick-open investigation action
     st.markdown("#### Open Customer Investigation")
-    oc1, oc2 = st.columns([3, 1])
+    oc1, oc2, oc3 = st.columns([2.6, 1.1, 1.1])
     selected = oc1.selectbox(
         "Select customer from current page",
         options=[r["customer_id"] for r in items],
@@ -131,6 +131,14 @@ def render(client: RiskRadarClient) -> None:
     if oc2.button("Investigate Customer →", type="primary", use_container_width=True):
         st.session_state["selected_customer_id"] = selected
         st.session_state["active_page"] = "Customer Investigation"
+        st.rerun()
+    if oc3.button("Open Case →", use_container_width=True):
+        row_obj = next((r for r in items if r["customer_id"] == selected), None)
+        st.session_state["case_prefill_customer_id"] = selected
+        if row_obj and row_obj.get("snapshot_id"):
+            st.session_state["case_prefill_risk_snapshot_id"] = row_obj["snapshot_id"]
+        st.session_state["case_prefill_source_type"] = "RISK_QUEUE"
+        st.session_state["active_page"] = "Case Management"
         st.rerun()
 
     # Pagination controls

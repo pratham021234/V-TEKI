@@ -28,10 +28,14 @@ def record_audit(
     entity_id: str | None = None,
     status: str = "success",
     details: dict[str, Any] | None = None,
+    request_id: str | None = None,
     commit: bool = False,
 ) -> AuditLog:
     """Append an audit log entry. Never logs raw secrets or credentials."""
-    safe_details = sanitize_dict(details or {})
+    merged = dict(details or {})
+    if request_id:
+        merged["request_id"] = request_id
+    safe_details = sanitize_dict(merged)
     entry = AuditLog(
         action=action,
         actor=actor,

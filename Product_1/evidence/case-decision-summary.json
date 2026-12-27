@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "decisions": [
+    {
+      "id": 1,
+      "case_id": 1,
+      "decision": "SUSPICIOUS_ACTIVITY_IDENTIFIED",
+      "findings": "Coordinated velocity pattern.",
+      "rationale": "Aligned rules, anomaly, and tx ledger.",
+      "decided_by": "analyst2",
+      "decided_at": "2026-12-27T05:13:18Z",
+      "supporting_evidence_references": [
+        "EVD-000001"
+      ],
+      "no_evidence_reason": null,
+      "requires_follow_up": true,
+      "follow_up_summary": "Customer verification outreach.",
+      "decision_origin": "HUMAN_ANALYST"
+    }
+  ],
+  "confirmed_fraud_auto_derived": false
+}

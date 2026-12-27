@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "evidence_count": 4,
+  "evidence_items": [
+    {
+      "id": 1,
+      "case_id": 1,
+      "evidence_reference": "EVD-000001",
+      "evidence_type": "RISK_RULE",
+      "title": "Initial Rule Assessment (risk-rules-v1.0)",
+      "description": "Captured score=100.0/100 (critical) as of 2026-10-31T23:59:59Z.",
+      "source_type": "risk_snapshots",
+      "source_reference": "1",
+      "captured_at": "2026-10-31T23:59:59Z",
+      "recorded_at": "2026-12-27T05:13:18Z",
+      "recorded_by": "admin",
+      "integrity_hash": "9e1dbac5f9a33e863a8d980ff2e466246747540468fcfae6d8110ef2eea7e9d5",
+      "metadata": {
+        "auto_linked_on_creation": true,
+        "source_id": 1,
+        "source_table": "risk_snapshots"
+      },
+      "is_sensitive": false
+    },
+    {
+      "id": 2,
+      "case_id": 1,
+      "evidence_reference": "EVD-000002",
+      "evidence_type": "ANOMALY_RESULT",
+      "title": "Initial Anomaly Result (isolation-forest-v1.0)",
+      "description": "Captured anomaly_score=92.63 (flag=True) as of 2026-10-31T23:59:59Z.",
+      "source_type": "anomaly_results",
+      "source_reference": "1",
+      "captured_at": "2026-10-31T23:59:59Z",
+      "recorded_at": "2026-12-27T05:13:18Z",
+      "recorded_by": "admin",
+      "integrity_hash": "22bb2ef7d6d38b3642d36d382ef9c749128bb70643e8b4255aaaca9c3b659481",
+      "metadata": {
+        "auto_linked_on_creation": true,
+        "source_id": 1,
+        "source_table": "anomaly_results"
+      },
+      "is_sensitive": false
+    },
+    {
+      "id": 3,
+      "case_id": 1,
+      "evidence_reference": "EVD-000003",
+      "evidence_type": "FEATURE_SNAPSHOT",
+      "title": "Initial Feature Snapshot (features-v1.0)",
+      "description": "Observation status=sufficient as of 2026-10-31T23:59:59Z.",
+      "source_type": "feature_snapshots",
+      "source_reference": "1",
+      "captured_at": "2026-10-31T23:59:59Z",
+      "recorded_at": "2026-12-27T05:13:18Z",
+      "recorded_by": "admin",
+      "integrity_hash": "6e064329150a95960a9b21881f16518e3d2c6a533bac05afef688d48c00b58ec",
+      "metadata": {
+        "auto_linked_on_creation": true,
+        "source_id": 1,
+        "source_table": "feature_snapshots"
+      },
+      "is_sensitive": false
+    },
+    {
+      "id": 4,
+      "case_id": 1,
+      "evidence_reference": "EVD-000004",
+      "evidence_type": "TRANSACTION_PATTERN",
+      "title": "Verified top-up tx",
+      "description": "Ledger match.",
+      "source_type": "transactions",
+      "source_reference": "TXN-00001",
+      "captured_at": "2026-12-27T05:13:18Z",
+      "recorded_at": "2026-12-27T05:13:18Z",
+      "recorded_by": "analyst2",
+      "integrity_hash": "af78994c16d615cad1d9f72cdf4c1ef43211509adafd32633716e017059b8b91",
+      "metadata": {
+        "resolution": {
+          "amount": "103000.00",
+          "currency": "IDR",
+          "resolved": true,
+          "status": "successful",
+          "table": "transactions",
+          "transaction_id": "TXN-00001"
+        }
+      },
+      "is_sensitive": false
+    }
+  ],
+  "note_revision_count": 1,
+  "original_note_preserved": true
+}

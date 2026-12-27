@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "case_audit_events_count": 14,
+  "distinct_case_audit_actions": [
+    "CASE_CLOSED",
+    "CASE_CREATED",
+    "CASE_DECISION_RECORDED",
+    "CASE_ESCALATED",
+    "CASE_EVIDENCE_ADDED",
+    "CASE_NOTE_ADDED",
+    "CASE_NOTE_CORRECTED",
+    "CASE_REASSIGNED",
+    "CASE_REOPENED",
+    "CASE_RESOLVED",
+    "CASE_STATUS_CHANGED"
+  ],
+  "customer_context_legacy_blocked_pts": 0
+}

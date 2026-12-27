@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "sla_summary": {
+    "sla_basis": "elapsed_calendar_hours_utc",
+    "targets_hours": {
+      "CRITICAL": 4,
+      "HIGH": 24,
+      "MEDIUM": 72,
+      "LOW": 120
+    },
+    "overdue_active": 1,
+    "distribution": {
+      "ON_TRACK": 2,
+      "AT_RISK": 0,
+      "OVERDUE": 1,
+      "MET": 0,
+      "CLOSED_LATE": 0
+    },
+    "total_cases": 3
+  },
+  "dashboard_status_distribution": {
+    "OPEN": 2,
+    "IN_PROGRESS": 1,
+    "PENDING_INFORMATION": 0,
+    "ESCALATED": 0,
+    "PENDING_REVIEW": 0,
+    "RESOLVED": 0,
+    "CLOSED": 0
+  },
+  "overdue_case_detected": "RR-CASE-000002"
+}

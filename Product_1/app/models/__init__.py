@@ -2,6 +2,15 @@
 
 from app.models.anomaly import AnomalyModel, AnomalyResult
 from app.models.audit import AuditLog, SchemaMetadata, User
+from app.models.case import (
+    InvestigationAssignmentHistory,
+    InvestigationCase,
+    InvestigationDecision,
+    InvestigationEvidence,
+    InvestigationNote,
+    InvestigationNoteRevision,
+    InvestigationStatusHistory,
+)
 from app.models.customer import Customer
 from app.models.device import Device
 from app.models.ingestion import IngestionRun, QuarantineRecord
@@ -20,7 +29,14 @@ __all__ = [
     "FeatureSnapshot",
     "IngestionRun",
     "Investigation",
+    "InvestigationAssignmentHistory",
+    "InvestigationCase",
+    "InvestigationDecision",
+    "InvestigationEvidence",
     "InvestigationHistory",
+    "InvestigationNote",
+    "InvestigationNoteRevision",
+    "InvestigationStatusHistory",
     "LoginEvent",
     "QuarantineRecord",
     "ReviewedOutcome",

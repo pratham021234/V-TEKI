@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "final_status": "IN_PROGRESS",
+  "reopen_count": 1,
+  "version_number": 8,
+  "timeline_event_count": 16,
+  "sample_timeline": [
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "ASSIGNMENT",
+      "actor": "admin",
+      "summary": "Assigned: UNASSIGNED -> analyst",
+      "detail": "Initial assignment at case creation."
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "ASSIGNMENT",
+      "actor": "admin",
+      "summary": "Assigned: analyst -> analyst2",
+      "detail": "Load balancing escalation"
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "CASE_CREATED",
+      "actor": "admin",
+      "summary": "NEW -> OPEN: Top queue priority.",
+      "detail": "Case opened (CUSTOMER_INVESTIGATION)."
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "CLOSURE",
+      "actor": "admin",
+      "summary": "RESOLVED -> CLOSED: QA signed off",
+      "detail": ""
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "DECISION",
+      "actor": "analyst2",
+      "summary": "Human decision: SUSPICIOUS_ACTIVITY_IDENTIFIED",
+      "detail": "Aligned rules, anomaly, and tx ledger."
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "ESCALATION",
+      "actor": "analyst2",
+      "summary": "IN_PROGRESS -> ESCALATED: Multi-rule hit",
+      "detail": ""
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "EVIDENCE",
+      "actor": "admin",
+      "summary": "Evidence EVD-000001 (RISK_RULE)",
+      "detail": "Initial Rule Assessment (risk-rules-v1.0)"
+    },
+    {
+      "timestamp": "2026-12-27T05:13:18Z",
+      "event_type": "EVIDENCE",
+      "actor": "admin",
+      "summary": "Evidence EVD-000002 (ANOMALY_RESULT)",
+      "detail": "Initial Anomaly Result (isolation-forest-v1.0)"
+    }
+  ]
+}

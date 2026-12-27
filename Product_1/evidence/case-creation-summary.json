@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "isolated_db": true,
+  "cases_created": 3,
+  "duplicate_safeguard_blocked": true,
+  "sample_case_reference": "RR-CASE-000001",
+  "linked_risk_snapshot_id": 1,
+  "linked_anomaly_result_id": 1,
+  "linked_feature_snapshot_id": 1
+}

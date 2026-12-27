@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-27T05:13:18Z",
+  "assignment_history": [
+    {
+      "id": 1,
+      "case_id": 1,
+      "previous_assignee": null,
+      "new_assignee": "analyst",
+      "assigned_by": "admin",
+      "assigned_at": "2026-12-27T05:13:18Z",
+      "reason": "Initial assignment at case creation.",
+      "request_id": null
+    },
+    {
+      "id": 3,
+      "case_id": 1,
+      "previous_assignee": "analyst",
+      "new_assignee": "analyst2",
+      "assigned_by": "admin",
+      "assigned_at": "2026-12-27T05:13:18Z",
+      "reason": "Load balancing escalation",
+      "request_id": null
+    }
+  ],
+  "workload": {
+    "assignees": [
+      {
+        "username": "admin",
+        "display_name": "Risk Administrator Demo",
+        "role": "admin",
+        "is_active": true,
+        "total_active": 0,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "overdue": 0
+      },
+      {
+        "username": "analyst",
+        "display_name": "Risk Analyst Demo",
+        "role": "analyst",
+        "is_active": true,
+        "total_active": 0,
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "overdue": 0
+      },
+      {
+        "username": "analyst2",
+        "display_name": "Senior Risk Analyst",
+        "role": "analyst",
+        "is_active": true,
+        "total_active": 2,
+        "CRITICAL": 1,
+        "HIGH": 0,
+        "MEDIUM": 1,
+        "LOW": 0,
+        "overdue": 0
+      }
+    ],
+    "unassigned": {
+      "total_active": 1,
+      "CRITICAL": 0,
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "overdue": 1
+    }
+  }
+}

@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from app.ui import customer_detail, data_quality, investigation_history, methodology, model_comparison, queue
+from app.ui import cases, customer_detail, data_quality, investigation_history, methodology, model_comparison, queue
 from app.ui.api_client import ApiError, DEFAULT_API_BASE_URL, RiskRadarClient
 from app.ui.theme import CATEGORY_COLORS, inject_theme, kpi_card, page_header
 
@@ -86,6 +86,7 @@ def _render_sidebar() -> RiskRadarClient:
             "Executive Overview",
             "Investigation Queue",
             "Customer Investigation",
+            "Case Management",
             "Data Quality & Ingestion",
             "Model Comparison",
             "Case History & Audit",
@@ -303,6 +304,8 @@ def main() -> None:
         queue.render(client)
     elif page == "Customer Investigation":
         customer_detail.render(client)
+    elif page == "Case Management":
+        cases.render(client)
     elif page == "Data Quality & Ingestion":
         data_quality.render(client)
     elif page == "Model Comparison":
