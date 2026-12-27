@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-10-15T12:00:00Z",
+  "injected_future_items": [
+    "device shared by CUST-TP at 2026-10-20T00:00:00Z",
+    "failed login exactly at cutoff 2026-10-15T12:00:00Z",
+    "top_up 950000 IDR at 2026-10-16T10:00:00Z",
+    "reviewed_outcome confirmed_fraud at 2026-11-05T10:00:00Z"
+  ],
+  "features_before": {
+    "failed_logins_24h": 1,
+    "failed_logins_7d": 1,
+    "new_devices_7d": 1,
+    "unique_devices_30d": 1,
+    "shared_device_accounts": 0,
+    "topups_1h": 1,
+    "topup_amount_24h": 150000.0,
+    "high_value_transactions_24h": 0,
+    "rapid_transactions_10m": 1,
+    "failed_login_to_purchase": false,
+    "new_device_failed_login_high_value_seq": false,
+    "event_count_total_prior": 2
+  },
+  "features_after_recompute": {
+    "failed_logins_24h": 1,
+    "failed_logins_7d": 1,
+    "new_devices_7d": 1,
+    "unique_devices_30d": 1,
+    "shared_device_accounts": 0,
+    "topups_1h": 1,
+    "topup_amount_24h": 150000.0,
+    "high_value_transactions_24h": 0,
+    "rapid_transactions_10m": 1,
+    "failed_login_to_purchase": false,
+    "new_device_failed_login_high_value_seq": false,
+    "event_count_total_prior": 2
+  },
+  "identical": true,
+  "result": "PASS"
+}

@@ -1,0 +1,27 @@
+{
+  "initial_generation": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "feature_version": "features-v1.0",
+    "customers_processed": 300,
+    "newly_computed": 300,
+    "idempotent_reused": 0,
+    "elapsed_ms": 846.9,
+    "observation_status_distribution": {
+      "sufficient": 288,
+      "no_activity": 12
+    }
+  },
+  "idempotent_repeat": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "feature_version": "features-v1.0",
+    "customers_processed": 300,
+    "newly_computed": 0,
+    "idempotent_reused": 300,
+    "elapsed_ms": 167.19,
+    "observation_status_distribution": {
+      "sufficient": 288,
+      "no_activity": 12
+    }
+  },
+  "total_feature_snapshots_in_db": 1500
+}

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import select
@@ -18,11 +20,18 @@ from app.models.device import Device
 from app.models.login_event import LoginEvent
 from app.models.risk_snapshot import FeatureSnapshot
 from app.models.transaction import Transaction
+from app.services.feature_registry import HIGH_VALUE_THRESHOLD_VERSION
 from app.services.normalization_service import normalize_timestamp_utc, parse_utc_datetime
 
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _to_decimal(value: Any) -> Decimal:
+    if isinstance(value, Decimal):
+        return value.quantize(Decimal("0.01"))
+    return Decimal(str(value)).quantize(Decimal("0.01"))
 
 
 def _max_rolling_10m_count(timestamps: list[datetime]) -> tuple[int, list[int]]:
@@ -52,13 +61,20 @@ def compute_customer_features_from_data(
     logins: list[LoginEvent],
     transactions: list[Transaction],
     high_value_tx_threshold: float,
+    feature_version: str = FEATURE_VERSION,
 ) -> dict[str, Any]:
-    """Pure point-in-time feature computation helper (easy to unit-test without DB)."""
+    """Pure point-in-time feature computation helper (strictly enforces event_timestamp < as_of).
+
+    Interval semantics: [as_of - window, as_of) — lower boundary inclusive, upper strictly exclusive.
+    Monetary arithmetic uses Decimal to avoid floating-point drift.
+    Never accepts or reads reviewed_outcomes.
+    """
     as_of_dt = parse_utc_datetime(as_of_utc)
     w_1h = as_of_dt - timedelta(hours=1)
     w_24h = as_of_dt - timedelta(hours=24)
     w_7d = as_of_dt - timedelta(days=7)
     w_30d = as_of_dt - timedelta(days=30)
+    hv_threshold = _to_decimal(high_value_tx_threshold)
 
     # Deduplicate defensively by primary key AND strictly exclude events at or after as_of
     seen_login_ids: set[str] = set()
@@ -104,7 +120,7 @@ def compute_customer_features_from_data(
         if dt >= w_30d and tx.device_id:
             devices_30d.add(tx.device_id)
 
-    # 5. Shared device accounts strictly < as_of (via device_fingerprint)
+    # 5. Shared device accounts strictly < as_of (via device_fingerprint; distinct customers only)
     shared_accounts: set[str] = set()
     shared_device_ids: list[str] = []
     for dev, _ in prior_devices:
@@ -118,18 +134,21 @@ def compute_customer_features_from_data(
             shared_accounts.update(peer_customers)
             shared_device_ids.append(dev.device_id)
 
-    # 6 & 7. Top-ups 1h count and 24h total amount
+    # 6 & 7. SUCCESSFUL top-ups 1h count and 24h total amount (Decimal-safe)
     topups_1h_list = [
-        tx for tx, dt in prior_txns if tx.transaction_type == "top_up" and dt >= w_1h
+        tx for tx, dt in prior_txns
+        if tx.transaction_type == "top_up" and tx.status == "successful" and dt >= w_1h
     ]
     topups_24h_list = [
-        tx for tx, dt in prior_txns if tx.transaction_type == "top_up" and dt >= w_24h
+        tx for tx, dt in prior_txns
+        if tx.transaction_type == "top_up" and tx.status == "successful" and dt >= w_24h
     ]
-    topup_amount_24h = round(sum(float(tx.amount) for tx in topups_24h_list), 2)
+    topup_amount_24h_dec = sum((_to_decimal(tx.amount) for tx in topups_24h_list), Decimal("0.00"))
+    topup_amount_24h = float(topup_amount_24h_dec.quantize(Decimal("0.01")))
 
-    # 8. High-value transactions 24h
+    # 8. High-value transactions 24h (static customer-independent threshold, Decimal comparison)
     high_value_24h_list = [
-        tx for tx, dt in prior_txns if float(tx.amount) >= high_value_tx_threshold and dt >= w_24h
+        tx for tx, dt in prior_txns if _to_decimal(tx.amount) >= hv_threshold and dt >= w_24h
     ]
 
     # 9. Rapid transactions within any 10-minute rolling window in preceding 24h
@@ -137,11 +156,13 @@ def compute_customer_features_from_data(
     rapid_10m_count, rapid_indices = _max_rolling_10m_count([dt for _, dt in tx_24h_pairs])
     rapid_tx_ids = [tx_24h_pairs[i][0].transaction_id for i in rapid_indices]
 
-    # 10. Failed login preceding a purchase/transfer/withdrawal within 2h (in last 7d, all < as_of)
+    # 10. Failed login preceding a SUCCESSFUL purchase/transfer/withdrawal within 2h (in last 7d, all < as_of)
     spend_7d = [
         (tx, dt)
         for tx, dt in prior_txns
-        if dt >= w_7d and tx.transaction_type in {"wallet_purchase", "transfer", "withdrawal"}
+        if dt >= w_7d
+        and tx.status == "successful"
+        and tx.transaction_type in {"wallet_purchase", "transfer", "withdrawal"}
     ]
     failed_7d_pairs = [(ev, dt) for ev, dt in prior_logins if ev.login_status == "failed" and dt >= w_7d]
     seq_fl_purchase_evidence: list[str] = []
@@ -157,11 +178,11 @@ def compute_customer_features_from_data(
             seq_fl_purchase_evidence.extend(matched_fails[:3])
             seq_fl_purchase_evidence.append(tx.transaction_id)
 
-    # 11. New device (7d) followed by failed login(s) and high-value transaction (7d, all < as_of)
+    # 11. New device (7d) followed by failed login(s) and high-value successful spend transaction (7d, all < as_of)
     high_value_7d_pairs = [
         (tx, dt)
-        for tx, dt in prior_txns
-        if dt >= w_7d and float(tx.amount) >= high_value_tx_threshold and tx.transaction_type in {"wallet_purchase", "transfer", "withdrawal"}
+        for tx, dt in spend_7d
+        if _to_decimal(tx.amount) >= hv_threshold
     ]
     new_dev_seq = False
     new_dev_seq_evidence: dict[str, list[str]] = {"device_ids": [], "login_event_ids": [], "transaction_ids": []}
@@ -215,13 +236,25 @@ def compute_customer_features_from_data(
     }
 
     evidence: dict[str, Any] = {
+        "calculation_version": feature_version,
+        "high_value_threshold_version": HIGH_VALUE_THRESHOLD_VERSION,
+        "high_value_tx_threshold_idr": float(hv_threshold),
+        "windows": {
+            "1h_start": w_1h.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "24h_start": w_24h.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "7d_start": w_7d.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "30d_start": w_30d.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "as_of_exclusive": as_of_utc,
+        },
         "failed_logins_24h_ids": [ev.event_id for ev in failed_24h],
         "failed_logins_7d_ids": [ev.event_id for ev in failed_7d],
         "new_device_ids_7d": [d.device_id for d in new_devices_7d_list],
+        "unique_device_ids_30d": sorted(devices_30d),
         "shared_device_ids": sorted(set(shared_device_ids)),
         "shared_account_ids": sorted(shared_accounts),
         "topups_1h_ids": [tx.transaction_id for tx in topups_1h_list],
         "topups_24h_ids": [tx.transaction_id for tx in topups_24h_list],
+        "topup_amount_24h_decimal": f"{topup_amount_24h_dec:.2f}",
         "high_value_24h_ids": [tx.transaction_id for tx in high_value_24h_list],
         "rapid_10m_tx_ids": rapid_tx_ids,
         "failed_login_to_purchase_ids": list(dict.fromkeys(seq_fl_purchase_evidence)),
@@ -231,7 +264,7 @@ def compute_customer_features_from_data(
     return {
         "customer_id": customer_id,
         "as_of": as_of_utc,
-        "feature_version": FEATURE_VERSION,
+        "feature_version": feature_version,
         "features": features,
         "observation_status": observation_status,
         "missing_data_flags": missing_flags,
@@ -273,16 +306,43 @@ def generate_and_persist_features(
     db: Session,
     *,
     customer_id: str,
-    as_of: str,
+    as_of: str | None = None,
+    feature_version: str | None = None,
+    force_recompute: bool = False,
     commit: bool = True,
 ) -> tuple[FeatureSnapshot, dict[str, Any]]:
-    """Generate point-in-time features for one customer and upsert FeatureSnapshot."""
+    """Generate point-in-time features for one customer with explicit snapshot idempotency.
+
+    Existing snapshots for (customer_id, as_of, feature_version) are NOT silently overwritten
+    unless force_recompute=True; repeated calls return the persisted immutable snapshot.
+    """
     settings = get_settings()
-    as_of_utc = normalize_timestamp_utc(as_of)
+    as_of_utc = normalize_timestamp_utc(as_of) if as_of else _utc_now()
+    f_ver = feature_version or settings.feature_version
 
     customer = db.get(Customer, customer_id)
     if customer is None:
         raise NotFoundError(f"Customer '{customer_id}' was not found.", error_code="customer_not_found")
+
+    existing = db.execute(
+        select(FeatureSnapshot).where(
+            FeatureSnapshot.customer_id == customer_id,
+            FeatureSnapshot.as_of == as_of_utc,
+            FeatureSnapshot.feature_version == f_ver,
+        )
+    ).scalar_one_or_none()
+
+    if existing is not None and not force_recompute:
+        return existing, {
+            "customer_id": existing.customer_id,
+            "as_of": existing.as_of,
+            "feature_version": existing.feature_version,
+            "features": json.loads(existing.features_json),
+            "observation_status": existing.observation_status,
+            "missing_data_flags": json.loads(existing.missing_data_flags_json),
+            "evidence": json.loads(existing.evidence_json),
+            "idempotent_reused": True,
+        }
 
     devices = db.execute(
         select(Device).where(Device.customer_id == customer_id, Device.first_seen_at < as_of_utc)
@@ -311,22 +371,16 @@ def generate_and_persist_features(
         logins=list(logins),
         transactions=list(txns),
         high_value_tx_threshold=settings.high_value_tx_threshold,
+        feature_version=f_ver,
     )
-
-    existing = db.execute(
-        select(FeatureSnapshot).where(
-            FeatureSnapshot.customer_id == customer_id,
-            FeatureSnapshot.as_of == as_of_utc,
-            FeatureSnapshot.feature_version == settings.feature_version,
-        )
-    ).scalar_one_or_none()
+    payload["idempotent_reused"] = False
 
     now = _utc_now()
     if existing is None:
         snap = FeatureSnapshot(
             customer_id=customer_id,
             as_of=as_of_utc,
-            feature_version=settings.feature_version,
+            feature_version=f_ver,
             features_json=json.dumps(payload["features"]),
             observation_status=payload["observation_status"],
             missing_data_flags_json=json.dumps(payload["missing_data_flags"]),
@@ -353,16 +407,19 @@ def generate_and_persist_features(
 def generate_features_batch(
     db: Session,
     *,
-    as_of: str,
+    as_of: str | None = None,
     customer_ids: list[str] | None = None,
+    feature_version: str | None = None,
+    force_recompute: bool = False,
     commit: bool = True,
 ) -> list[tuple[FeatureSnapshot, dict[str, Any]]]:
-    """Generate and persist point-in-time features efficiently for a population."""
+    """Generate and persist point-in-time features efficiently in a single cache pass (no N+1)."""
     settings = get_settings()
-    as_of_utc = normalize_timestamp_utc(as_of)
+    as_of_utc = normalize_timestamp_utc(as_of) if as_of else _utc_now()
+    f_ver = feature_version or settings.feature_version
 
     if customer_ids:
-        customers = db.execute(select(Customer).where(Customer.customer_id.in_(customer_ids))).scalars().all()
+        customers = db.execute(select(Customer).where(Customer.customer_id.in_(customer_ids)).order_by(Customer.customer_id)).scalars().all()
     else:
         customers = db.execute(select(Customer).order_by(Customer.customer_id)).scalars().all()
 
@@ -372,7 +429,7 @@ def generate_features_batch(
         for s in db.execute(
             select(FeatureSnapshot).where(
                 FeatureSnapshot.as_of == as_of_utc,
-                FeatureSnapshot.feature_version == settings.feature_version,
+                FeatureSnapshot.feature_version == f_ver,
             )
         ).scalars().all()
     }
@@ -381,6 +438,23 @@ def generate_features_batch(
     results: list[tuple[FeatureSnapshot, dict[str, Any]]] = []
     for cust in customers:
         cid = cust.customer_id
+        snap = existing_map.get(cid)
+        if snap is not None and not force_recompute:
+            results.append((
+                snap,
+                {
+                    "customer_id": snap.customer_id,
+                    "as_of": snap.as_of,
+                    "feature_version": snap.feature_version,
+                    "features": json.loads(snap.features_json),
+                    "observation_status": snap.observation_status,
+                    "missing_data_flags": json.loads(snap.missing_data_flags_json),
+                    "evidence": json.loads(snap.evidence_json),
+                    "idempotent_reused": True,
+                },
+            ))
+            continue
+
         payload = compute_customer_features_from_data(
             customer_id=cid,
             as_of_utc=as_of_utc,
@@ -389,13 +463,15 @@ def generate_features_batch(
             logins=logins_by_cust.get(cid, []),
             transactions=txns_by_cust.get(cid, []),
             high_value_tx_threshold=settings.high_value_tx_threshold,
+            feature_version=f_ver,
         )
-        snap = existing_map.get(cid)
+        payload["idempotent_reused"] = False
+
         if snap is None:
             snap = FeatureSnapshot(
                 customer_id=cid,
                 as_of=as_of_utc,
-                feature_version=settings.feature_version,
+                feature_version=f_ver,
                 features_json=json.dumps(payload["features"]),
                 observation_status=payload["observation_status"],
                 missing_data_flags_json=json.dumps(payload["missing_data_flags"]),
@@ -417,6 +493,44 @@ def generate_features_batch(
     return results
 
 
+def generate_features_batch_with_metrics(
+    db: Session,
+    *,
+    as_of: str | None = None,
+    customer_ids: list[str] | None = None,
+    feature_version: str | None = None,
+    force_recompute: bool = False,
+) -> dict[str, Any]:
+    """Run batch generation and return execution metrics including runtime in ms."""
+    settings = get_settings()
+    as_of_utc = normalize_timestamp_utc(as_of) if as_of else _utc_now()
+    f_ver = feature_version or settings.feature_version
+    t0 = time.perf_counter()
+    pairs = generate_features_batch(
+        db,
+        as_of=as_of_utc,
+        customer_ids=customer_ids,
+        feature_version=f_ver,
+        force_recompute=force_recompute,
+        commit=True,
+    )
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    reused = sum(1 for _, p in pairs if p.get("idempotent_reused"))
+    obs_dist: dict[str, int] = {}
+    for _, p in pairs:
+        st = p["observation_status"]
+        obs_dist[st] = obs_dist.get(st, 0) + 1
+    return {
+        "as_of": as_of_utc,
+        "feature_version": f_ver,
+        "customers_processed": len(pairs),
+        "newly_computed": len(pairs) - reused,
+        "idempotent_reused": reused,
+        "elapsed_ms": elapsed_ms,
+        "observation_status_distribution": obs_dist,
+    }
+
+
 def get_latest_feature_snapshot(db: Session, customer_id: str, as_of: str | None = None) -> FeatureSnapshot:
     customer = db.get(Customer, customer_id)
     if customer is None:
@@ -432,3 +546,21 @@ def get_latest_feature_snapshot(db: Session, customer_id: str, as_of: str | None
             error_code="feature_snapshot_not_found",
         )
     return snap
+
+
+def get_feature_history(
+    db: Session,
+    customer_id: str,
+    *,
+    offset: int = 0,
+    limit: int = 50,
+) -> tuple[int, list[FeatureSnapshot]]:
+    customer = db.get(Customer, customer_id)
+    if customer is None:
+        raise NotFoundError(f"Customer '{customer_id}' was not found.", error_code="customer_not_found")
+    all_rows = db.execute(
+        select(FeatureSnapshot)
+        .where(FeatureSnapshot.customer_id == customer_id)
+        .order_by(FeatureSnapshot.as_of.asc(), FeatureSnapshot.id.asc())
+    ).scalars().all()
+    return len(all_rows), list(all_rows[offset : offset + limit])

@@ -7,7 +7,16 @@ from pydantic import BaseModel, Field
 
 class FeatureGenerateRequest(BaseModel):
     customer_id: Optional[str] = Field(default=None, description="Single customer ID, or omit for batch.")
-    as_of: str = Field(..., description="UTC cutoff timestamp (strictly excludes events >= as_of).")
+    as_of: Optional[str] = Field(default=None, description="UTC cutoff timestamp (strictly excludes events >= as_of). Defaults to current UTC.")
+    feature_version: Optional[str] = Field(default=None, description="Optional feature version override.")
+    force_recompute: bool = Field(default=False, description="Explicitly recompute even if snapshot already exists.")
+
+
+class FeatureBatchRequest(BaseModel):
+    as_of: Optional[str] = Field(default=None, description="UTC cutoff timestamp. Defaults to current UTC.")
+    customer_ids: Optional[list[str]] = None
+    feature_version: Optional[str] = None
+    force_recompute: bool = False
 
 
 class RiskScoreRequest(BaseModel):

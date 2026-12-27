@@ -5,62 +5,67 @@ rootdir: D:\Projects\V-TEKI\Product_1
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0, cov-6.0.0
-collecting ... collected 57 items
+collecting ... collected 62 items
 
 tests/challenge/test_duplicates.py::test_repeated_ingestion_does_not_double_count PASSED [  1%]
 tests/challenge/test_failure_cases.py::test_malformed_csv_headers_fails_ingestion_cleanly PASSED [  3%]
-tests/challenge/test_failure_cases.py::test_missing_source_file_fails_cleanly PASSED [  5%]
-tests/challenge/test_failure_cases.py::test_compare_returns_unavailable_when_population_empty PASSED [  7%]
+tests/challenge/test_failure_cases.py::test_missing_source_file_fails_cleanly PASSED [  4%]
+tests/challenge/test_failure_cases.py::test_compare_returns_unavailable_when_population_empty PASSED [  6%]
 tests/challenge/test_missing_identifiers.py::test_missing_and_unknown_identifiers_quarantined PASSED [  8%]
-tests/challenge/test_shared_devices.py::test_shared_device_alone_scores_zero PASSED [ 10%]
-tests/challenge/test_shared_devices.py::test_shared_device_with_independent_signal_adds_context_points PASSED [ 12%]
-tests/challenge/test_temporal_leakage.py::test_future_events_and_post_period_reviews_never_leak PASSED [ 14%]
-tests/challenge/test_unknown_customer.py::test_unknown_customer_returns_404_across_endpoints PASSED [ 15%]
-tests/integration/test_database_persistence.py::test_data_survives_engine_dispose_and_reopen PASSED [ 17%]
-tests/integration/test_ingestion_pipeline.py::test_full_ingestion_pipeline_counts_and_normalization PASSED [ 19%]
-tests/integration/test_ingestion_prompt03.py::test_exact_blueprint_counts_and_decimal_storage PASSED [ 21%]
-tests/integration/test_ingestion_prompt03.py::test_single_dataset_ingestion_and_dependency_ordering PASSED [ 22%]
-tests/integration/test_ingestion_prompt03.py::test_conflicting_source_id_is_quarantined_and_not_overwritten PASSED [ 24%]
-tests/integration/test_ingestion_prompt03.py::test_recover_stale_running_runs PASSED [ 26%]
-tests/integration/test_ingestion_prompt03.py::test_invalid_dataset_name_rejected PASSED [ 28%]
-tests/integration/test_ingestion_prompt03.py::test_ingestion_api_pagination_filtering_detail_and_quality PASSED [ 29%]
-tests/integration/test_investigations.py::test_investigation_lifecycle_preserves_history_and_original_labels PASSED [ 31%]
-tests/integration/test_risk_api.py::test_health_and_methodology_public_endpoints PASSED [ 33%]
-tests/integration/test_risk_api.py::test_full_api_workflow PASSED        [ 35%]
-tests/integration/test_security_rbac.py::test_unauthenticated_requests_rejected_401 PASSED [ 36%]
-tests/integration/test_security_rbac.py::test_login_and_wrong_password PASSED [ 38%]
-tests/integration/test_security_rbac.py::test_analyst_blocked_from_admin_endpoints_and_audited PASSED [ 40%]
-tests/integration/test_security_rbac.py::test_sanitize_dict_redacts_sensitive_fields PASSED [ 42%]
-tests/unit/test_anomaly_detection.py::test_isolation_forest_unavailable_when_insufficient_samples PASSED [ 43%]
-tests/unit/test_anomaly_detection.py::test_isolation_forest_unavailable_when_zero_variance PASSED [ 45%]
-tests/unit/test_anomaly_detection.py::test_isolation_forest_ranks_outlier_highest_and_is_reproducible PASSED [ 47%]
-tests/unit/test_data_generation_and_quality.py::test_same_seed_produces_identical_datasets PASSED [ 49%]
-tests/unit/test_data_generation_and_quality.py::test_different_seeds_produce_different_datasets PASSED [ 50%]
-tests/unit/test_data_generation_and_quality.py::test_manifest_matches_actual_csv_counts_and_required_fields PASSED [ 52%]
-tests/unit/test_data_generation_and_quality.py::test_no_real_personal_information_present PASSED [ 54%]
-tests/unit/test_data_generation_and_quality.py::test_expected_sizes_and_valid_relationships_majority PASSED [ 56%]
-tests/unit/test_data_generation_and_quality.py::test_invalid_currency_rejected PASSED [ 57%]
-tests/unit/test_data_generation_and_quality.py::test_cli_safe_overwrite_refuses_without_flag PASSED [ 59%]
-tests/unit/test_features.py::test_window_boundaries_and_sequence_features PASSED [ 61%]
-tests/unit/test_features.py::test_no_activity_and_missing_device_distinguished PASSED [ 63%]
-tests/unit/test_foundation.py::test_app_imports_and_registers_all_required_tables PASSED [ 64%]
-tests/unit/test_foundation.py::test_database_init_creates_all_tables_and_enforces_foreign_keys PASSED [ 66%]
-tests/unit/test_foundation.py::test_transaction_amount_uses_decimal_numeric_column PASSED [ 68%]
-tests/unit/test_foundation.py::test_both_health_endpoints_succeed_and_include_request_id PASSED [ 70%]
-tests/unit/test_foundation.py::test_invalid_configuration_rejected PASSED [ 71%]
-tests/unit/test_foundation.py::test_structured_error_response_on_not_found PASSED [ 73%]
-tests/unit/test_normalization.py::test_normalize_id_strips_and_uppercases PASSED [ 75%]
-tests/unit/test_normalization.py::test_normalize_mixed_valid_timestamps_to_utc PASSED [ 77%]
-tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[] PASSED [ 78%]
-tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[not-a-date] PASSED [ 80%]
-tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[2026-13-45T99:00:00Z] PASSED [ 82%]
-tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[32/01/2026 10:00:00] PASSED [ 84%]
-tests/unit/test_normalization.py::test_normalize_enums_and_booleans PASSED [ 85%]
-tests/unit/test_risk_scoring.py::test_score_capped_at_100_and_reason_codes_registered PASSED [ 87%]
-tests/unit/test_risk_scoring.py::test_scoring_is_deterministic PASSED    [ 89%]
+tests/challenge/test_shared_devices.py::test_shared_device_alone_scores_zero PASSED [  9%]
+tests/challenge/test_shared_devices.py::test_shared_device_with_independent_signal_adds_context_points PASSED [ 11%]
+tests/challenge/test_temporal_leakage.py::test_future_events_and_post_period_reviews_never_leak PASSED [ 12%]
+tests/challenge/test_unknown_customer.py::test_unknown_customer_returns_404_across_endpoints PASSED [ 14%]
+tests/integration/test_database_persistence.py::test_data_survives_engine_dispose_and_reopen PASSED [ 16%]
+tests/integration/test_ingestion_pipeline.py::test_full_ingestion_pipeline_counts_and_normalization PASSED [ 17%]
+tests/integration/test_ingestion_prompt03.py::test_exact_blueprint_counts_and_decimal_storage PASSED [ 19%]
+tests/integration/test_ingestion_prompt03.py::test_single_dataset_ingestion_and_dependency_ordering PASSED [ 20%]
+tests/integration/test_ingestion_prompt03.py::test_conflicting_source_id_is_quarantined_and_not_overwritten PASSED [ 22%]
+tests/integration/test_ingestion_prompt03.py::test_recover_stale_running_runs PASSED [ 24%]
+tests/integration/test_ingestion_prompt03.py::test_invalid_dataset_name_rejected PASSED [ 25%]
+tests/integration/test_ingestion_prompt03.py::test_ingestion_api_pagination_filtering_detail_and_quality PASSED [ 27%]
+tests/integration/test_investigations.py::test_investigation_lifecycle_preserves_history_and_original_labels PASSED [ 29%]
+tests/integration/test_risk_api.py::test_health_and_methodology_public_endpoints PASSED [ 30%]
+tests/integration/test_risk_api.py::test_full_api_workflow PASSED        [ 32%]
+tests/integration/test_security_rbac.py::test_unauthenticated_requests_rejected_401 PASSED [ 33%]
+tests/integration/test_security_rbac.py::test_login_and_wrong_password PASSED [ 35%]
+tests/integration/test_security_rbac.py::test_analyst_blocked_from_admin_endpoints_and_audited PASSED [ 37%]
+tests/integration/test_security_rbac.py::test_sanitize_dict_redacts_sensitive_fields PASSED [ 38%]
+tests/unit/test_anomaly_detection.py::test_isolation_forest_unavailable_when_insufficient_samples PASSED [ 40%]
+tests/unit/test_anomaly_detection.py::test_isolation_forest_unavailable_when_zero_variance PASSED [ 41%]
+tests/unit/test_anomaly_detection.py::test_isolation_forest_ranks_outlier_highest_and_is_reproducible PASSED [ 43%]
+tests/unit/test_data_generation_and_quality.py::test_same_seed_produces_identical_datasets PASSED [ 45%]
+tests/unit/test_data_generation_and_quality.py::test_different_seeds_produce_different_datasets PASSED [ 46%]
+tests/unit/test_data_generation_and_quality.py::test_manifest_matches_actual_csv_counts_and_required_fields PASSED [ 48%]
+tests/unit/test_data_generation_and_quality.py::test_no_real_personal_information_present PASSED [ 50%]
+tests/unit/test_data_generation_and_quality.py::test_expected_sizes_and_valid_relationships_majority PASSED [ 51%]
+tests/unit/test_data_generation_and_quality.py::test_invalid_currency_rejected PASSED [ 53%]
+tests/unit/test_data_generation_and_quality.py::test_cli_safe_overwrite_refuses_without_flag PASSED [ 54%]
+tests/unit/test_feature_prompt04.py::test_unsuccessful_topups_and_lower_boundary_semantics PASSED [ 56%]
+tests/unit/test_feature_prompt04.py::test_timezone_offset_equivalence_and_shared_device_dedup PASSED [ 58%]
+tests/unit/test_feature_prompt04.py::test_snapshot_idempotency_and_versioning PASSED [ 59%]
+tests/unit/test_feature_prompt04.py::test_temporal_leakage_before_and_after_future_insertion PASSED [ 61%]
+tests/unit/test_feature_prompt04.py::test_batch_vs_single_consistency_and_feature_api PASSED [ 62%]
+tests/unit/test_features.py::test_window_boundaries_and_sequence_features PASSED [ 64%]
+tests/unit/test_features.py::test_no_activity_and_missing_device_distinguished PASSED [ 66%]
+tests/unit/test_foundation.py::test_app_imports_and_registers_all_required_tables PASSED [ 67%]
+tests/unit/test_foundation.py::test_database_init_creates_all_tables_and_enforces_foreign_keys PASSED [ 69%]
+tests/unit/test_foundation.py::test_transaction_amount_uses_decimal_numeric_column PASSED [ 70%]
+tests/unit/test_foundation.py::test_both_health_endpoints_succeed_and_include_request_id PASSED [ 72%]
+tests/unit/test_foundation.py::test_invalid_configuration_rejected PASSED [ 74%]
+tests/unit/test_foundation.py::test_structured_error_response_on_not_found PASSED [ 75%]
+tests/unit/test_normalization.py::test_normalize_id_strips_and_uppercases PASSED [ 77%]
+tests/unit/test_normalization.py::test_normalize_mixed_valid_timestamps_to_utc PASSED [ 79%]
+tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[] PASSED [ 80%]
+tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[not-a-date] PASSED [ 82%]
+tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[2026-13-45T99:00:00Z] PASSED [ 83%]
+tests/unit/test_normalization.py::test_normalize_invalid_timestamps_raise[32/01/2026 10:00:00] PASSED [ 85%]
+tests/unit/test_normalization.py::test_normalize_enums_and_booleans PASSED [ 87%]
+tests/unit/test_risk_scoring.py::test_score_capped_at_100_and_reason_codes_registered PASSED [ 88%]
+tests/unit/test_risk_scoring.py::test_scoring_is_deterministic PASSED    [ 90%]
 tests/unit/test_risk_scoring.py::test_zero_signals_scores_zero_low PASSED [ 91%]
-tests/unit/test_validation.py::test_missing_csv_headers_detected PASSED  [ 92%]
-tests/unit/test_validation.py::test_valid_customer_row_normalized PASSED [ 94%]
+tests/unit/test_validation.py::test_missing_csv_headers_detected PASSED  [ 93%]
+tests/unit/test_validation.py::test_valid_customer_row_normalized PASSED [ 95%]
 tests/unit/test_validation.py::test_negative_and_invalid_transaction_amounts_rejected PASSED [ 96%]
 tests/unit/test_validation.py::test_invalid_login_status_and_unknown_tx_type PASSED [ 98%]
 tests/unit/test_validation.py::test_pre_period_reviewed_outcome_quarantined PASSED [100%]
@@ -71,71 +76,4 @@ tests/unit/test_validation.py::test_pre_period_reviewed_outcome_quarantined PASS
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-
----------- coverage: platform win32, python 3.11.6-final-0 -----------
-Name                                    Stmts   Miss  Cover   Missing
----------------------------------------------------------------------
-app\__init__.py                             1      0   100%
-app\api\__init__.py                         0      0   100%
-app\api\dependencies.py                    38      1    97%   41
-app\api\routes\__init__.py                  0      0   100%
-app\api\routes\analytics.py                80      8    90%   42, 46, 67, 100-103, 188, 215-218
-app\api\routes\auth.py                     24      1    96%   58
-app\api\routes\customers.py                83     21    75%   32-47, 80-93, 218, 228
-app\api\routes\features.py                 25     10    60%   27-34, 42-45, 56
-app\api\routes\health.py                   26      2    92%   39-40
-app\api\routes\ingestion.py                89     22    75%   35-47, 133-134, 139-140, 142-143, 145-147, 235-238
-app\api\routes\investigations.py           31      7    77%   34-37, 65-69
-app\api\routes\risk.py                     85     15    82%   66-75, 105-107, 113, 139, 146, 148, 154, 160, 192-195
-app\config.py                              64      4    94%   75-76, 80-81
-app\core\__init__.py                        0      0   100%
-app\core\config.py                          2      0   100%
-app\core\constants.py                      37      0   100%
-app\core\exceptions.py                     33      1    97%   25
-app\core\logging.py                        39      2    95%   23-24
-app\core\security.py                       60      8    87%   35, 44-45, 97, 110, 112, 114-115
-app\database\__init__.py                    0      0   100%
-app\database\base.py                        2      0   100%
-app\database\connection.py                 32      4    88%   44-48
-app\database\init_db.py                    44      7    84%   70-75, 79
-app\main.py                                59      3    95%   98-99, 124
-app\models\__init__.py                     10      0   100%
-app\models\audit.py                        29      0   100%
-app\models\customer.py                     14      0   100%
-app\models\device.py                       13      0   100%
-app\models\ingestion.py                    26      0   100%
-app\models\investigation.py                33      0   100%
-app\models\login_event.py                  14      0   100%
-app\models\reviewed_outcome.py             12      0   100%
-app\models\risk_snapshot.py                42      0   100%
-app\models\transaction.py                  16      0   100%
-app\schemas\__init__.py                     0      0   100%
-app\schemas\auth.py                        13      0   100%
-app\schemas\domain.py                      36      0   100%
-app\schemas\ingestion.py                   24      0   100%
-app\services\__init__.py                    0      0   100%
-app\services\anomaly_service.py           129      2    98%   93, 185
-app\services\audit_service.py              19      0   100%
-app\services\data_quality_service.py      165     12    93%   52, 59-61, 137-138, 161-162, 166, 231-232, 235
-app\services\feature_service.py           220     18    92%   78, 173, 285, 365, 407-411, 416, 424-434
-app\services\ingestion_service.py         217     29    87%   66-67, 94, 103, 295-296, 446-447, 466-480, 502-503, 507-509, 513
-app\services\investigation_service.py      98     27    72%   62, 64, 66, 71-83, 166, 177, 179, 236-251, 257
-app\services\normalization_service.py      74      9    88%   31, 44, 89, 97, 103-106, 110
-app\services\quarantine_service.py         28      4    86%   77-80
-app\services\reason_registry.py            14      1    93%   182
-app\services\risk_engine.py               128     20    84%   195-206, 322-325, 376, 383-387
-app\services\validation_service.py        134     19    86%   56, 63-64, 85, 97, 105-106, 108, 115-116, 137, 193, 209, 251, 285, 288, 290, 304-305
-app\ui\__init__.py                          0      0   100%
-app\ui\api_client.py                       95     95     0%   7-232
-app\ui\customer_detail.py                 162    162     0%   3-279
-app\ui\dashboard.py                       165    165     0%   7-315
-app\ui\data_quality.py                    106    106     0%   3-215
-app\ui\investigation_history.py            43     43     0%   3-83
-app\ui\methodology.py                      36     36     0%   3-56
-app\ui\model_comparison.py                 56     56     0%   3-124
-app\ui\queue.py                            48     48     0%   3-133
-app\ui\theme.py                            15     15     0%   3-161
----------------------------------------------------------------------
-TOTAL                                    3088    983    68%
-
-================== 57 passed, 1 warning in 171.47s (0:02:51) ==================
+================== 62 passed, 1 warning in 102.16s (0:01:42) ==================

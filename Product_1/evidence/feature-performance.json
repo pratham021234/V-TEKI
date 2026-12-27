@@ -1,0 +1,8 @@
+{
+  "customers_processed": 300,
+  "feature_version": "features-v1.0",
+  "as_of": "2026-10-31T23:59:59Z",
+  "full_compute_elapsed_ms": 846.9,
+  "idempotent_reuse_elapsed_ms": 167.19,
+  "total_snapshots_persisted": 1500
+}
