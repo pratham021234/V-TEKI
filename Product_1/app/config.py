@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import List
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +22,8 @@ class Settings(BaseSettings):
 
     app_name: str = "RiskRadar"
     app_env: str = "development"
+    debug: bool = False
+    api_prefix: str = "/api/v1"
     database_url: str = f"sqlite:///{(BASE_DIR / 'data' / 'riskradar.db').as_posix()}"
     api_host: str = "127.0.0.1"
     api_port: int = 8000
@@ -40,6 +43,23 @@ class Settings(BaseSettings):
     anomaly_min_samples: int = 20
     demo_admin_password: str = "Admin!RiskRadar2026"
     demo_analyst_password: str = "Analyst!RiskRadar2026"
+
+    @field_validator("api_prefix")
+    @classmethod
+    def _validate_api_prefix(cls, value: str) -> str:
+        cleaned = value.strip().rstrip("/")
+        if not cleaned.startswith("/"):
+            raise ValueError("api_prefix must start with '/'.")
+        return cleaned
+
+    @field_validator("log_level")
+    @classmethod
+    def _validate_log_level(cls, value: str) -> str:
+        allowed = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
+        upper = value.strip().upper()
+        if upper not in allowed:
+            raise ValueError(f"log_level must be one of {sorted(allowed)}.")
+        return upper
 
     @property
     def cors_origins(self) -> List[str]:

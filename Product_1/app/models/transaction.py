@@ -1,6 +1,8 @@
 """Transaction ORM model."""
 
-from sqlalchemy import Float, ForeignKey, Index, String
+from decimal import Decimal
+
+from sqlalchemy import ForeignKey, Index, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -22,7 +24,7 @@ class Transaction(Base):
     )
     transaction_timestamp: Mapped[str] = mapped_column(String(32), nullable=False)
     transaction_type: Mapped[str] = mapped_column(String(32), nullable=False)
-    amount: Mapped[float] = mapped_column(Float, nullable=False)
+    amount: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     currency: Mapped[str] = mapped_column(String(16), nullable=False, default="IDR")
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     merchant_id: Mapped[str] = mapped_column(String(64), nullable=False)

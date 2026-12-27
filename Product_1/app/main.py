@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="RiskRadar API",
         version=__version__,
+        debug=settings.debug,
         description=(
             "Explainable Fraud Risk Investigation & Prioritization Platform — "
             "Option A of the V-TEKI Enterprise Intelligence Assessment.\n\n"
@@ -44,12 +46,21 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    @app.middleware("http")
+    async def request_id_middleware(request: Request, call_next):
+        req_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        request.state.request_id = req_id
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = req_id
+        return response
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+        expose_headers=["X-Request-ID"],
     )
 
     @app.exception_handler(RiskRadarError)
@@ -96,7 +107,9 @@ def create_app() -> FastAPI:
             },
         )
 
-    prefix = "/api/v1"
+    prefix = settings.api_prefix
+    # Root health endpoint (GET /health) and versioned health endpoint (GET /api/v1/health)
+    app.include_router(health.router)
     app.include_router(health.router, prefix=prefix)
     app.include_router(auth.router, prefix=prefix)
     app.include_router(ingestion.router, prefix=prefix)
