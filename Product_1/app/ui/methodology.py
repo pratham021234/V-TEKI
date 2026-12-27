@@ -1,4 +1,4 @@
-"""Screen 7 — Methodology & Responsible-Use Transparency (live from /api/v1/analytics/methodology)."""
+"""Methodology & Responsible-Use Transparency (live from /api/v1/analytics/methodology)."""
 
 from __future__ import annotations
 
@@ -6,13 +6,14 @@ import pandas as pd
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import kpi_card, page_header
+from app.ui.theme import ANOMALY, INK, LOW, kpi_card, page_header, section_heading
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
-        "Methodology & Responsible-Use Transparency",
+        "Methodology & Responsible Use",
         "Live specification sourced directly from backend registries and persisted Isolation Forest metadata.",
+        kicker="PUBLIC DOCUMENTATION · TRANSPARENCY SPEC",
     )
 
     try:
@@ -31,18 +32,18 @@ def render(client: RiskRadarClient) -> None:
 
     k1, k2, k3 = st.columns(3)
     with k1:
-        kpi_card("Risk Method Version", m["risk_method_version"], m["formula"])
+        kpi_card("Risk Method Version", m["risk_method_version"], m["formula"], accent=INK)
     with k2:
-        kpi_card("Feature Version", m["feature_version"], f"{len(m['features'])} point-in-time features")
+        kpi_card("Feature Version", m["feature_version"], f"{len(m['features'])} point-in-time features", accent=LOW)
     with k3:
-        kpi_card("Anomaly Model", m["anomaly_model_version"], "Unsupervised Isolation Forest")
+        kpi_card("Anomaly Model", m["anomaly_model_version"], "Unsupervised Isolation Forest", accent=ANOMALY)
 
-    st.markdown("#### 1. Risk Scoring Methodology & Bands (0–100 Integer Cap)")
+    section_heading("1. Risk Scoring Bands", "0–100 INTEGER CAP")
     st.dataframe(pd.DataFrame(m["risk_bands"]), use_container_width=True, hide_index=True)
 
     rc_rows = m.get("reason_codes", [])
     if rc_rows:
-        st.markdown("#### Active Rules (`R01`–`R06` from Central Registry)")
+        section_heading("Active Scoring Rules", "R01–R06 · CENTRAL REGISTRY")
         st.dataframe(
             pd.DataFrame([
                 {
@@ -60,12 +61,12 @@ def render(client: RiskRadarClient) -> None:
             hide_index=True,
         )
 
-    st.markdown(f"#### 2. Point-in-Time Feature Methodology (`{m.get('temporal_rule', '< as_of UTC')}`)")
+    section_heading("2. Point-in-Time Feature Methodology", str(m.get("temporal_rule", "< as_of UTC")))
     f_df = pd.DataFrame(m["features"])
     cols = [c for c in ["name", "data_type", "lookback_window", "description", "missing_data_behavior"] if c in f_df.columns]
     st.dataframe(f_df[cols] if cols else f_df, use_container_width=True, hide_index=True)
 
-    st.markdown("#### 3. Isolation Forest Anomaly Detection & In-Sample Disclosure")
+    section_heading("3. Isolation Forest Anomaly Detection", "IN-SAMPLE DISCLOSURE")
     ad = m.get("anomaly_detection", {})
     if ad.get("evaluation_disclosure"):
         st.warning(ad["evaluation_disclosure"])
@@ -78,10 +79,10 @@ def render(client: RiskRadarClient) -> None:
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown("#### Responsible-Use Safeguards")
+        section_heading("Responsible-Use Safeguards")
         for s in m.get("safeguards", []):
             st.success(f"✓ {s}")
     with c2:
-        st.markdown("#### Known Limitations")
+        section_heading("Known Limitations")
         for lim in m.get("limitations", []):
             st.warning(f"⚠ {lim}")

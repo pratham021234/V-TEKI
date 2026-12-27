@@ -1,6 +1,8 @@
-"""Screen 3 — Customer Investigation Detail (primary analyst workspace)."""
+"""Customer Investigation — Forensic Dossier (primary analyst workspace)."""
 
 from __future__ import annotations
+
+import html
 
 import pandas as pd
 import plotly.express as px
@@ -8,13 +10,32 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import CATEGORY_COLORS, badge_html, kpi_card, page_header
+from app.ui.theme import (
+    ANOMALY,
+    CATEGORY_COLORS,
+    CRITICAL,
+    HIGH,
+    INK,
+    INK_MUTED,
+    LOW,
+    apply_plotly_theme,
+    badge_html,
+    kpi_card,
+    page_header,
+    score_gauge_html,
+    section_heading,
+)
+
+
+def _esc(val: object) -> str:
+    return html.escape("" if val is None else str(val))
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
-        "Customer Investigation",
-        "Point-in-time risk explanation, event-level evidence, device relationships, and case decision workflow.",
+        "Forensic Dossier",
+        "Point-in-time risk explanation, additive rule evidence, chronological activity spine, device relationships, and accountable human decisions.",
+        kicker="LENS 03 · CUSTOMER INVESTIGATION DOSSIER",
     )
 
     try:
@@ -32,7 +53,7 @@ def render(client: RiskRadarClient) -> None:
     if default_cid not in all_ids:
         default_cid = all_ids[0]
 
-    sel_col1, sel_col2, sel_col3 = st.columns([2.5, 2.5, 1.5])
+    sel_col1, sel_col2, sel_col3 = st.columns([2.4, 2.6, 1.4])
     customer_id = sel_col1.selectbox(
         "Customer ID",
         options=all_ids,
@@ -67,28 +88,42 @@ def render(client: RiskRadarClient) -> None:
     current = risk_resp["current"]
     history = risk_resp.get("history", [])
     cat = current["category"]
-    cat_color = CATEGORY_COLORS.get(cat, "#0F172A")
+    cat_color = CATEGORY_COLORS.get(cat, INK)
+    cases = cases_resp.get("items", [])
+    case_status_str = cases[0]["status"].upper() if cases else "NO LEGACY CASE"
 
-    # Top summary KPI row
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        kpi_card("Risk Score", f"{current['score']:.0f} / 100", f"Band: {cat.upper()} · {current['method_version']}", accent=cat_color)
-    with k2:
-        assess_label = current.get("assessment_status", "assessed").title()
-        kpi_card("Assessment Status", assess_label, f"Feature snap #{current.get('feature_snapshot_id', '—')} · {current['feature_version']}")
-    with k3:
-        sc = profile["summary_counts"]
-        kpi_card("Observed Activity", f"{activity['login_count'] + activity['transaction_count']}", f"{activity['login_count']} logins · {activity['transaction_count']} txns (< as_of)")
-    with k4:
-        lb_text = "Flagged (Unverified)" if profile["legacy_blocked"] else "Not Flagged"
-        kpi_card("Legacy Blocked*", lb_text, "Contributes 0 risk points", accent="#64748B")
-
+    # Physical Dossier Identity Masthead
     st.markdown(
-        f'<div class="rr-disclaimer"><b>Assessment cutoff:</b> <code>{current["as_of"]}</code> &nbsp;·&nbsp; '
-        f'{badge_html(cat)} &nbsp;·&nbsp; Risk scores represent operational investigation priority, '
-        f'<b>not</b> fraud probabilities. Post-period reviewed outcomes are never used as features.</div>',
+        f'<div class="rr-dossier-head" style="border-left-color:{cat_color};">'
+        f'  <div>'
+        f'    <div class="rr-kpi-label">DOSSIER FILE · {_esc(current["method_version"])} · SNAPSHOT #{_esc(current.get("snapshot_id", "—"))}</div>'
+        f'    <div style="display:flex;align-items:center;gap:0.85rem;margin-top:0.2rem;">'
+        f'      <span class="rr-dossier-id">{_esc(customer_id)}</span>'
+        f'      {badge_html(cat)}'
+        f'      <span class="rr-mono" style="font-size:0.7rem;color:{INK_MUTED};border:1px solid #CBC6BA;padding:0.12rem 0.45rem;">{_esc(case_status_str)}</span>'
+        f'    </div>'
+        f'  </div>'
+        f'  <div style="text-align:right;">'
+        f'    <div class="rr-kpi-label">PRIORITIZATION INDEX (NOT PROBABILITY)</div>'
+        f'    <div style="margin-top:0.15rem;">{score_gauge_html(current["score"], cat)}</div>'
+        f'    <div class="rr-mono" style="font-size:0.69rem;color:{INK_MUTED};margin-top:0.22rem;">AS OF {_esc(current["as_of"])}</div>'
+        f'  </div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
+
+    # Compact Metadata Strip
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        assess_label = current.get("assessment_status", "assessed").title()
+        kpi_card("Assessment Coverage", assess_label, f"Feature snap #{current.get('feature_snapshot_id', '—')} · {current['feature_version']}")
+    with k2:
+        kpi_card("Eligible Activity", f"{activity['login_count'] + activity['transaction_count']}", f"{activity['login_count']} logins · {activity['transaction_count']} txns (< as_of)")
+    with k3:
+        kpi_card("Account Status", str(profile.get("account_status", "—")).upper(), f"Country: {profile.get('country', '—')}")
+    with k4:
+        lb_text = "Flagged (0 pts)" if profile["legacy_blocked"] else "Not Flagged"
+        kpi_card("Legacy Blocked*", lb_text, "Unverified historical context", accent=INK_MUTED)
 
     if profile["legacy_blocked"]:
         st.markdown(
@@ -98,13 +133,13 @@ def render(client: RiskRadarClient) -> None:
         )
 
     tab_evidence, tab_timeline, tab_devices, tab_case = st.tabs(
-        ["Risk Explanation & History", "Activity Timeline", "Device Analysis", "Investigation Case"]
+        ["Explainable Score Breakdown", "Activity Timeline", "Device Relationships", "Investigation Decision"]
     )
 
     with tab_evidence:
-        left, right = st.columns([1.25, 1])
+        left, right = st.columns([1.28, 1.0])
         with left:
-            st.markdown("#### Rule Contribution Breakdown")
+            section_heading("Additive Rule Contributions", "POSITIVE POINTS VS ZERO-POINT CONTEXT")
             reasons = current.get("reasons", [])
             if not reasons:
                 if current.get("assessment_status") == "unassessed" or current["observation_status"] == "no_activity":
@@ -121,22 +156,18 @@ def render(client: RiskRadarClient) -> None:
                     x="Points",
                     y="Rule",
                     orientation="h",
-                    title="Points Contributed per Triggered Rule (Capped at 100)",
-                    height=max(200, 48 * len(reasons) + 70),
                     color_discrete_sequence=[cat_color],
                 )
                 fig_c.update_layout(
                     yaxis={"categoryorder": "total ascending", "title": ""},
-                    xaxis=dict(title="Points", range=[0, max(30, max(r["points"] for r in reasons) + 5)]),
-                    plot_bgcolor="white",
-                    paper_bgcolor="white",
-                    margin=dict(l=10, r=10, t=35, b=10),
+                    xaxis={"range": [0, max(30, max(r["points"] for r in reasons) + 5)]},
                 )
+                apply_plotly_theme(fig_c, title="Triggered Rule Points (Capped at 100)", height=max(200, 48 * len(reasons) + 72), xaxis_title="Points", show_legend=False)
                 st.plotly_chart(fig_c, use_container_width=True)
 
                 for r in reasons:
                     rid = r.get("rule_id", r["code"])
-                    with st.expander(f"**+{r['points']:.0f} pts** · `{rid}` {r['label']} (`{r['code']}`)", expanded=True):
+                    with st.expander(f"+{r['points']:.0f} pts  ·  {rid}  —  {r['label']} ({r['code']})", expanded=True):
                         st.write(r["description"])
                         st.caption(
                             f"Severity: **{r['severity'].upper()}** · Observed: `{r.get('observed_value')}` · "
@@ -146,41 +177,48 @@ def render(client: RiskRadarClient) -> None:
                             st.info(f"**Verify next:** {r['next_verification_step']}")
                         st.json(r.get("evidence", {}))
 
+            # Clear separation of non-contributing context
+            st.markdown(
+                '<div class="rr-disclaimer"><b>Non-Contributing Context (0 pts):</b> '
+                'Shared-device usage alone, <code>legacy_blocked</code> flags, missing/insufficient history, '
+                'and post-period reviewed outcomes contribute <b>0 points</b> independently.</div>',
+                unsafe_allow_html=True,
+            )
+
         with right:
-            st.markdown("#### Point-in-Time Risk History")
+            section_heading("Point-in-Time Risk History", "IMMUTABLE SNAPSHOTS")
             if history:
                 h_df = pd.DataFrame(history)
                 fig = go.Figure()
-                fig.add_trace(go.Scatter(
-                    x=h_df["as_of"],
-                    y=h_df["score"],
-                    mode="lines+markers",
-                    line=dict(color="#1D4ED8", width=2.5),
-                    marker=dict(size=8),
-                    name="Risk Score",
-                ))
-                fig.update_layout(
-                    yaxis=dict(range=[0, 105], title="Score (0–100)"),
-                    xaxis=dict(title="As-Of Cutoff (UTC)"),
-                    height=260,
-                    margin=dict(l=10, r=10, t=15, b=10),
-                    plot_bgcolor="white",
-                    paper_bgcolor="white",
+                fig.add_trace(
+                    go.Scatter(
+                        x=h_df["as_of"],
+                        y=h_df["score"],
+                        mode="lines+markers",
+                        line=dict(color=ANOMALY, width=2.2),
+                        marker=dict(size=7, line=dict(width=1, color="#FFFFFF")),
+                        name="Risk Score",
+                    )
                 )
+                fig.update_layout(yaxis={"range": [0, 105]})
+                apply_plotly_theme(fig, title=None, height=250, xaxis_title="As-Of Cutoff (UTC)", yaxis_title="Score (0–100)", show_legend=False)
                 st.plotly_chart(fig, use_container_width=True)
             else:
                 st.info("No historical snapshots yet.")
 
-            st.markdown("#### Point-in-Time Feature Vector")
+            section_heading("Feature Vector", current.get("feature_version", ""))
             feats = current.get("features", {})
             if feats:
                 f_df = pd.DataFrame([{"Feature": k, "Value": str(v)} for k, v in feats.items()])
-                st.dataframe(f_df, use_container_width=True, hide_index=True, height=310)
+                st.dataframe(f_df, use_container_width=True, hide_index=True, height=320)
             if current.get("missing_data_flags"):
                 st.warning(f"Missing data flags: {', '.join(current['missing_data_flags'])}")
 
     with tab_timeline:
-        st.markdown(f"#### Activity Timeline (strictly `< {activity['as_of_filter']}`)")
+        section_heading(
+            "Unified Activity Timeline",
+            f"STRICTLY < {activity['as_of_filter']}",
+        )
         timeline = activity.get("timeline", [])
         if not timeline:
             st.info("No eligible login or transaction events occurred strictly before this cutoff.")
@@ -191,45 +229,64 @@ def render(client: RiskRadarClient) -> None:
                 x="timestamp",
                 y="kind",
                 color="status",
+                color_discrete_sequence=[LOW, CRITICAL, ANOMALY, HIGH, INK_MUTED],
                 hover_data=["event_id", "device_id", "detail"],
-                height=240,
             )
-            fig_t.update_layout(
-                margin=dict(l=10, r=10, t=15, b=10),
-                plot_bgcolor="white",
-                paper_bgcolor="white",
-                xaxis_title="Event Timestamp (UTC)",
-                yaxis_title="",
-            )
+            apply_plotly_theme(fig_t, title=None, height=230, xaxis_title="Event Timestamp (UTC)", yaxis_title="")
             st.plotly_chart(fig_t, use_container_width=True)
-            display_cols = ["timestamp", "kind", "event_id", "device_id", "status", "detail"]
-            st.dataframe(t_df[display_cols], use_container_width=True, hide_index=True)
+
+            # Chronological forensic visual spine (most recent 30 visible directly; full ledger below)
+            spine_items = []
+            for row in timeline[:30]:
+                st_lower = str(row.get("status", "")).lower()
+                dot_color = CRITICAL if st_lower in ("failed", "declined", "blocked") else (LOW if st_lower in ("success", "completed") else ANOMALY)
+                spine_items.append(
+                    f'<div class="rr-spine-item">'
+                    f'  <span class="rr-spine-dot" style="background:{dot_color};"></span>'
+                    f'  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;">'
+                    f'    <span class="rr-mono" style="font-size:0.74rem;font-weight:700;color:{INK};">{_esc(str(row.get("kind", "")).upper())} · {_esc(row.get("event_id", ""))}</span>'
+                    f'    <span class="rr-mono" style="font-size:0.7rem;color:{INK_MUTED};">{_esc(row.get("timestamp", ""))}</span>'
+                    f'  </div>'
+                    f'  <div style="font-size:0.8rem;color:{INK};margin-top:0.15rem;">{_esc(row.get("detail", ""))} '
+                    f'  <span class="rr-mono" style="font-size:0.7rem;color:{INK_MUTED};">· DEVICE {_esc(row.get("device_id") or "—")} · STATUS {_esc(str(row.get("status", "")).upper())}</span></div>'
+                    f'</div>'
+                )
+            st.markdown(f'<div class="rr-spine">{"".join(spine_items)}</div>', unsafe_allow_html=True)
+
+            with st.expander(f"Complete Timeline Table ({len(timeline)} events)", expanded=False):
+                display_cols = ["timestamp", "kind", "event_id", "device_id", "status", "detail"]
+                st.dataframe(t_df[display_cols], use_container_width=True, hide_index=True)
 
     with tab_devices:
-        st.markdown("#### Known Devices & Shared-Account Analysis")
+        section_heading("Known Devices & Shared-Account Context", "SHARED DEVICE ALONE = 0 PTS")
         devs = devices_resp.get("devices", [])
         if not devs:
             st.warning("No devices registered for this customer strictly prior to the cutoff (`missing_device_info`).")
         else:
             for d in devs:
                 emu_tag = " · EMULATOR" if d["is_emulator"] else ""
-                shared_tag = f" · Shared with {d['shared_account_count']} other account(s)" if d["shared_account_count"] else ""
-                with st.expander(f"`{d['device_id']}` — {d['device_type']} ({d['device_fingerprint']}){emu_tag}{shared_tag}", expanded=bool(d["shared_account_count"])):
-                    st.write(f"**First seen:** `{d['first_seen_at']}` &nbsp;·&nbsp; **Last seen:** `{d['last_seen_at']}` &nbsp;·&nbsp; **Emulator:** `{d['is_emulator']}`")
+                shared_cnt = d.get("shared_account_count", 0)
+                shared_tag = f" · Shared with {shared_cnt} other account(s)" if shared_cnt else ""
+                with st.expander(f"{d['device_id']} — {d['device_type']} ({d['device_fingerprint']}){emu_tag}{shared_tag}", expanded=bool(shared_cnt)):
+                    st.markdown(
+                        f'<div class="rr-mono" style="font-size:0.74rem;color:{INK_MUTED};margin-bottom:0.35rem;">'
+                        f'FIRST SEEN: {_esc(d["first_seen_at"])} · LAST SEEN: {_esc(d["last_seen_at"])} · EMULATOR: {_esc(d["is_emulator"])}</div>',
+                        unsafe_allow_html=True,
+                    )
                     st.caption(d["interpretation"])
                     if d["shared_accounts"]:
                         st.dataframe(pd.DataFrame(d["shared_accounts"]), use_container_width=True, hide_index=True)
 
     with tab_case:
-        st.markdown("#### Investigation Case Management")
-        if st.button("Open Full Enterprise Case in Case Management →", use_container_width=True):
+        st.markdown('<div class="rr-decision-header">INVESTIGATION DECISION &amp; CASE RECORD · HUMAN AUTHORITY REQUIRED</div>', unsafe_allow_html=True)
+        if st.button("Open Full Enterprise Case in Case Management →", type="primary", use_container_width=True):
             st.session_state["case_prefill_customer_id"] = customer_id
             st.session_state["case_prefill_risk_snapshot_id"] = current["snapshot_id"]
             st.session_state["case_prefill_source_type"] = "CUSTOMER_INVESTIGATION"
             st.session_state["active_page"] = "Case Management"
             st.rerun()
+
         st.caption("Legacy `/api/v1/investigations` panel preserved below for backward compatibility.")
-        cases = cases_resp.get("items", [])
         user = st.session_state.get("user", {})
 
         if cases:
@@ -271,14 +328,14 @@ def render(client: RiskRadarClient) -> None:
                     except ApiError as exc:
                         st.error(f"Update failed: {exc.message}")
 
-            st.markdown("##### Decision History (Append-Only)")
+            section_heading("Decision History", "APPEND-ONLY")
             try:
                 hist_resp = client.investigation_history(active_case["id"])
                 st.dataframe(pd.DataFrame(hist_resp.get("history", [])), use_container_width=True, hide_index=True)
             except ApiError as exc:
                 st.error(exc.message)
         else:
-            st.write("No investigation case exists yet for this customer.")
+            st.write("No legacy investigation case exists yet for this customer.")
             with st.form("create_case_form"):
                 cc1, cc2, cc3 = st.columns(3)
                 init_status = cc1.selectbox("Initial Status", options=["open", "under_review", "closed"])
@@ -310,5 +367,9 @@ def render(client: RiskRadarClient) -> None:
         reviews = profile.get("post_period_reviewed_outcomes", [])
         if reviews:
             with st.expander("Separate Retrospective Reviewed Outcomes (Post-Period — Read-Only)", expanded=False):
-                st.warning("These synthetic reviews occurred AFTER the Oct 31 2026 event cutoff. They are NEVER used as scoring features.")
+                st.markdown(
+                    '<span class="rr-excluded-tag">EXCLUDED · POST-CUTOFF</span> '
+                    '<span style="font-size:0.8rem;margin-left:0.4rem;">These synthetic reviews occurred AFTER the Oct 31 2026 event cutoff. They are NEVER used as scoring features.</span>',
+                    unsafe_allow_html=True,
+                )
                 st.dataframe(pd.DataFrame(reviews), use_container_width=True, hide_index=True)

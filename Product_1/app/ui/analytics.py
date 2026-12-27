@@ -1,4 +1,4 @@
-"""Prompt 08 — Risk Operations Analytics screen with synchronized live filters."""
+"""Risk Operations Analytics — Synchronized Server-Side Analytics (Forensic Editorial)."""
 
 from __future__ import annotations
 
@@ -8,15 +8,29 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import CATEGORY_COLORS, kpi_card, page_header
+from app.ui.theme import (
+    ANOMALY,
+    CATEGORY_COLORS,
+    CRITICAL,
+    INK,
+    INK_MUTED,
+    LOW,
+    SLA_COLORS,
+    UNASSESSED,
+    apply_plotly_theme,
+    kpi_card,
+    page_header,
+    section_heading,
+)
 
-BAND_COLORS = {**CATEGORY_COLORS, "unassessed": "#94A3B8"}
+BAND_COLORS = {**CATEGORY_COLORS, "unassessed": UNASSESSED}
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
         "Risk Operations Analytics",
-        "Population analytics, reason-code frequency, deduplicated assessment trends, investigation outcomes, and SLA compliance — all computed server-side.",
+        "Population stratification, reason-code frequency, deduplicated assessment trends, investigation outcomes, and dual SLA compliance — all computed server-side.",
+        kicker="OPERATIONS INTELLIGENCE · SYNCHRONIZED FILTERS",
     )
 
     try:
@@ -79,14 +93,14 @@ def render(client: RiskRadarClient) -> None:
     st.caption(f"Active filter context — As-Of: `{dist['as_of'] or 'N/A'}` · Method: `{dist['method_version'] or 'N/A'}` · Total customers in DB: **{dist['total_customers']}** · Unassessed kept separate from Low.")
 
     # Section 1: Risk Population
-    st.markdown("#### Risk Population Analytics")
+    section_heading("Risk Population Analytics", f"N = {dist['total_customers']}")
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        kpi_card("Assessed Customers", dist["customers_assessed"], f"Unassessed: {dist['unassessed_customers']}")
+        kpi_card("Assessed Customers", dist["customers_assessed"], f"Unassessed: {dist['unassessed_customers']}", accent=INK)
     with k2:
-        kpi_card("With Active Case", dist["customers_with_active_case"], "Unique customers (deduplicated)")
+        kpi_card("With Active Case", dist["customers_with_active_case"], "Unique customers (deduplicated)", accent=ANOMALY)
     with k3:
-        kpi_card("Without Active Case", dist["customers_without_active_case"], "No non-resolved case")
+        kpi_card("Without Active Case", dist["customers_without_active_case"], "No non-resolved case", accent=INK_MUTED)
     with k4:
         ov_pct = sla.get("overall_sla_compliance_pct")
         comp_pct = sla.get("completed_sla_compliance_pct", sla.get("sla_compliance_pct"))
@@ -96,61 +110,66 @@ def render(client: RiskRadarClient) -> None:
             "Overall SLA (Non-Breached)",
             ov_txt,
             f"Completed: {comp_txt} ({sla.get('resolved_within_sla', 0)}/{sla.get('completed_cases_count', 0)}) · Overdue: {sla['overdue']}",
+            accent=CRITICAL if sla["overdue"] else LOW,
         )
 
     c1, c2 = st.columns(2)
     with c1:
         rb_df = pd.DataFrame([{"Band": k.title(), "Count": v, "key": k} for k, v in dist["risk_bands"].items()])
-        fig_rb = px.bar(
-            rb_df, x="Band", y="Count", color="key", color_discrete_map=BAND_COLORS,
-            title=f"Risk Band Distribution incl. Unassessed (N = {int(rb_df['Count'].sum())})",
-            height=300,
-        )
-        fig_rb.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+        fig_rb = px.bar(rb_df, x="Band", y="Count", color="key", color_discrete_map=BAND_COLORS)
+        apply_plotly_theme(fig_rb, title=f"Risk Band Distribution incl. Unassessed (N = {int(rb_df['Count'].sum())})", height=300, xaxis_title="", yaxis_title="Customers", show_legend=False)
         st.plotly_chart(fig_rb, use_container_width=True)
     with c2:
         h_df = pd.DataFrame(dist["score_histogram"])
-        fig_h = px.bar(h_df, x="range", y="count", title="Risk Score Distribution (Assessed Customers Only)", height=300, color_discrete_sequence=["#1E3A8A"])
-        fig_h.update_layout(xaxis_title="Score Bin", yaxis_title="Customers", plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+        fig_h = px.bar(h_df, x="range", y="count", color_discrete_sequence=[INK])
+        apply_plotly_theme(fig_h, title="Risk Score Distribution (Assessed Only)", height=300, xaxis_title="Score Bin", yaxis_title="Customers", show_legend=False)
         st.plotly_chart(fig_h, use_container_width=True)
 
     # Section 2: Risk Reason Analytics
-    st.markdown("#### Reason Code Frequency (from Backend Registry)")
+    section_heading("Reason Code Frequency", f"OF {reasons['assessed_customers']} ASSESSED")
     r_items = reasons.get("items", [])
     if r_items:
         rdf = pd.DataFrame(r_items)
         rc_l, rc_r = st.columns([1.2, 1.3])
         with rc_l:
-            fig_r = px.bar(
-                rdf, x="affected_customers", y="label", orientation="h",
-                title=f"Customers Triggered (of {reasons['assessed_customers']} assessed)",
-                height=300, color_discrete_sequence=["#0F766E"],
-            )
-            fig_r.update_layout(yaxis={"categoryorder": "total ascending", "title": ""}, xaxis_title="Customers", plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+            fig_r = px.bar(rdf, x="affected_customers", y="label", orientation="h", color_discrete_sequence=[LOW])
+            fig_r.update_layout(yaxis={"categoryorder": "total ascending", "title": ""})
+            apply_plotly_theme(fig_r, title="Customers Triggered by Rule", height=300, xaxis_title="Customers", show_legend=False)
             st.plotly_chart(fig_r, use_container_width=True)
         with rc_r:
             st.dataframe(
                 rdf[["rule_id", "reason_code", "label", "affected_customers", "pct_of_assessed", "total_contribution_points"]],
-                use_container_width=True, hide_index=True, height=280,
+                use_container_width=True,
+                hide_index=True,
+                height=290,
             )
     else:
         st.info("No reason-code records match the active filters.")
 
     # Section 3: Historical Trends
-    st.markdown("#### Risk Assessment Activity Over Time")
+    section_heading("Risk Assessment Activity Over Time", "DEDUPLICATED SNAPSHOTS")
     if dist["trend_sufficient"]:
         t_df = pd.DataFrame(dist["risk_trend"])
         fig_t = go.Figure()
         for k in ["low", "medium", "high", "critical", "unassessed"]:
-            fig_t.add_trace(go.Scatter(x=t_df["as_of"], y=t_df[k], mode="lines+markers", stackgroup="one", name=k.title(), line=dict(color=BAND_COLORS[k])))
-        fig_t.update_layout(title="Deduplicated Risk-Assessment Snapshots by Cutoff (UTC)", xaxis_title="Cutoff (UTC)", yaxis_title="Customers", height=300, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+            fig_t.add_trace(
+                go.Scatter(
+                    x=t_df["as_of"],
+                    y=t_df[k],
+                    mode="lines+markers",
+                    name=k.title(),
+                    line=dict(color=BAND_COLORS[k], width=2.0),
+                    marker=dict(size=6, line=dict(width=1, color="#FFFFFF")),
+                )
+            )
+        apply_plotly_theme(fig_t, title="Deduplicated Risk-Assessment Snapshots by Cutoff (UTC)", height=300, xaxis_title="Cutoff (UTC)", yaxis_title="Customers")
         st.plotly_chart(fig_t, use_container_width=True)
         st.caption(dist["trend_note"])
     else:
         st.info(dist["trend_note"])
 
     # Section 4: Investigation & SLA Analytics
-    st.markdown("#### Investigation & SLA Analytics")
+    section_heading("Investigation & SLA Analytics", "ELAPSED CALENDAR HOURS · UTC")
     i1, i2, i3, i4 = st.columns(4)
     i1.metric("Total Cases", inv["total_cases"], f"Unique customers: {inv['unique_customers_with_cases']}")
     i2.metric("Avg Case Age (hrs)", f"{inv['avg_case_age_hours']:.1f}" if inv["avg_case_age_hours"] is not None else "N/A")
@@ -160,18 +179,18 @@ def render(client: RiskRadarClient) -> None:
     sl1, sl2 = st.columns(2)
     with sl1:
         sla_df = pd.DataFrame([{"SLA State": k, "Cases": v} for k, v in sla["distribution"].items()])
-        fig_sla = px.bar(sla_df, x="SLA State", y="Cases", title="SLA Status Breakdown (Elapsed Calendar Hours UTC)", height=280, color_discrete_sequence=["#0369A1"])
-        fig_sla.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+        fig_sla = px.bar(sla_df, x="SLA State", y="Cases", color="SLA State", color_discrete_map=SLA_COLORS)
+        apply_plotly_theme(fig_sla, title="SLA Status Breakdown (Calendar Hours UTC)", height=280, xaxis_title="", yaxis_title="Cases", show_legend=False)
         st.plotly_chart(fig_sla, use_container_width=True)
     with sl2:
         if inv["decisions_by_outcome"]:
             d_df = pd.DataFrame([{"Outcome": k, "Count": v} for k, v in inv["decisions_by_outcome"].items()])
-            fig_dec = px.bar(d_df, x="Outcome", y="Count", title="Recorded Human Decisions (Append-Only)", height=280, color_discrete_sequence=["#475569"])
-            fig_dec.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+            fig_dec = px.bar(d_df, x="Outcome", y="Count", color_discrete_sequence=[INK_MUTED])
+            apply_plotly_theme(fig_dec, title="Recorded Human Decisions (Append-Only)", height=280, xaxis_title="", yaxis_title="Decisions", show_legend=False)
             st.plotly_chart(fig_dec, use_container_width=True)
         else:
             st.info("No human investigation decisions have been recorded for the active filter scope.")
 
     if inv["cases_by_assignee"]:
-        st.markdown("##### Cases by Assigned Analyst")
+        section_heading("Cases by Assigned Analyst")
         st.dataframe(pd.DataFrame(inv["cases_by_assignee"]), use_container_width=True, hide_index=True)

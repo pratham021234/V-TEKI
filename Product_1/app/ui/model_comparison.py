@@ -1,4 +1,4 @@
-"""Screen 5 — Model Comparison (Deterministic Rules vs Persisted Isolation Forest)."""
+"""Model Comparison — Deterministic Rules vs Persisted Isolation Forest."""
 
 from __future__ import annotations
 
@@ -7,13 +7,24 @@ import plotly.express as px
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import kpi_card, page_header
+from app.ui.theme import (
+    ANOMALY,
+    CRITICAL,
+    HIGH,
+    INK,
+    UNASSESSED,
+    apply_plotly_theme,
+    kpi_card,
+    page_header,
+    section_heading,
+)
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
-        "Model Comparison — Rules vs Isolation Forest",
-        "Compare persisted deterministic risk scoring (R01–R06) against persisted unsupervised Isolation Forest anomaly ranking on the exact same customer population and cutoff.",
+        "Rules vs Isolation Forest",
+        "Analytical comparison of persisted deterministic scoring (R01–R06) against persisted unsupervised Isolation Forest ranking on the identical customer population and cutoff.",
+        kicker="LENS 05 · MODEL COMPARISON LAB",
     )
 
     c1, c2, c3, c4 = st.columns([2.4, 1.3, 1.8, 1.2])
@@ -26,7 +37,6 @@ def render(client: RiskRadarClient) -> None:
         try:
             st.session_state["last_p06_comparison"] = client.anomaly_comparison(as_of.strip(), int(top_k), include_retro)
         except ApiError:
-            # Graceful fallback to legacy comparison if persisted model has not been trained yet
             try:
                 st.session_state["last_p06_comparison"] = client.compare_models(as_of.strip(), int(top_k), include_retro)
             except ApiError as exc:
@@ -40,7 +50,7 @@ def render(client: RiskRadarClient) -> None:
 
     meta = comp.get("model_metadata")
     if meta:
-        with st.expander(f"Active Model Metadata — `{meta['model_version']}` (trained on {meta['training_population_size']} customers)", expanded=False):
+        with st.expander(f"Active Model Metadata — {meta['model_version']} (trained on {meta['training_population_size']} customers)", expanded=False):
             mc1, mc2, mc3, mc4 = st.columns(4)
             mc1.metric("Feature Version", meta["feature_version"])
             mc2.metric("Training Cutoff", meta["training_cutoff"][:10])
@@ -59,20 +69,20 @@ def render(client: RiskRadarClient) -> None:
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        kpi_card("Eligible Customers", eligible_count, f"Cutoff: {comp['as_of'][:10]}")
+        kpi_card("Eligible Customers", eligible_count, f"Cutoff: {comp['as_of'][:10]}", accent=INK)
     with k2:
-        kpi_card(f"Top-{metrics['top_k']} Overlap", f"{overlap_count} / {union_count} union", f"{overlap_pct:.1f}% (|A∩B| / |A∪B|)")
+        kpi_card(f"Top-{metrics['top_k']} Overlap", f"{overlap_count} / {union_count}", f"{overlap_pct:.1f}% (|A∩B| / |A∪B|)", accent=CRITICAL)
     with k3:
-        kpi_card("Spearman Correlation", corr_txt, f"p = {metrics.get('spearman_p_value', 'N/A')}")
+        kpi_card("Spearman Rho", corr_txt, f"p = {metrics.get('spearman_p_value', 'N/A')}", accent=ANOMALY)
     with k4:
         r_only = agree.get("rule_only", agree.get("rules_only", 0))
         a_only = agree.get("anomaly_only", 0)
-        kpi_card("Disagreements", r_only + a_only, f"{a_only} anomaly-only · {r_only} rule-only")
+        kpi_card("Disagreements", r_only + a_only, f"{a_only} anomaly-only · {r_only} rule-only", accent=HIGH)
 
     st.markdown(
         '<div class="rr-disclaimer"><b>Methodology Notice:</b> Isolation Forest identifies statistically unusual behavior '
         'relative to its training population. It does <b>not</b> estimate fraud probability or establish wrongdoing. '
-        'The deterministic rule engine remains an independent approach.</div>',
+        'Cobalt indicates anomaly-only signals; warm tones reflect rule-based risk categories.</div>',
         unsafe_allow_html=True,
     )
 
@@ -80,15 +90,16 @@ def render(client: RiskRadarClient) -> None:
     if "rule_band" not in df.columns and "rule_category" in df.columns:
         df["rule_band"] = df["rule_category"]
 
-    c_left, c_mid, c_right = st.columns([1.3, 1, 1])
     color_map = {
-        "agreement": "#B91C1C",
-        "both_flagged": "#B91C1C",
-        "rule_only": "#D97706",
-        "rules_only": "#D97706",
-        "anomaly_only": "#2563EB",
-        "neither": "#94A3B8",
+        "agreement": CRITICAL,
+        "both_flagged": CRITICAL,
+        "rule_only": HIGH,
+        "rules_only": HIGH,
+        "anomaly_only": ANOMALY,
+        "neither": UNASSESSED,
     }
+
+    c_left, c_mid, c_right = st.columns([1.45, 0.95, 0.95])
     with c_left:
         fig = px.scatter(
             df,
@@ -97,25 +108,24 @@ def render(client: RiskRadarClient) -> None:
             color="agreement_group",
             hover_data=["customer_id", "rule_band", "interpretation"],
             color_discrete_map=color_map,
-            title="Rule Score vs Relative Anomaly Score",
-            height=340,
         )
-        fig.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        fig.update_traces(marker=dict(size=7, opacity=0.85, line=dict(width=0.6, color="#FFFFFF")))
+        apply_plotly_theme(fig, title="Rule Score vs Isolation Forest Score", height=350, xaxis_title="Rule Score (0–100)", yaxis_title="Anomaly Score (0–100)")
         st.plotly_chart(fig, use_container_width=True)
 
     with c_mid:
-        a_df = pd.DataFrame([{"Group": k.replace("_", " ").title(), "Customers": v} for k, v in agree.items()])
-        fig_a = px.bar(a_df, x="Group", y="Customers", color="Group", title="Agreement / Disagreement", height=340)
-        fig_a.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        a_df = pd.DataFrame([{"Group": k.replace("_", " ").title(), "key": k, "Customers": v} for k, v in agree.items()])
+        fig_a = px.bar(a_df, x="Group", y="Customers", color="key", color_discrete_map=color_map)
+        apply_plotly_theme(fig_a, title="Agreement Matrix", height=350, xaxis_title="", yaxis_title="Customers", show_legend=False)
         st.plotly_chart(fig_a, use_container_width=True)
 
     with c_right:
-        fig_h = px.histogram(df, x="anomaly_score", nbins=20, title="Anomaly Score Distribution", height=340, color_discrete_sequence=["#1D4ED8"])
-        fig_h.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        fig_h = px.histogram(df, x="anomaly_score", nbins=20, color_discrete_sequence=[ANOMALY])
+        apply_plotly_theme(fig_h, title="Anomaly Distribution", height=350, xaxis_title="Anomaly Score", yaxis_title="Count", show_legend=False)
         st.plotly_chart(fig_h, use_container_width=True)
 
     # Disagreement investigation table + side-by-side inspector
-    st.markdown("#### Side-by-Side Disagreement Inspector")
+    section_heading("Side-by-Side Disagreement Inspector", "COBALT = ANOMALY · WARM = RULE ENGINE")
     grp_opts = list(agree.keys())
     default_grps = [g for g in grp_opts if g != "neither"]
     grp_filter = st.multiselect("Filter Agreement Group", options=grp_opts, default=default_grps)
@@ -130,7 +140,7 @@ def render(client: RiskRadarClient) -> None:
         sel_cid = st.selectbox("Inspect Customer Side-by-Side", options=filtered["customer_id"].head(60).tolist())
         left_p, right_p = st.columns(2)
         with left_p:
-            st.markdown("##### Rule-Based Explanation (Prompt 05)")
+            section_heading("Rule-Based Explanation", "PROMPT 05")
             try:
                 rexp = client.risk_explanation(sel_cid, as_of.strip())
                 st.write(f"**Score:** `{rexp['score']}/100` (`{rexp['band'].upper()}`) · Status: `{rexp['assessment_status']}`")
@@ -142,7 +152,7 @@ def render(client: RiskRadarClient) -> None:
             except ApiError as exc:
                 st.warning(exc.message)
         with right_p:
-            st.markdown("##### Isolation Forest Explanation (Prompt 06)")
+            section_heading("Isolation Forest Explanation", "PROMPT 06")
             try:
                 aexp = client.anomaly_explanation(sel_cid, as_of.strip())
                 st.write(f"**Anomaly Score:** `{aexp['anomaly_score']:.2f}/100` · Flag: `{aexp['anomaly_flag']}` · Rank: `#{aexp['anomaly_rank']}`")
@@ -156,7 +166,7 @@ def render(client: RiskRadarClient) -> None:
 
     retro = comp.get("retrospective_analysis")
     if retro:
-        st.markdown("#### Limited Retrospective Review Check")
-        st.markdown(f'<div class="rr-warn"><b>Label Limitation Notice:</b> {retro["limitation_warning"]}</div>', unsafe_allow_html=True)
+        section_heading("Limited Retrospective Review Check", "POST-PERIOD LABELS")
+        st.markdown(f'<div class="rr-warn"><span class="rr-excluded-tag">EXCLUDED · POST-CUTOFF</span> <b>Label Limitation Notice:</b> {retro["limitation_warning"]}</div>', unsafe_allow_html=True)
         if retro.get("by_outcome"):
             st.dataframe(pd.DataFrame(retro["by_outcome"]), use_container_width=True, hide_index=True)

@@ -1,4 +1,4 @@
-"""Screen 4 — Data Quality, Ingestion Center & Quarantine Explorer."""
+"""Data Quality & Ingestion Center — The Airlock (Forensic Editorial)."""
 
 from __future__ import annotations
 
@@ -7,20 +7,31 @@ import plotly.express as px
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import kpi_card, page_header
+from app.ui.theme import (
+    INK,
+    INK_MUTED,
+    LOW,
+    QUARANTINE,
+    apply_plotly_theme,
+    kpi_card,
+    page_header,
+    pipeline_html,
+    section_heading,
+)
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
-        "Data Quality & Ingestion Center",
-        "Manage idempotent ingestion runs, inspect dataset manifests, and trace every quarantined record to its exact reason code.",
+        "The Airlock — Data Quality & Ingestion",
+        "Controlled idempotent ingestion station: inspect dataset manifests, monitor quality gates, and trace every quarantined record.",
+        kicker="LENS 04 · DATA INGESTION & QUARANTINE",
     )
 
     user = st.session_state.get("user", {})
     is_admin = user.get("role") == "admin"
 
-    # Trigger ingestion & batch scoring controls
-    act1, act2, act3, act4 = st.columns([1.3, 1.3, 1.3, 1.9])
+    # Trigger ingestion & batch scoring station (exact existing actions preserved)
+    act1, act2, act3, act4 = st.columns([1.4, 1.4, 1.35, 1.9])
     with act1:
         selected_ds = st.selectbox(
             "Dataset Scope",
@@ -55,23 +66,55 @@ def render(client: RiskRadarClient) -> None:
         else:
             st.caption("Signed in as **Administrator**. All ingestion runs and quarantine inspections are logged to the audit trail.")
 
-    # Live Data Quality Scorecard from /api/v1/ingestion/quality
+    # Live Airlock Pipeline & Data Quality Scorecard from /api/v1/ingestion/quality
     try:
         qual = client.ingestion_quality()
         qsum = qual.get("summary", {})
         db_cnt = qual.get("database_counts", {})
-        st.markdown("#### Dataset Quality & Database Health")
+        total_raw = qsum.get("total_received", 0)
+        usable = qsum.get("valid_clean", 0) + qsum.get("normalized", 0)
+        dupes = qsum.get("duplicates", 0)
+        rej = qsum.get("rejected_quarantined", 0)
+        db_total = sum(db_cnt.get(k, 0) for k in ("customers", "devices", "login_events", "transactions", "reviewed_outcomes"))
+
+        section_heading("Airlock Pipeline Flow", f"OVERALL QUALITY: {qsum.get('overall_quality_score', 0):.2f}%")
+        st.markdown(
+            pipeline_html(
+                [
+                    {
+                        "label": "01 · Raw Data Received",
+                        "value": f"{total_raw:,}",
+                        "meta": "5 CSV source files (seed-42 manifest)",
+                        "accent": INK,
+                    },
+                    {
+                        "label": "02 · Validation & Deduplication",
+                        "value": f"{usable:,} usable",
+                        "meta": f"{qsum.get('normalized', 0):,} normalized · {dupes:,} duplicates skipped",
+                        "accent": LOW,
+                    },
+                    {
+                        "label": "03 · Database / Quarantine",
+                        "value": f"{db_total:,} / {db_cnt.get('quarantine_records', rej):,}",
+                        "meta": f"Clean persisted rows · {rej:,} raw quarantined",
+                        "accent": QUARANTINE if rej else LOW,
+                    },
+                ]
+            ),
+            unsafe_allow_html=True,
+        )
+
         qc1, qc2, qc3, qc4, qc5 = st.columns(5)
         with qc1:
-            kpi_card("Overall Quality", f"{qsum.get('overall_quality_score', 0):.2f}%", f"{qsum.get('valid_clean', 0) + qsum.get('normalized', 0)} / {qsum.get('total_received', 0)} usable")
+            kpi_card("Overall Quality", f"{qsum.get('overall_quality_score', 0):.2f}%", f"{usable} / {total_raw} usable", accent=LOW)
         with qc2:
-            kpi_card("Normalized", qsum.get("normalized", 0), "Cleaned valid rows")
+            kpi_card("Normalized", qsum.get("normalized", 0), "Cleaned valid rows", accent=INK)
         with qc3:
-            kpi_card("Duplicates", qsum.get("duplicates", 0), "Skipped idempotently")
+            kpi_card("Duplicates", dupes, "Skipped idempotently", accent=INK_MUTED)
         with qc4:
-            kpi_card("Quarantined (Raw)", qsum.get("rejected_quarantined", 0), f"DB rows: {db_cnt.get('quarantine_records', 0)}", accent="#D97706")
+            kpi_card("Quarantined (Raw)", rej, f"DB rows: {db_cnt.get('quarantine_records', 0)}", accent=QUARANTINE)
         with qc5:
-            kpi_card("DB Source Rows", sum(db_cnt.get(k, 0) for k in ("customers", "devices", "login_events", "transactions", "reviewed_outcomes")), "Clean persisted total")
+            kpi_card("DB Source Rows", db_total, "Clean persisted total", accent=LOW)
 
         ds_qual_rows = [
             {
@@ -93,7 +136,7 @@ def render(client: RiskRadarClient) -> None:
     # Dataset manifest summary
     try:
         manifest = client.manifest()
-        st.markdown("#### Synthetic Dataset Manifest")
+        section_heading("Synthetic Dataset Manifest", f"SEED {manifest.get('seed', '—')}")
         files_info = manifest.get("files", {})
         f_rows = [
             {
@@ -110,13 +153,13 @@ def render(client: RiskRadarClient) -> None:
         with m2:
             kpi_card("Event Period", "Sep–Oct 2026", f"{manifest['event_period']['start'][:10]} to {manifest['event_period']['end'][:10]}")
         with m3:
-            kpi_card("Review Period", "Nov 2026", "Strictly post-period labels")
+            kpi_card("Review Period", "Nov 2026", "Strictly post-period labels", accent=INK_MUTED)
         st.dataframe(pd.DataFrame(f_rows), use_container_width=True, hide_index=True)
     except ApiError as exc:
         st.warning(f"Manifest unavailable: {exc.message}")
 
     # Ingestion runs history
-    st.markdown("#### Ingestion Run History")
+    section_heading("Ingestion Run History", "IDEMPOTENT EXECUTION LOG")
     try:
         runs_resp = client.ingestion_runs()
         runs = runs_resp.get("items", [])
@@ -153,7 +196,13 @@ def render(client: RiskRadarClient) -> None:
         st.error(f"Could not load ingestion runs: {exc.message}")
 
     # Quarantine Explorer (Admin-only enforced on backend!)
-    st.markdown("#### Quarantine Explorer (Admin Only)")
+    section_heading("Quarantine Ledger", "ADMIN ONLY · TRACEABLE REJECTIONS")
+    st.markdown(
+        '<div class="rr-quarantine-band"><b>Quarantine Containment Zone:</b> '
+        'Invalid or conflicting source rows are never silently discarded or forced into clean tables. '
+        'Every rejected record retains its exact source file, row number, validation reason code, and raw payload.</div>',
+        unsafe_allow_html=True,
+    )
     try:
         q_overview = client.quarantine(limit=1)
         reason_data = q_overview.get("reason_breakdown", [])
@@ -166,17 +215,10 @@ def render(client: RiskRadarClient) -> None:
                 x="count",
                 y="reason_code",
                 orientation="h",
-                title="Quarantined Records by Validation Reason Code",
-                height=320,
-                color_discrete_sequence=["#D97706"],
+                color_discrete_sequence=[QUARANTINE],
             )
-            fig_q.update_layout(
-                yaxis={"categoryorder": "total ascending", "title": ""},
-                xaxis_title="Records Quarantined",
-                plot_bgcolor="white",
-                paper_bgcolor="white",
-                margin=dict(l=10, r=10, t=35, b=10),
-            )
+            fig_q.update_layout(yaxis={"categoryorder": "total ascending", "title": ""})
+            apply_plotly_theme(fig_q, title="Quarantined Records by Validation Reason Code", height=320, xaxis_title="Records Quarantined", show_legend=False)
             st.plotly_chart(fig_q, use_container_width=True)
 
         fc1, fc2, fc3 = st.columns([2, 2, 2])
@@ -208,6 +250,16 @@ def render(client: RiskRadarClient) -> None:
                 ]
             )
             st.dataframe(q_df, use_container_width=True, hide_index=True)
+            with st.expander("Inspect Individual Quarantined Record Payload", expanded=False):
+                pick_id = st.selectbox(
+                    "Record ID",
+                    options=[q["id"] for q in items],
+                    format_func=lambda qid: next(f"#{q['id']} · {q['source_file']}:{q['source_row']} · {q['reason_code']}" for q in items if q["id"] == qid),
+                )
+                chosen = next((q for q in items if q["id"] == pick_id), None)
+                if chosen:
+                    st.caption(f"Reason: `{chosen['reason_code']}` — {chosen['reason_description']} (Run `{chosen['ingestion_run_id']}`)")
+                    st.json(chosen["raw_payload"])
     except ApiError as exc:
         if exc.status_code == 403:
             st.warning(f"Access restricted by backend RBAC (HTTP 403): {exc.message}")

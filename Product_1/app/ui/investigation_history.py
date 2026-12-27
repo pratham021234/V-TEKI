@@ -1,4 +1,4 @@
-"""Screen 6 — Consolidated Case History & System Audit Viewer."""
+"""Case History & Immutable System Audit Ledger (Forensic Editorial)."""
 
 from __future__ import annotations
 
@@ -6,13 +6,14 @@ import pandas as pd
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import page_header
+from app.ui.theme import page_header, section_heading
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
-        "Investigation History & Audit Viewer",
-        "Consolidated traceability across Prompt 07 enterprise cases, full immutable history, and Admin-protected system audit logs.",
+        "Audit Trail & Case History",
+        "Immutable archival ledger across enterprise investigation cases, append-only decisions, evidence references, and Admin-protected system audit logs.",
+        kicker="LENS 06 · IMMUTABLE FORENSIC LEDGER",
     )
 
     tab_cases, tab_audit, tab_legacy = st.tabs(
@@ -30,6 +31,7 @@ def render(client: RiskRadarClient) -> None:
         if not cases:
             st.info("No enterprise cases recorded yet. Open one from **Case Management**, **Investigation Queue**, or **Customer Investigation**.")
         else:
+            section_heading("Enterprise Cases Ledger", f"{len(cases)} PERMITTED RECORDS")
             st.dataframe(
                 pd.DataFrame([
                     {
@@ -39,8 +41,8 @@ def render(client: RiskRadarClient) -> None:
                         "Priority": c["priority"],
                         "Assignee": c["assigned_to"] or "UNASSIGNED",
                         "SLA": c["sla"]["sla_status"],
-                        "Created": c["created_at"],
-                        "Last Activity": c["last_activity_at"],
+                        "Created (UTC)": c["created_at"],
+                        "Last Activity (UTC)": c["last_activity_at"],
                         "Reopens": c["reopen_count"],
                     }
                     for c in cases
@@ -59,20 +61,28 @@ def render(client: RiskRadarClient) -> None:
                 st.rerun()
             try:
                 tl = client.case_timeline(int(sel_id), limit=100)
-                st.markdown("##### Unified Chronological Timeline")
+                section_heading("Unified Chronological Timeline", "APPEND-ONLY")
                 st.dataframe(pd.DataFrame(tl.get("items", [])), use_container_width=True, hide_index=True)
                 decs = client.case_decisions(int(sel_id)).get("items", [])
                 if decs:
-                    st.markdown("##### Human Decisions (Append-Only)")
+                    section_heading("Human Decisions", "APPEND-ONLY")
                     st.dataframe(pd.DataFrame(decs), use_container_width=True, hide_index=True)
                 ev = client.case_evidence(int(sel_id)).get("items", [])
                 if ev:
-                    st.markdown("##### Evidence Records (RBAC-Redacted if Sensitive)")
-                    st.dataframe(pd.DataFrame([{"Ref": e["evidence_reference"], "Type": e["evidence_type"], "Title": e["title"], "Sensitive": e["is_sensitive"]} for e in ev]), use_container_width=True, hide_index=True)
+                    section_heading("Evidence Records", "RBAC-REDACTED IF SENSITIVE")
+                    st.dataframe(
+                        pd.DataFrame([
+                            {"Ref": e["evidence_reference"], "Type": e["evidence_type"], "Title": e["title"], "Sensitive": e["is_sensitive"]}
+                            for e in ev
+                        ]),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
             except ApiError as exc:
                 st.error(exc.message)
 
     with tab_audit:
+        section_heading("System Audit Ledger", "ADMIN ONLY · APPEND-ONLY")
         ac1, ac2 = st.columns(2)
         action_f = ac1.text_input("Action filter", placeholder="e.g. CASE_CREATED, ingestion_completed")
         actor_f = ac2.text_input("Actor filter", placeholder="e.g. admin, analyst")
@@ -82,11 +92,16 @@ def render(client: RiskRadarClient) -> None:
             if not items:
                 st.info("No audit entries match the current filter.")
             else:
+                st.markdown(
+                    '<div class="rr-disclaimer">Audit entries are append-only UTC records written server-side. '
+                    'Displayed in original backend order without client-side modification.</div>',
+                    unsafe_allow_html=True,
+                )
                 st.dataframe(
                     pd.DataFrame([
                         {
                             "ID": a["id"],
-                            "Timestamp": a["created_at"],
+                            "Timestamp (UTC)": a["created_at"],
                             "Action": a["action"],
                             "Actor": a["actor"],
                             "Role": a["actor_role"],
@@ -105,6 +120,7 @@ def render(client: RiskRadarClient) -> None:
                 st.error(f"Could not load audit logs: {exc.message}")
 
     with tab_legacy:
+        section_heading("Legacy Investigations", "/API/V1/INVESTIGATIONS")
         try:
             leg = client.investigations().get("items", [])
             if leg:

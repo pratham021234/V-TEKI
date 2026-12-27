@@ -1,13 +1,29 @@
-"""Prompt 07 — Enterprise Investigation Workflow & Case Management UI."""
+"""Enterprise Investigation Workflow & Case Management UI (Forensic Editorial)."""
 
 from __future__ import annotations
+
+import html
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from app.ui.api_client import ApiError, RiskRadarClient
-from app.ui.theme import kpi_card, page_header
+from app.ui.theme import (
+    ANOMALY,
+    CASE_STATUS_COLORS,
+    CRITICAL,
+    HIGH,
+    INK,
+    INK_MUTED,
+    LOW,
+    PRIO_COLORS,
+    SLA_COLORS,
+    apply_plotly_theme,
+    kpi_card,
+    page_header,
+    section_heading,
+)
 
 CASE_STATUSES = ["OPEN", "IN_PROGRESS", "PENDING_INFORMATION", "ESCALATED", "PENDING_REVIEW", "RESOLVED", "CLOSED"]
 CASE_PRIORITIES = ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
@@ -22,13 +38,17 @@ ALLOWED_DECISIONS = [
     "INCONCLUSIVE", "REFERRED_FOR_FURTHER_REVIEW",
 ]
 CLOSURE_OUTCOMES = ALLOWED_DECISIONS + ["ADMINISTRATIVE_CLOSURE"]
-PRIO_COLORS = {"CRITICAL": "#B91C1C", "HIGH": "#D97706", "MEDIUM": "#2563EB", "LOW": "#475569"}
+
+
+def _esc(val: object) -> str:
+    return html.escape("" if val is None else str(val))
 
 
 def render(client: RiskRadarClient) -> None:
     page_header(
         "Case Management",
-        "Controlled investigation lifecycle, immutable assessment evidence, structured human decisions, SLA tracking, and audit trail.",
+        "Controlled 7-state investigation lifecycle, immutable assessment snapshots, structured human decisions, SLA tracking, and audit trail.",
+        kicker="ENTERPRISE CASE WORKFLOW · OPTIMISTIC LOCKING",
     )
     user = st.session_state.get("user", {})
     is_admin = user.get("role") == "admin"
@@ -58,38 +78,38 @@ def _render_dashboard(client: RiskRadarClient) -> None:
 
     c1, c2, c3, c4, c5, c6 = st.columns(6)
     with c1:
-        kpi_card("Open", dash["open_cases"], f"Total cases: {dash['total_cases']}")
+        kpi_card("Open", dash["open_cases"], f"Total: {dash['total_cases']}", accent=INK)
     with c2:
-        kpi_card("In Progress", dash["in_progress_cases"], f"Pending info: {dash['pending_information_cases']}", accent="#2563EB")
+        kpi_card("In Progress", dash["in_progress_cases"], f"Pending info: {dash['pending_information_cases']}", accent=ANOMALY)
     with c3:
-        kpi_card("Critical / High", dash["critical_high_active_cases"], "Active priority load", accent="#B91C1C")
+        kpi_card("Critical / High", dash["critical_high_active_cases"], "Active priority load", accent=CRITICAL)
     with c4:
-        kpi_card("Overdue", dash["overdue_cases"], "Elapsed calendar hrs", accent="#DC2626")
+        kpi_card("Overdue", dash["overdue_cases"], "Elapsed calendar hrs", accent=CRITICAL if dash["overdue_cases"] else LOW)
     with c5:
-        kpi_card("Unassigned", dash["unassigned_active_cases"], "Needs owner", accent="#D97706")
+        kpi_card("Unassigned", dash["unassigned_active_cases"], "Needs owner", accent=HIGH)
     with c6:
-        kpi_card("Pending Review", dash["pending_review_cases"], f"Escalated: {dash['escalated_cases']}", accent="#7C3AED")
+        kpi_card("Pending Review", dash["pending_review_cases"], f"Escalated: {dash['escalated_cases']}", accent=INK_MUTED)
 
     ch1, ch2, ch3 = st.columns(3)
     with ch1:
         s_df = pd.DataFrame([{"Status": k, "Count": v} for k, v in dash["status_distribution"].items()])
-        fig_s = px.bar(s_df, x="Status", y="Count", title="Case Status Distribution", height=290, color_discrete_sequence=["#1E3A8A"])
-        fig_s.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        fig_s = px.bar(s_df, x="Status", y="Count", color="Status", color_discrete_map=CASE_STATUS_COLORS)
+        apply_plotly_theme(fig_s, title="Case Status Distribution", height=290, xaxis_title="", yaxis_title="Cases", show_legend=False)
         st.plotly_chart(fig_s, use_container_width=True)
     with ch2:
         p_df = pd.DataFrame([{"Priority": k, "Count": v} for k, v in dash["priority_distribution"].items()])
-        fig_p = px.pie(p_df, names="Priority", values="Count", hole=0.5, color="Priority", color_discrete_map=PRIO_COLORS, title="Priority Distribution", height=290)
-        fig_p.update_layout(margin=dict(l=10, r=10, t=35, b=10), paper_bgcolor="white")
+        fig_p = px.pie(p_df, names="Priority", values="Count", hole=0.56, color="Priority", color_discrete_map=PRIO_COLORS)
+        apply_plotly_theme(fig_p, title="Priority Distribution", height=290)
         st.plotly_chart(fig_p, use_container_width=True)
     with ch3:
         sla_df = pd.DataFrame([{"SLA": k, "Count": v} for k, v in dash["sla_distribution"].items()])
-        fig_sla = px.bar(sla_df, x="SLA", y="Count", title="SLA Status (Calendar-Hour UTC)", height=290, color_discrete_sequence=["#0F766E"])
-        fig_sla.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        fig_sla = px.bar(sla_df, x="SLA", y="Count", color="SLA", color_discrete_map=SLA_COLORS)
+        apply_plotly_theme(fig_sla, title="SLA Status (Calendar-Hour UTC)", height=290, xaxis_title="", yaxis_title="Cases", show_legend=False)
         st.plotly_chart(fig_sla, use_container_width=True)
 
     st.caption(f"SLA Targets (elapsed calendar hours UTC): {dash['sla_targets_hours']}")
     recent = dash.get("recently_updated", [])
-    st.markdown("#### Recently Updated Cases")
+    section_heading("Recently Updated Cases")
     if not recent:
         st.info("No investigation cases exist yet. Open one from the **Create Case** tab, **Investigation Queue**, or **Customer Investigation**.")
     else:
@@ -148,7 +168,7 @@ def _render_queue(client: RiskRadarClient) -> None:
         st.info("No cases match the current filters.")
         return
 
-    st.caption(f"Showing {len(items)} of {total} cases")
+    section_heading("Case Ledger", f"SHOWING {len(items)} OF {total}")
     st.dataframe(
         pd.DataFrame([
             {
@@ -185,7 +205,11 @@ def _render_queue(client: RiskRadarClient) -> None:
     if p1.button("← Prev Cases", disabled=page_num <= 0, use_container_width=True):
         st.session_state["case_queue_page"] = max(0, page_num - 1)
         st.rerun()
-    p2.markdown(f"<div style='text-align:center;padding-top:0.35rem;'>Page {page_num + 1} / {total_pages}</div>", unsafe_allow_html=True)
+    p2.markdown(
+        f'<div class="rr-mono" style="text-align:center;padding-top:0.4rem;font-size:0.74rem;color:{INK_MUTED};">'
+        f'PAGE {page_num + 1} / {total_pages}</div>',
+        unsafe_allow_html=True,
+    )
     if p3.button("Next Cases →", disabled=page_num + 1 >= total_pages, use_container_width=True):
         st.session_state["case_queue_page"] = min(total_pages - 1, page_num + 1)
         st.rerun()
@@ -220,10 +244,24 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
         st.error(f"Could not open case workspace: {exc.message}")
         return
 
+    prio_color = PRIO_COLORS.get(detail["priority"], INK)
+    sla_color = SLA_COLORS.get(detail["sla"]["sla_status"], INK_MUTED)
     st.markdown(
-        f"**`{detail['case_reference']}`** · Customer: **`{detail['customer_id']}`** · "
-        f"Status: **`{detail['status']}`** · Priority: **`{detail['priority']}`** · "
-        f"SLA: **`{detail['sla']['sla_status']}`** · Version: **`v{detail['version_number']}`** · Reopens: **`{detail['reopen_count']}`**"
+        f'<div class="rr-dossier-head" style="border-left-color:{prio_color};padding:0.78rem 1.05rem;">'
+        f'  <div>'
+        f'    <div class="rr-kpi-label">CASE FILE · V{_esc(detail["version_number"])} · REOPENS {_esc(detail["reopen_count"])}</div>'
+        f'    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-top:0.15rem;">'
+        f'      <span class="rr-dossier-id" style="font-size:1.25rem;">{_esc(detail["case_reference"])}</span>'
+        f'      <span class="rr-mono" style="font-size:0.85rem;font-weight:700;">{_esc(detail["customer_id"])}</span>'
+        f'      <span class="rr-mono" style="font-size:0.72rem;border:1px solid {INK};padding:0.1rem 0.42rem;">{_esc(detail["status"])}</span>'
+        f'    </div>'
+        f'  </div>'
+        f'  <div class="rr-mono" style="text-align:right;font-size:0.74rem;">'
+        f'    <span style="color:{prio_color};font-weight:700;">{_esc(detail["priority"])}</span> · '
+        f'    <span style="color:{sla_color};font-weight:700;">SLA: {_esc(detail["sla"]["sla_status"])}</span>'
+        f'  </div>'
+        f'</div>',
+        unsafe_allow_html=True,
     )
 
     t_ov, t_ctx, t_ev, t_notes, t_tl, t_dec, t_asg = st.tabs(
@@ -251,7 +289,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
         if not is_admin and detail["status"] == "OPEN":
             allowed_next = [s for s in allowed_next if s != "CLOSED"]
         if allowed_next:
-            st.markdown("##### Lifecycle Transition")
+            section_heading("Lifecycle Transition")
             with st.form(f"trans_case_{detail['id']}"):
                 tr1, tr2 = st.columns(2)
                 target_st = tr1.selectbox("Next Status", options=allowed_next)
@@ -277,7 +315,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
 
         if detail["status"] in ("RESOLVED", "CLOSED"):
             if is_admin:
-                st.markdown("##### Controlled Reopen (Admin)")
+                section_heading("Controlled Reopen", "ADMIN ONLY")
                 with st.form(f"reopen_{detail['id']}"):
                     rr = st.text_input("Reopen Reason (required)")
                     rn = st.text_input("Optional Note")
@@ -300,7 +338,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
         b_ev = evw["behavioural_evidence"]
         c_left, c_right = st.columns(2)
         with c_left:
-            st.markdown("##### Rule-Based Assessment (Immutable Snapshot)")
+            section_heading("Rule-Based Assessment", "IMMUTABLE SNAPSHOT")
             if r_ev["available"]:
                 st.write(f"Score: **`{r_ev['score']}/100`** (`{r_ev['band']}`) · Status: `{r_ev['assessment_status']}` · Method: `{r_ev['method_version']}` · As-of: `{r_ev['as_of']}`")
                 if r_ev["reasons"]:
@@ -310,7 +348,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
             else:
                 st.warning("No rule snapshot attached to this case.")
         with c_right:
-            st.markdown("##### Isolation Forest Context (Immutable Snapshot)")
+            section_heading("Isolation Forest Context", "IMMUTABLE SNAPSHOT")
             if a_ev["available"]:
                 st.write(f"Anomaly Score: **`{a_ev['anomaly_score']}/100`** · Flag: `{a_ev['anomaly_flag']}` · Rank: `#{a_ev['anomaly_rank']}` · Model: `{a_ev['model_version']}`")
                 st.caption(a_ev["limitation"])
@@ -318,7 +356,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
                     st.dataframe(pd.DataFrame(a_ev["feature_deviations"]), use_container_width=True, hide_index=True)
             else:
                 st.warning("No anomaly result attached to this case.")
-        st.markdown("##### Behavioural Feature Snapshot")
+        section_heading("Behavioural Feature Snapshot")
         if b_ev["available"] and b_ev["features"]:
             st.caption(f"Observation status: `{b_ev['observation_status']}` · Version: `{b_ev['feature_version']}` · As-of: `{b_ev['as_of']}`")
             st.dataframe(pd.DataFrame([{"Feature": k, "Value": str(v)} for k, v in b_ev["features"].items()]), use_container_width=True, hide_index=True)
@@ -409,10 +447,10 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
             st.error(exc.message)
             decs, ev_refs = [], []
         if decs:
-            st.markdown("##### Recorded Human Decisions (Append-Only)")
+            section_heading("Recorded Human Decisions", "APPEND-ONLY")
             st.dataframe(pd.DataFrame(decs), use_container_width=True, hide_index=True)
+        st.markdown('<div class="rr-decision-header">RECORD NEW HUMAN DECISION · ACCOUNTABLE AUDIT ENTRY</div>', unsafe_allow_html=True)
         with st.form(f"dec_{detail['id']}"):
-            st.markdown("##### Record New Human Decision")
             dc1, dc2 = st.columns(2)
             dec_val = dc1.selectbox("Decision", options=ALLOWED_DECISIONS)
             req_fu = dc2.checkbox("Requires Follow-Up", value=False)
@@ -467,7 +505,7 @@ def _render_workspace(client: RiskRadarClient, *, user: dict, is_admin: bool) ->
         try:
             ah = client.case_assignments(detail["id"]).get("items", [])
             if ah:
-                st.markdown("##### Assignment History")
+                section_heading("Assignment History")
                 st.dataframe(pd.DataFrame(ah), use_container_width=True, hide_index=True)
         except ApiError as exc:
             st.error(exc.message)
@@ -538,8 +576,9 @@ def _render_workload(client: RiskRadarClient) -> None:
         st.error(exc.message)
         return
     u = wl["unassigned"]
-    st.metric("Unassigned Active Cases", u["total_active"], f"Overdue: {u['overdue']}")
+    kpi_card("Unassigned Active Cases", u["total_active"], f"Overdue: {u['overdue']}", accent=HIGH if u["total_active"] else LOW)
     if wl["assignees"]:
+        section_heading("Active Assignee Load")
         st.dataframe(pd.DataFrame(wl["assignees"]), use_container_width=True, hide_index=True)
     else:
         st.info("No active assignees to display.")
