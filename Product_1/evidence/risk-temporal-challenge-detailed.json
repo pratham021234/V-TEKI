@@ -1,0 +1,27 @@
+{
+  "historical_as_of": "2026-10-15T12:00:00Z",
+  "historical_feature_snapshot_id": 1,
+  "initial_score": 20,
+  "initial_rules": [
+    "R01"
+  ],
+  "inserted_future_events": [
+    "DEV-NZ-PEER shared by CUST-NZ-PEER at 2026-10-16T09:00:00Z",
+    "3 successful top_ups of 400,000 IDR each at 2026-10-16T10:00..10:02Z",
+    "reviewed_outcome confirmed_fraud at 2026-11-05T10:00:00Z"
+  ],
+  "recomputed_historical_score": 20,
+  "recomputed_historical_rules": [
+    "R01"
+  ],
+  "recomputed_method_version": "risk-rules-v1.0+rev2",
+  "later_as_of": "2026-10-16T10:30:00Z",
+  "later_score": 55,
+  "later_rules": [
+    "R04",
+    "R02",
+    "R05",
+    "R06"
+  ],
+  "result": "PASS"
+}

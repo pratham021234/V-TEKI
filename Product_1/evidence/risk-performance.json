@@ -1,0 +1,7 @@
+{
+  "customers_scored": 300,
+  "first_run_elapsed_ms": 837.25,
+  "idempotent_reuse_elapsed_ms": 182.97,
+  "method_version": "risk-rules-v1.0-p05",
+  "feature_version": "features-v1.0"
+}

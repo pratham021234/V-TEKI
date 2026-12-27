@@ -26,3 +26,11 @@ See `tests/challenge/test_temporal_leakage.py` and `evidence/temporal-leakage-ch
 2. Inserts future failed logins, rapid high-value top-ups, a future shared peer device, and a November `confirmed_fraud` reviewed outcome.
 3. Recomputes features for `2026-10-15T12:00:00Z` (including `force_recompute=True`).
 4. Confirms the historical feature vector is **bit-for-bit identical** before and after inserting future records.
+
+## Scoring Layer Temporal Guarantees (Prompt 05)
+
+- `score_customer` strictly evaluates the point-in-time `FeatureSnapshot` for `(customer_id, as_of)` — it **never** queries future transactions, future logins, or `reviewed_outcomes`.
+- Supplying an explicit `feature_snapshot_id` belonging to another customer or a different `as_of` timestamp raises HTTP `422` (`incompatible_feature_snapshot`).
+- Forced recomputation preserves prior historical snapshots by writing a revision tag (`risk-rules-v1.0+rev2`), preventing silent overwriting of past risk assessments.
+- Queue and overview endpoints deduplicate revisions to the latest snapshot per customer at the requested `as_of`.
+- See `evidence/risk-temporal-check.json` and `tests/unit/test_risk_scoring_prompt05.py::test_db_backed_historical_score_unaffected_by_future_events`.

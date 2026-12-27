@@ -19,29 +19,38 @@ def render(client: RiskRadarClient) -> None:
 
     # Controls bar
     with st.container():
-        c1, c2, c3, c4, c5 = st.columns([2, 2, 1.8, 1.6, 1.6])
+        c1, c2, c3, c4, c5 = st.columns([2, 1.8, 1.8, 1.8, 1.5])
         categories = c1.multiselect(
-            "Risk Category",
+            "Risk Band",
             options=["critical", "high", "medium", "low"],
             default=[],
-            placeholder="All categories",
+            placeholder="All bands",
         )
         score_range = c2.slider("Score Range", 0, 100, (0, 100))
-        inv_status = c3.selectbox(
+        assess_filter = c3.selectbox(
+            "Assessment Status",
+            options=["", "assessed", "limited", "unassessed"],
+            format_func=lambda x: "All coverage" if x == "" else x.title(),
+        )
+        inv_status = c4.selectbox(
             "Investigation Status",
             options=["", "unassigned", "open", "under_review", "closed"],
             format_func=lambda x: "All statuses" if x == "" else x.replace("_", " ").title(),
         )
-        sort_by = c4.selectbox(
+        sort_by = c5.selectbox(
             "Sort Order",
             options=["score_desc", "latest_activity", "oldest_unreviewed"],
             format_func=lambda x: {
-                "score_desc": "Highest Score First",
+                "score_desc": "Band & Score Desc",
                 "latest_activity": "Latest Activity",
                 "oldest_unreviewed": "Oldest Unreviewed",
             }[x],
         )
-        min_activity = c5.number_input("Min Prior Events", min_value=0, max_value=500, value=0, step=1)
+
+    s1, s2, s3 = st.columns([2.2, 1.6, 1.6])
+    search_cid = s1.text_input("Search Customer ID", placeholder="e.g. CUST-1001")
+    min_activity = s2.number_input("Min Prior Events", min_value=0, max_value=500, value=0, step=1)
+    include_unassessed = s3.checkbox("Include unassessed customers", value=False)
 
     page_size = 25
     page_num = int(st.session_state.get("queue_page_num", 0))
@@ -50,6 +59,9 @@ def render(client: RiskRadarClient) -> None:
         resp = client.queue(
             as_of=as_of_default,
             category=",".join(categories) if categories else None,
+            assessment_status=assess_filter or None,
+            include_unassessed=include_unassessed,
+            search=search_cid.strip() or None,
             min_score=float(score_range[0]),
             max_score=float(score_range[1]),
             investigation_status=inv_status or None,
@@ -72,19 +84,19 @@ def render(client: RiskRadarClient) -> None:
 
     st.caption(f"As-of cutoff: `{as_of}` · Showing **{len(items)}** of **{total}** matching customers · Method: `risk-rules-v1.0`")
 
+    band_markers = {"critical": "▲ CRITICAL", "high": "◆ HIGH", "medium": "● MEDIUM", "low": "○ LOW"}
     df = pd.DataFrame(
         [
             {
                 "Rank": r["priority_rank"],
                 "Customer ID": r["customer_id"],
                 "Score": r["score"],
-                "Category": r["category"].upper(),
-                "Primary Reason": r["primary_reason"],
-                "Observation": r["observation_status"],
-                "Events": r["activity_count"],
-                "Last Activity": r["last_activity"] or "—",
+                "Risk Band": band_markers.get(r["category"], r["category"].upper()),
+                "Assessment": r.get("assessment_status", "assessed").title(),
+                "Top Reason": r["primary_reason"],
+                "Scored At": r.get("latest_scored_at") or "—",
                 "Case Status": r["investigation_status"].replace("_", " ").title(),
-                "Legacy Blocked*": "Yes (unverified)" if r["legacy_blocked"] else "No",
+                "Legacy Blocked*": "Yes (0 pts)" if r["legacy_blocked"] else "No",
             }
             for r in items
         ]

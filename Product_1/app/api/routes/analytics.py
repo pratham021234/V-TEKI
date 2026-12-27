@@ -52,7 +52,16 @@ def analytics_overview(
     reason_counter: Counter[str] = Counter()
 
     if target_as_of:
-        snaps = db.execute(select(RiskSnapshot).where(RiskSnapshot.as_of == target_as_of)).scalars().all()
+        raw_snaps = db.execute(
+            select(RiskSnapshot)
+            .where(RiskSnapshot.as_of == target_as_of)
+            .order_by(RiskSnapshot.id.asc())
+        ).scalars().all()
+        # Deduplicate revisions so forced recomputes never double-count a customer
+        latest_by_cust: dict[str, RiskSnapshot] = {}
+        for rs in raw_snaps:
+            latest_by_cust[rs.customer_id] = rs
+        snaps = list(latest_by_cust.values())
         customers_assessed = len(snaps)
         for s in snaps:
             cat_counts[s.category] = cat_counts.get(s.category, 0) + 1

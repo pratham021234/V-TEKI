@@ -1,0 +1,215 @@
+{
+  "total_prompt05_cases": 30,
+  "cases": [
+    {
+      "id": 1,
+      "description": "Six rules trigger at exact threshold",
+      "test": "test_each_rule_exact_threshold_and_immediately_below + test_r06_shared_device_safeguard_and_combo",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 2,
+      "description": "Each rule inactive immediately below threshold",
+      "test": "test_each_rule_exact_threshold_and_immediately_below",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 3,
+      "description": "Exact score calculation when several rules combine",
+      "test": "test_r06_shared_device_safeguard_and_combo + test_scoring_is_deterministic",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 4,
+      "description": "Score capped at 100",
+      "test": "test_all_rules_cap_at_100_and_exact_band_boundaries",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 5,
+      "description": "Low band boundary 29",
+      "test": "test_all_rules_cap_at_100_and_exact_band_boundaries",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 6,
+      "description": "Medium band boundaries 30 and 59",
+      "test": "test_all_rules_cap_at_100_and_exact_band_boundaries",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 7,
+      "description": "High band boundaries 60 and 79",
+      "test": "test_all_rules_cap_at_100_and_exact_band_boundaries",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 8,
+      "description": "Critical band boundaries 80 and 100",
+      "test": "test_all_rules_cap_at_100_and_exact_band_boundaries",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 9,
+      "description": "Shared device alone produces zero points",
+      "test": "test_r06_shared_device_safeguard_and_combo + test_shared_device_alone_scores_zero",
+      "type": "unit/challenge",
+      "status": "COVERED"
+    },
+    {
+      "id": 10,
+      "description": "Shared device plus qualifying rule adds points once",
+      "test": "test_r06_shared_device_safeguard_and_combo",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 11,
+      "description": "Legacy-blocked customer receives zero legacy points",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 12,
+      "description": "Missing feature produces zero risk points",
+      "test": "test_missing_features_never_add_risk_points",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 13,
+      "description": "No activity distinguished from insufficient history",
+      "test": "test_no_activity_and_missing_device_distinguished",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 14,
+      "description": "Unassessed customers not silently classified as Low",
+      "test": "test_assessment_status_distinguishes_unassessed_limited_assessed + test_queue_default_excludes_unassessed_and_invalid_timestamp_returns_422",
+      "type": "integration",
+      "status": "COVERED"
+    },
+    {
+      "id": 15,
+      "description": "Repeated rule evaluation does not duplicate points",
+      "test": "test_each_rule_exact_threshold_and_immediately_below",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 16,
+      "description": "Same input & version produce deterministic output",
+      "test": "test_scoring_is_deterministic",
+      "type": "unit",
+      "status": "COVERED"
+    },
+    {
+      "id": 17,
+      "description": "Different scoring versions remain distinguishable",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 18,
+      "description": "Historical snapshots are not overwritten",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 19,
+      "description": "Idempotent scoring reuses existing snapshot",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 20,
+      "description": "Forced recomputation preserves prior snapshot",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 21,
+      "description": "Incompatible feature snapshot rejected",
+      "test": "test_incompatible_feature_snapshot_rejected",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 22,
+      "description": "Future feature snapshot rejected",
+      "test": "test_incompatible_feature_snapshot_rejected",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 23,
+      "description": "Reviewed outcomes do not influence scoring",
+      "test": "test_nonzero_historical_score_stable_while_later_cutoff_escalates",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 24,
+      "description": "Historical score unchanged after future events",
+      "test": "test_nonzero_historical_score_stable_while_later_cutoff_escalates",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 25,
+      "description": "Batch results match individual scoring",
+      "test": "test_prompt05_api_routes_queue_ordering_and_rbac",
+      "type": "integration",
+      "status": "COVERED"
+    },
+    {
+      "id": 26,
+      "description": "Batch processing avoids N+1 SELECTs",
+      "test": "test_duplicate_customer_ids_in_batch_and_no_n_plus_one_selects",
+      "type": "db-backed",
+      "status": "COVERED"
+    },
+    {
+      "id": 27,
+      "description": "Queue sorting is deterministic",
+      "test": "test_prompt05_api_routes_queue_ordering_and_rbac",
+      "type": "integration",
+      "status": "COVERED"
+    },
+    {
+      "id": 28,
+      "description": "Queue filters and pagination work",
+      "test": "test_prompt05_api_routes_queue_ordering_and_rbac",
+      "type": "integration",
+      "status": "COVERED"
+    },
+    {
+      "id": 29,
+      "description": "RBAC prevents unauthorized scoring writes",
+      "test": "test_prompt05_api_routes_queue_ordering_and_rbac + live audit JSON",
+      "type": "integration",
+      "status": "COVERED"
+    },
+    {
+      "id": 30,
+      "description": "Audit events created for scoring operations",
+      "test": "test_idempotent_scoring_and_non_overwriting_force_recompute + live audit check",
+      "type": "db-backed",
+      "status": "COVERED"
+    }
+  ]
+}

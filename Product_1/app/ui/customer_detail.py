@@ -74,7 +74,8 @@ def render(client: RiskRadarClient) -> None:
     with k1:
         kpi_card("Risk Score", f"{current['score']:.0f} / 100", f"Band: {cat.upper()} · {current['method_version']}", accent=cat_color)
     with k2:
-        kpi_card("Observation Status", current["observation_status"].replace("_", " ").title(), f"Features: {current['feature_version']}")
+        assess_label = current.get("assessment_status", "assessed").title()
+        kpi_card("Assessment Status", assess_label, f"Feature snap #{current.get('feature_snapshot_id', '—')} · {current['feature_version']}")
     with k3:
         sc = profile["summary_counts"]
         kpi_card("Observed Activity", f"{activity['login_count'] + activity['transaction_count']}", f"{activity['login_count']} logins · {activity['transaction_count']} txns (< as_of)")
@@ -103,18 +104,46 @@ def render(client: RiskRadarClient) -> None:
     with tab_evidence:
         left, right = st.columns([1.25, 1])
         with left:
-            st.markdown("#### Reason Code Breakdown")
+            st.markdown("#### Rule Contribution Breakdown")
             reasons = current.get("reasons", [])
             if not reasons:
-                if current["observation_status"] == "no_activity":
-                    st.info("No events observed strictly before this cutoff (`no_activity`). Score is 0 due to absence of observed activity, not proof of low risk.")
+                if current.get("assessment_status") == "unassessed" or current["observation_status"] == "no_activity":
+                    st.info("No events observed strictly before this cutoff (`unassessed` / `no_activity`). Score is 0 due to absence of observed activity, not proof of low risk.")
                 else:
                     st.success("No risk rules triggered strictly before this cutoff.")
             else:
+                contrib_df = pd.DataFrame([
+                    {"Rule": f"{r.get('rule_id', r['code'])} · {r['label']}", "Points": r["points"]}
+                    for r in reasons
+                ])
+                fig_c = px.bar(
+                    contrib_df,
+                    x="Points",
+                    y="Rule",
+                    orientation="h",
+                    title="Points Contributed per Triggered Rule (Capped at 100)",
+                    height=max(200, 48 * len(reasons) + 70),
+                    color_discrete_sequence=[cat_color],
+                )
+                fig_c.update_layout(
+                    yaxis={"categoryorder": "total ascending", "title": ""},
+                    xaxis=dict(title="Points", range=[0, max(30, max(r["points"] for r in reasons) + 5)]),
+                    plot_bgcolor="white",
+                    paper_bgcolor="white",
+                    margin=dict(l=10, r=10, t=35, b=10),
+                )
+                st.plotly_chart(fig_c, use_container_width=True)
+
                 for r in reasons:
-                    with st.expander(f"**+{r['points']:.0f} pts** · {r['label']} (`{r['code']}`)", expanded=True):
+                    rid = r.get("rule_id", r["code"])
+                    with st.expander(f"**+{r['points']:.0f} pts** · `{rid}` {r['label']} (`{r['code']}`)", expanded=True):
                         st.write(r["description"])
-                        st.caption(f"Severity: **{r['severity'].upper()}**")
+                        st.caption(
+                            f"Severity: **{r['severity'].upper()}** · Observed: `{r.get('observed_value')}` · "
+                            f"Threshold: `{r.get('threshold')}` · Window: `{r.get('observation_window', '')}`"
+                        )
+                        if r.get("next_verification_step"):
+                            st.info(f"**Verify next:** {r['next_verification_step']}")
                         st.json(r.get("evidence", {}))
 
         with right:

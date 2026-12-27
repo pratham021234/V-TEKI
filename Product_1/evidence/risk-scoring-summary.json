@@ -1,0 +1,61 @@
+{
+  "batch_first_run": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "method_version": "risk-rules-v1.0-p05",
+    "feature_version": "features-v1.0",
+    "customers_scored": 300,
+    "newly_scored": 300,
+    "idempotent_reused": 0,
+    "failed_customers": [],
+    "elapsed_ms": 837.25,
+    "category_distribution": {
+      "low": 265,
+      "medium": 21,
+      "high": 4,
+      "critical": 10
+    },
+    "assessment_status_distribution": {
+      "assessed": 288,
+      "limited": 0,
+      "unassessed": 12
+    },
+    "observation_status_distribution": {
+      "sufficient": 288,
+      "no_activity": 12
+    }
+  },
+  "batch_idempotent_repeat": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "method_version": "risk-rules-v1.0-p05",
+    "feature_version": "features-v1.0",
+    "customers_scored": 300,
+    "newly_scored": 0,
+    "idempotent_reused": 300,
+    "failed_customers": [],
+    "elapsed_ms": 182.97,
+    "category_distribution": {
+      "low": 265,
+      "medium": 21,
+      "high": 4,
+      "critical": 10
+    },
+    "assessment_status_distribution": {
+      "assessed": 288,
+      "limited": 0,
+      "unassessed": 12
+    },
+    "observation_status_distribution": {
+      "sufficient": 288,
+      "no_activity": 12
+    }
+  },
+  "triggered_reason_distribution": {
+    "FAILED_LOGIN_SPIKE": 38,
+    "HIGH_TOPUP_AMOUNT": 24,
+    "RAPID_TRANSACTIONS": 24,
+    "RAPID_TOPUPS": 20,
+    "SUSPICIOUS_DEVICE_SEQUENCE": 15,
+    "SHARED_DEVICE_WITH_SIGNALS": 6
+  },
+  "total_risk_snapshots_in_db": 1800
+}

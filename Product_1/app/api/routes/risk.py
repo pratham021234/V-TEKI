@@ -1,4 +1,4 @@
-"""Risk scoring, ranked queue, explanation, model comparison, and methodology endpoints."""
+"""Risk scoring, registry, ranked queue, explanation, history, model comparison, and methodology endpoints."""
 
 from typing import Any, Optional
 
@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import CurrentUser, require_admin, require_any_user
 from app.config import get_settings
+from app.core.exceptions import ForbiddenError
 from app.database.connection import get_db
 from app.models.customer import Customer
 from app.models.investigation import Investigation
@@ -17,15 +18,31 @@ from app.models.transaction import Transaction
 from app.schemas.domain import RiskBatchScoreRequest, RiskCompareRequest, RiskScoreRequest
 from app.services.anomaly_service import compare_rules_and_anomaly
 from app.services.normalization_service import normalize_timestamp_utc
-from app.services.reason_registry import get_methodology_payload
+from app.services.reason_registry import (
+    BAND_ORDER,
+    derive_assessment_status,
+    get_methodology_payload,
+    get_scoring_registry_payload,
+)
 from app.services.risk_engine import (
     get_customer_risk_detail,
+    get_risk_history_paginated,
     score_batch,
     score_customer,
     seed_default_history,
 )
 
 router = APIRouter(prefix="/risk", tags=["Risk Intelligence"])
+
+
+@router.get("/registry")
+def get_scoring_registry() -> dict[str, Any]:
+    """Return central versioned scoring rule registry (R01–R06)."""
+    settings = get_settings()
+    return get_scoring_registry_payload(
+        high_value_threshold=settings.high_value_tx_threshold,
+        high_topup_24h_threshold=settings.high_topup_24h_threshold,
+    )
 
 
 @router.get("/methodology")
@@ -45,11 +62,15 @@ def score_single_customer(
     current_user: CurrentUser = Depends(require_any_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    if payload.force_recompute and current_user.role != "admin":
+        raise ForbiddenError("Force recomputation of historical risk snapshots requires administrator role.")
     return score_customer(
         db,
         customer_id=payload.customer_id,
         as_of=payload.as_of,
+        feature_snapshot_id=payload.feature_snapshot_id,
         method_version=payload.method_version,
+        force_recompute=payload.force_recompute,
         actor=current_user.username,
         actor_role=current_user.role,
     )
@@ -69,6 +90,7 @@ def score_population_batch(
             as_of=payload.as_of,
             method_version=payload.method_version,
             customer_ids=payload.customer_ids,
+            force_recompute=payload.force_recompute,
             actor=current_user.username,
             actor_role=current_user.role,
         )
@@ -79,6 +101,7 @@ def score_population_batch(
         as_of=payload.as_of,
         method_version=payload.method_version,
         customer_ids=payload.customer_ids,
+        force_recompute=payload.force_recompute,
         actor=current_user.username,
         actor_role=current_user.role,
     )
@@ -88,6 +111,9 @@ def score_population_batch(
 def get_investigation_queue(
     as_of: Optional[str] = Query(default=None),
     category: Optional[str] = Query(default=None, description="Comma-separated: low,medium,high,critical"),
+    assessment_status: Optional[str] = Query(default=None, description="assessed, limited, unassessed"),
+    include_unassessed: bool = Query(default=False, description="Include unassessed (no_activity) customers; defaults to false."),
+    search: Optional[str] = Query(default=None, description="Filter by customer ID substring."),
     min_score: float = Query(default=0.0, ge=0.0, le=100.0),
     max_score: float = Query(default=100.0, ge=0.0, le=100.0),
     investigation_status: Optional[str] = Query(default=None, description="unassigned, open, under_review, closed"),
@@ -100,21 +126,32 @@ def get_investigation_queue(
 ) -> dict[str, Any]:
     """Return prioritized, filterable, deterministically ordered customer investigation queue."""
     if as_of:
-        target_as_of = normalize_timestamp_utc(as_of)
+        try:
+            target_as_of = normalize_timestamp_utc(as_of)
+        except ValueError as exc:
+            from app.core.exceptions import ValidationFailedError
+            raise ValidationFailedError(f"Invalid as_of timestamp '{as_of}': {exc}", error_code="invalid_timestamp") from exc
     else:
         target_as_of = db.execute(select(func.max(RiskSnapshot.as_of))).scalar_one_or_none()
         if target_as_of is None:
             return {"as_of": None, "total": 0, "offset": offset, "limit": limit, "items": []}
 
-    snaps = db.execute(
-        select(RiskSnapshot).where(RiskSnapshot.as_of == target_as_of)
+    raw_snaps = db.execute(
+        select(RiskSnapshot)
+        .where(RiskSnapshot.as_of == target_as_of)
+        .order_by(RiskSnapshot.id.asc())
     ).scalars().all()
-    if not snaps:
+    if not raw_snaps:
         return {"as_of": target_as_of, "total": 0, "offset": offset, "limit": limit, "items": []}
+
+    # Deduplicate to latest revision per customer at target_as_of so forced recomputes never double-count
+    latest_snap_by_cust: dict[str, RiskSnapshot] = {}
+    for s in raw_snaps:
+        latest_snap_by_cust[s.customer_id] = s
+    snaps = list(latest_snap_by_cust.values())
 
     cust_map = {c.customer_id: c for c in db.execute(select(Customer)).scalars().all()}
 
-    # Latest eligible activity (< target_as_of) and event count per customer
     l_stats = {
         cid: (max_ts, cnt)
         for cid, max_ts, cnt in db.execute(
@@ -132,16 +169,23 @@ def get_investigation_queue(
         ).all()
     }
 
-    # Latest investigation per customer
     invs = db.execute(select(Investigation).order_by(Investigation.updated_at.asc(), Investigation.id.asc())).scalars().all()
     latest_inv_map: dict[str, Investigation] = {}
     for inv in invs:
         latest_inv_map[inv.customer_id] = inv
 
     cat_filter = {c.strip().lower() for c in category.split(",") if c.strip()} if category else None
+    search_norm = search.strip().upper() if search else None
 
     rows: list[dict[str, Any]] = []
     for s in snaps:
+        if search_norm and search_norm not in s.customer_id.upper():
+            continue
+        assess = derive_assessment_status(s.observation_status)
+        if not include_unassessed and assess == "unassessed":
+            continue
+        if assessment_status and assess != assessment_status.strip().lower():
+            continue
         if cat_filter and s.category.lower() not in cat_filter:
             continue
         if s.score < min_score or s.score > max_score:
@@ -171,13 +215,16 @@ def get_investigation_queue(
                 "full_name": cust.full_name if cust else s.customer_id,
                 "legacy_blocked": cust.legacy_blocked if cust else False,
                 "snapshot_id": s.id,
-                "score": s.score,
+                "score": int(s.score),
                 "category": s.category,
+                "band": s.category,
+                "assessment_status": assess,
                 "primary_reason": primary_reason,
                 "reason_codes": [r.reason_code for r in sorted_reasons],
                 "observation_status": s.observation_status,
                 "activity_count": act_cnt,
                 "last_activity": last_activity,
+                "latest_scored_at": s.computed_at,
                 "investigation_id": inv.id if inv else None,
                 "investigation_status": inv_status,
                 "investigation_outcome": inv.outcome if inv else None,
@@ -188,10 +235,11 @@ def get_investigation_queue(
         )
 
     if sort_by == "score_desc":
-        rows.sort(key=lambda r: (-r["score"], r["last_activity"] or "", r["customer_id"]))
+        # Deterministic priority: Critical -> High -> Medium -> Low, score DESC, customer_id ASC
+        rows.sort(key=lambda r: (BAND_ORDER.get(r["category"], 9), -r["score"], r["customer_id"]))
     elif sort_by == "latest_activity":
         rows.sort(key=lambda r: (r["last_activity"] or "", -r["score"], r["customer_id"]), reverse=True)
-    else:  # oldest_unreviewed
+    else:
         rows.sort(
             key=lambda r: (
                 0 if r["investigation_status"] in {"unassigned", "open"} else 1,
@@ -216,6 +264,31 @@ def get_investigation_queue(
         ),
         "items": rows[offset : offset + limit],
     }
+
+
+@router.get("/{customer_id}/explanation")
+def get_customer_explanation(
+    customer_id: str,
+    as_of: Optional[str] = Query(default=None),
+    _user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return latest compatible risk score and full analyst-facing explanation."""
+    detail = get_customer_risk_detail(db, customer_id, as_of=as_of)
+    return detail["current"]
+
+
+@router.get("/{customer_id}/history")
+def get_customer_risk_history(
+    customer_id: str,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=1, le=200),
+    _user: CurrentUser = Depends(require_any_user),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return paginated historical scoring snapshots preserving version revisions."""
+    total, items = get_risk_history_paginated(db, customer_id, offset=offset, limit=limit)
+    return {"customer_id": customer_id, "total": total, "offset": offset, "limit": limit, "items": items}
 
 
 @router.get("/customers/{customer_id}")

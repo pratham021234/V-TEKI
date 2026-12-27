@@ -1,0 +1,16 @@
+{
+  "audit_status": "PASS_WITH_FIXED_DISCREPANCIES",
+  "fixed_discrepancies": [
+    "GET /api/v1/risk/queue default include_unassessed changed from True to False so unassessed customers are excluded by default.",
+    "Invalid as_of timestamps on /risk/score and /risk/queue now return HTTP 422 (invalid_timestamp) instead of 500."
+  ],
+  "query_behavior_300_customers_idempotent_batch": {
+    "select_queries": 6,
+    "write_queries": 1,
+    "elapsed_ms": 175.67,
+    "customers_scored": 300,
+    "idempotent_reused": 300
+  },
+  "total_risk_snapshots_in_db": 1800,
+  "temporal_challenge_result": "PASS"
+}

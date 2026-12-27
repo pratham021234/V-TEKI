@@ -1,0 +1,54 @@
+{
+  "admin_score_single": {
+    "status": 200,
+    "score": 100,
+    "reused": true
+  },
+  "admin_score_batch": {
+    "status": 200,
+    "customers_scored": 300,
+    "reused": 300
+  },
+  "admin_score_explicit_idempotent": {
+    "status": 200,
+    "reused": true
+  },
+  "analyst_force_recompute_denied": {
+    "status": 403
+  },
+  "analyst_batch_denied": {
+    "status": 403
+  },
+  "analyst_read_queue_default_excl_unassessed": {
+    "status": 200,
+    "total": 288
+  },
+  "analyst_read_explanation": {
+    "status": 200,
+    "score": 100
+  },
+  "analyst_read_history": {
+    "status": 200,
+    "total": 6
+  },
+  "analyst_read_registry": {
+    "status": 200,
+    "rule_count": 6
+  },
+  "unknown_customer_404": {
+    "status": 404,
+    "code": "customer_not_found"
+  },
+  "invalid_timestamp_422": {
+    "status": 422,
+    "code": "invalid_timestamp"
+  },
+  "wrong_owner_snapshot_422": {
+    "status": 422,
+    "code": "incompatible_feature_snapshot"
+  },
+  "mismatched_as_of_snapshot_422": {
+    "status": 422,
+    "code": "incompatible_feature_snapshot"
+  }
+}

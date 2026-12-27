@@ -21,14 +21,17 @@ class FeatureBatchRequest(BaseModel):
 
 class RiskScoreRequest(BaseModel):
     customer_id: str = Field(..., min_length=1, max_length=64)
-    as_of: str = Field(..., description="UTC cutoff timestamp.")
+    as_of: Optional[str] = Field(default=None, description="UTC cutoff timestamp. Defaults to current UTC.")
+    feature_snapshot_id: Optional[int] = Field(default=None, description="Optional explicit feature snapshot ID (must match customer and as_of).")
     method_version: str = Field(default="risk-rules-v1.0")
+    force_recompute: bool = Field(default=False, description="Admin only: create new revision snapshot preserving prior history.")
 
 
 class RiskBatchScoreRequest(BaseModel):
-    as_of: str = Field(..., description="UTC cutoff timestamp.")
+    as_of: Optional[str] = Field(default=None, description="UTC cutoff timestamp. Defaults to current UTC.")
     method_version: str = Field(default="risk-rules-v1.0")
     customer_ids: Optional[list[str]] = None
+    force_recompute: bool = Field(default=False)
     include_default_history: bool = Field(default=False, description="Also compute standard historical trend cutoffs.")
 
 

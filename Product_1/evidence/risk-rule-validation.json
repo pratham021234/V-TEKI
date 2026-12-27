@@ -1,0 +1,18 @@
+{
+  "all_passed": true,
+  "checks": {
+    "R01_at_threshold": true,
+    "R01_below_threshold": true,
+    "R02_at_threshold": true,
+    "R02_below_threshold": true,
+    "R03_triggered": true,
+    "R04_at_threshold": true,
+    "R04_below_threshold": true,
+    "R05_at_threshold": true,
+    "R05_below_threshold": true,
+    "R06_alone_zero": true,
+    "R06_with_R01": true,
+    "cap_at_100": true,
+    "missing_features_zero": true
+  }
+}
