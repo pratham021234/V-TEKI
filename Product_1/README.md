@@ -1,69 +1,255 @@
 # RiskRadar — Explainable Fraud Risk Investigation & Prioritization Platform
 
-> **Product 01 · Option A (Fraud & Risk Intelligence)** — V-TEKI Enterprise Intelligence Assessment  
-> *Know which customers deserve investigation first, understand why, and give analysts the evidence to make informed decisions.*
+*Know which customers deserve investigation first, understand why, and give analysts verifiable evidence to make accountable decisions.*
 
-## 1. Product Overview
+RiskRadar is a standalone, modular-monolith fraud-risk investigation platform built for digital wallet risk operations (**FastAPI · SQLAlchemy + SQLite · Pandas · Scikit-learn · Plotly · Streamlit**). It prioritizes human review through validated ingestion, strict point-in-time feature engineering, deterministic rule scoring (`R01`–`R06`), persisted Isolation Forest comparison ranking, a 7-state investigation case workflow, and executive operational analytics.
 
-RiskRadar is an enterprise-style, reproducible, modular-monolith risk investigation platform built with **FastAPI**, **SQLAlchemy + SQLite**, **Pandas**, **Scikit-learn (Isolation Forest)**, **Plotly**, and **Streamlit**.
+> **Product Philosophy:** RiskRadar prioritizes human investigations. It does **not** automatically declare customers fraudulent, block accounts, treat `legacy_blocked` as confirmed fraud, or claim predictive fraud accuracy unsupported by sparse post-period labels.
 
-## 2. Business Problem
+---
 
-A digital wallet risk team faces hundreds of customers, messy event logs, shared devices, rapid velocity bursts, and unreliable historical fraud flags. Every morning, analysts must answer:
+## Table of Contents
+
+1. [Product Identity & Business Problem](#1-product-identity--business-problem)
+2. [Key Capabilities](#2-key-capabilities)
+3. [Architecture](#3-architecture)
+4. [Installation & Setup (Windows CMD)](#4-installation--setup-windows-cmd)
+5. [Running the Application](#5-running-the-application)
+6. [Core End-to-End Workflows](#6-core-end-to-end-workflows)
+7. [API & Technical Reference](#7-api--technical-reference)
+8. [Data & Methodology](#8-data--methodology)
+9. [Testing & Verification](#9-testing--verification)
+10. [Security, Reliability & Data Integrity](#10-security-reliability--data-integrity)
+11. [Limitations & Responsible Use](#11-limitations--responsible-use)
+12. [Reviewer Quick Start](#12-reviewer-quick-start)
+13. [Project Structure](#13-project-structure)
+14. [Documentation & Evidence Index](#14-documentation--evidence-index)
+15. [Project Information](#15-project-information)
+
+---
+
+## 1. Product Identity & Business Problem
+
+Digital wallet risk teams operate with imperfect event logs, shared family devices, sudden transaction bursts, and unreliable legacy block flags. Every morning, analysts must answer:
 
 > *"As of now, which customers should we review first, and why?"*
 
-RiskRadar prioritizes human investigations. It does **not** automatically declare customers fraudulent, block accounts, treat `legacy_blocked` as confirmed fraud, or claim fraud-detection accuracy unsupported by sparse post-period labels.
+| Element | Detail |
+| --- | --- |
+| **Target Users** | **Risk Analysts** (triage queues, inspect evidence, manage assigned cases, record human decisions) and **Risk Administrators** (run ingestion, batch scoring, model training, inspect quarantine & audit logs, reassign/reopen cases) |
+| **Core Differentiators** | Strict `< as_of` temporal isolation · Central versioned `R01`–`R06` reason registry · Persisted SHA-256-verified Isolation Forest comparison with honest in-sample disclosure · Controlled 7-state case workflow with immutable note revisions and horizontal RBAC · Dual SLA compliance reporting (`overall` + `completed`) |
 
-## 3. Key Capabilities
+---
 
-- **Synthetic Data & Quality Engine (`seed=42`)**: Reproducible generation of `customers.csv` (300), `devices.csv` (450), `login_events.csv` (3,000), `transactions.csv` (2,500), post-period `reviewed_outcomes.csv` (40), and SHA-256 `dataset_manifest.json` (`6,506` raw rows including duplicates, missing IDs, casing/whitespace issues, mixed/invalid timestamps, invalid amounts/enums, shared devices, and `legacy_blocked` flags).
-- **Normalization, Validation & Quarantine**: Idempotent ingestion (`ING-001`: `6,290` inserted, `146` normalized, `85` duplicates skipped, `131` quarantined; `ING-002`: `0` new inserts, `0` new quarantine rows) with traceable reason codes and raw payloads.
-- **Point-in-Time Feature Engineering (`features-v1.0`)**: 12 documented features strictly enforcing `lower_boundary <= event_timestamp < as_of` (UTC), excluding post-period `reviewed_outcomes`, and separating `no_activity` / `limited_history` from verified zero activity.
-- **Explainable Rule Scoring (`R01`–`R06`, `risk-rules-v1.0` / `risk-rules-v1.0-p05`)**: Deterministic 0–100 integer score capped at 100, central reason registry, event-level evidence, revision-preserving snapshots, and safeguards (shared device alone = 0 pts, `legacy_blocked` alone = 0 pts).
-- **Isolation Forest & Model Comparison (`isolation-forest-v1.0`)**: Persisted `IsolationForest(n_estimators=200, contamination=0.05, random_state=42)` + `StandardScaler` inside `data/models/` with SHA-256 integrity checks, Top-20 overlap (`|A∩B|/|A∪B|`), Spearman rank correlation, disagreement analysis, and explicit **in-sample evaluation disclosure**.
-- **Enterprise Case Management (`/api/v1/cases`)**: 7-state controlled lifecycle (`OPEN` → `IN_PROGRESS` → `PENDING_INFORMATION` → `ESCALATED` → `PENDING_REVIEW` → `RESOLVED` → `CLOSED` + Admin-only reopen), optimistic concurrency locking (`version_number`), duplicate-active-case safeguard, immutable notes with revision chains, validated SHA-256 structured evidence, append-only human decisions (`CONFIRMED_FRAUD` excluded), calendar-hour UTC SLA tracking, workload queues, and horizontal RBAC.
-- **Executive Intelligence Dashboard & Analytics (`/api/v1/analytics/*`)**: 9 live Streamlit screens with 8 executive KPIs, `unassessed` separated from `low`, deduplicated risk trends, reason-code analytics, dual SLA metrics (`completed_sla_compliance_pct` + `overall_sla_compliance_pct`), synchronized filters, live methodology page, and RBAC-scoped activity feed.
-- **Security & RBAC**: PBKDF2-HMAC-SHA256 salted password hashes, HMAC-SHA256 signed bearer tokens, backend-enforced `admin` vs `analyst` roles (incl. horizontal case isolation), sanitized errors, parameterized SQLAlchemy queries, and append-only `audit_logs`.
+## 2. Key Capabilities
 
-## 4. Architecture
+| Capability | What It Provides | Key Implementation |
+| --- | --- | --- |
+| **Synthetic Data & Quality Engine** | Deterministic generation (`seed=42`) of `customers` (300), `devices` (450), `login_events` (3,000), `transactions` (2,500), post-period `reviewed_outcomes` (40), and SHA-256 `dataset_manifest.json` (`6,506` raw rows with controlled imperfections) | `scripts/generate_data.py`, `app/services/validation_service.py` |
+| **Idempotent Ingestion & Quarantine** | Dependency-ordered normalization, Decimal parsing, deduplication (`85` dupes skipped), traceable quarantine (`131` invalid rows with raw payload & reason codes), and safe repeat runs (`0` new inserts) | `app/services/ingestion_service.py`, `quarantine_service.py` |
+| **Point-in-Time Features (`features-v1.0`)** | 12 versioned behavioural features obeying `lower_boundary <= ts < as_of` (UTC), distinguishing `no_activity` from verified zero activity | `app/services/feature_registry.py`, `feature_service.py` |
+| **Explainable Risk Scoring (`R01`–`R06`)** | Deterministic 0–100 integer prioritization index capped at 100, event-level evidence, revision-preserving snapshots, and `0`-point safeguards for shared device alone and `legacy_blocked` | `app/services/reason_registry.py`, `risk_engine.py` |
+| **Isolation Forest Comparison** | Persisted `isolation-forest-v1.0` (`n_estimators=200, contamination=0.05, random_state=42`) inside `data/models/`, Top-20 overlap (`15/25 = 60.0%`), Spearman (`0.6093`), disagreement explorer | `app/services/anomaly_service.py`, `app/ui/model_comparison.py` |
+| **Enterprise Case Management** | 7-state lifecycle (`OPEN` → `CLOSED` + Admin reopen), optimistic locking (`version_number`), duplicate-active-case safeguard (`409`), immutable note revisions, validated SHA-256 evidence, append-only human decisions (`CONFIRMED_FRAUD` excluded), calendar-hour UTC SLAs, horizontal RBAC | `app/models/case.py`, `app/services/case_service.py`, `app/ui/cases.py` |
+| **Executive Intelligence & Analytics** | 9 live Streamlit screens with 8 KPIs (`unassessed` separated from `low`), deduplicated risk trends, reason-code frequencies, dual SLA metrics, synchronized filters, public methodology page, and RBAC-scoped activity feed | `app/services/analytics_service.py`, `app/ui/dashboard.py`, `app/ui/analytics.py` |
 
-```text
-Streamlit UI (app/ui/* — 9 screens)
-        │  HTTP JSON + Bearer Token + X-Request-ID
-        ▼
-FastAPI Backend (/api/v1 — 8 domain routers)
-        │  Pydantic Validation + RBAC Dependencies
-        ▼
-Service Layer (app/services/*)
-        │  Ingestion · Features · Rules (R01–R06) · Isolation Forest · Cases · Analytics · Audit
-        ▼
-SQLite Persistence (data/riskradar.db — 24 tables, PRAGMA foreign_keys=1)
-        + Controlled Model Artifacts (data/models/*.joblib, SHA-256 verified)
+---
+
+## 3. Architecture
+
+RiskRadar is a **modular monolith**: one FastAPI backend, one Streamlit presentation layer (zero direct DB or ML imports), one SQLite database (**24 tables**, `PRAGMA foreign_keys=1`), and one controlled local artifact directory (`data/models/`).
+
+```mermaid
+flowchart TD
+    UI["Streamlit UI (app/ui/* — 9 Live Screens)<br/>HTTP Client Only · Zero Scoring Logic"]
+    API["FastAPI REST API (/api/v1 — 70 OpenAPI Paths)<br/>HMAC Bearer Auth · RBAC · Pydantic v2"]
+    SVC["Service Layer (app/services/*)<br/>Ingestion · 12 Features · Rules R01–R06 · Isolation Forest<br/>7-State Cases · Analytics · Audit"]
+    DB["SQLite (data/riskradar.db — 24 Tables)<br/>Foreign Keys ON · WAL · Unique Constraints"]
+    ART["Artifact Store (data/models/*.joblib)<br/>SHA-256 Verified · Path-Escape Blocked"]
+
+    UI -->|"HTTP JSON + Bearer Token + X-Request-ID"| API
+    API --> SVC
+    SVC --> DB
+    SVC --> ART
 ```
 
-The Streamlit frontend never accesses SQLite directly or calculates risk/SLA metrics client-side.
+Full schema and data-flow diagrams: [`docs/architecture.md`](docs/architecture.md).
 
-## 5. Technology Stack
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Language | Python 3.11 | Runtime |
+| API | FastAPI 0.115.6 + Uvicorn 0.34.0 + Pydantic 2.10.4 | Versioned REST API, validation, OpenAPI |
+| Persistence | SQLAlchemy 2.0.36 + SQLite | Relational ORM, unique constraints, FKs |
+| Analytics & ML | Pandas 2.2.3, NumPy 2.1.3, Scikit-learn 1.6.0, SciPy 1.14.1, Joblib 1.6.0 | Data processing, Isolation Forest, Spearman |
+| UI & Charts | Streamlit 1.41.1 + Plotly 5.24.1 + HTTPX 0.28.1 | 9-screen investigation workspace |
+| Testing | Pytest 8.3.4 + pytest-cov 6.0.0 | Automated unit, integration, challenge, UI tests |
 
-Python 3.11 · FastAPI · Uvicorn · SQLAlchemy 2.x · SQLite · Pydantic 2.x · Pandas · NumPy · Scikit-learn · SciPy · Joblib · Plotly · Streamlit · HTTPX · Pytest
+---
 
-## 6. Repository Structure
+## 4. Installation & Setup (Windows CMD)
+
+### Prerequisites
+- Windows 11 (compatible with Windows/Linux/macOS)
+- Python **3.11.x**
+- Two terminal windows (backend + frontend)
+
+### Verified Setup Sequence
+
+```cmd
+cd /d D:\Projects\V-TEKI\Product_1
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+copy .env.example .env
+python scripts\generate_data.py --seed 42
+python -m app.database.init_db
+python scripts\run_ingestion.py
+```
+
+*Note:* `generate_data.py` includes a safe overwrite guard (`--overwrite` required to replace existing CSVs). Re-running `python scripts\run_ingestion.py` skips existing rows and inserts `0` duplicates.
+
+### Troubleshooting
+- **Port already in use (`8000` or `8501`):** Stop the prior process or pass `--port <free_port>` (updating `API_BASE_URL` in `.env` if changing FastAPI's port).
+- **Dashboard shows "API Unreachable":** Ensure `uvicorn app.main:app` is running and `GET http://127.0.0.1:8000/api/v1/health` returns `200 ok`.
+- **Existing CSV overwrite blocked:** Remove or pass `--overwrite` only when intentionally regenerating `data/raw/`.
+- **No model trained on fresh DB:** Sign in as `admin` and call `POST /api/v1/anomaly/train` after generating features and risk snapshots.
+
+---
+
+## 5. Running the Application
+
+**Terminal 1 — FastAPI Backend:**
+
+```cmd
+cd /d D:\Projects\V-TEKI\Product_1
+.venv\Scripts\activate
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Terminal 2 — Streamlit Dashboard:**
+
+```cmd
+cd /d D:\Projects\V-TEKI\Product_1
+.venv\Scripts\activate
+streamlit run app\ui\dashboard.py
+```
+
+| Endpoint / Screen | Local URL |
+| --- | --- |
+| Streamlit Investigation Dashboard | `http://127.0.0.1:8501` |
+| FastAPI Base URL | `http://127.0.0.1:8000` |
+| Interactive Swagger / OpenAPI Docs | `http://127.0.0.1:8000/docs` |
+| Health Check | `http://127.0.0.1:8000/api/v1/health` |
+
+Local seeded accounts (`admin`, `analyst`, `analyst2`) are created by `python -m app.database.init_db`. Passwords are **not** published in documentation — read or override `DEMO_ADMIN_PASSWORD` and `DEMO_ANALYST_PASSWORD` in your local `.env` (template: [`.env.example`](.env.example)).
+
+---
+
+## 6. Core End-to-End Workflows
+
+1. **Generate & Ingest (`seed=42`):** `6,506` raw CSV rows → `6,290` clean inserted (`300` customers, `450` devices, `3,000` logins, `2,500` transactions, `40` post-period reviews), `146` normalized, `85` duplicates skipped, `131` quarantined. Repeat ingestion inserts `0`.
+2. **Feature Generation & Rule Scoring:** `POST /api/v1/features/batch` → `POST /api/v1/risk/score/batch` (`as_of = 2026-10-31T23:59:59Z`) yields `288` assessed (`253` low, `21` medium, `4` high, `10` critical) and `12` unassessed (`no_activity`).
+3. **Isolation Forest Training & Comparison:** `POST /api/v1/anomaly/train` → `POST /api/v1/anomaly/score/batch` → `GET /api/v1/anomaly/comparison?as_of=2026-10-31T23:59:59Z&top_k=20` compares rules vs `isolation-forest-v1.0` across the exact same `288` active customers (`15` flagged, `15/25 = 60.0%` overlap, Spearman `0.6093`).
+4. **Investigation & Human Decision:** Open a customer from Queue or Customer Investigation → launch an enterprise case preserving immutable snapshots → attach validated evidence (SHA-256) & notes (immutable revisions) → record a human decision → transition `OPEN → IN_PROGRESS → RESOLVED → CLOSED` (Admin-only reopen).
+
+Step-by-step UI instructions: [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
+
+---
+
+## 7. API & Technical Reference
+
+All **70 OpenAPI paths** live under `/api/v1` (except `/`, `/health`, `/docs`, `/openapi.json`), propagate `X-Request-ID`, and return consistent sanitized error JSON (`{"error": {"code", "message", "details"}}`).
+
+| Group | Paths | Key Endpoints |
+| --- | ---: | --- |
+| Root, Health & Auth | 5 | `GET /api/v1/health`, `POST /api/v1/auth/login`, `GET /api/v1/auth/me` |
+| Ingestion & Quality | 7 | `POST /ingestion/run` *(Admin)*, `GET /ingestion/{runs,quality,manifest,quarantine}` |
+| Customers & Features | 9 | `GET /customers/{id}/{activity,devices}`, `GET /features/registry`, `POST /features/{generate,batch}` |
+| Risk Scoring | 9 | `GET /risk/{registry,methodology,queue}`, `POST /risk/{score,score/batch,compare}`, `GET /risk/{id}/{explanation,history}` |
+| Isolation Forest | 8 | `POST /anomaly/{train,score,score/batch}`, `GET /anomaly/{models,queue,comparison}`, `GET /anomaly/{id}/{explanation,history}` |
+| Case Management | 20 | `POST/GET /cases`, `GET/PATCH /cases/{id}`, `POST /cases/{id}/{transition,reopen,assign,unassign}`, notes/revisions, evidence, decisions, timeline, queues, SLA, workload |
+| Legacy Investigations | 3 | `GET/POST /investigations`, `GET/PATCH /investigations/{id}`, `GET /investigations/{id}/history` |
+| Analytics & Audit | 9 | `GET /analytics/{overview,risk-distribution,risk-reasons,investigations,sla,activity,methodology}`, `GET /audit-logs` *(Admin)*, `GET /reviewed-outcomes` |
+
+Full technical reference & error schema: [`docs/TECHNICAL_REFERENCE.md`](docs/TECHNICAL_REFERENCE.md) · [`docs/CASE_API_REFERENCE.md`](docs/CASE_API_REFERENCE.md).
+
+---
+
+## 8. Data & Methodology
+
+- **Data periods:** Sep 1–Oct 31, 2026 event data; Nov 2026 post-period `reviewed_outcomes` (strictly isolated from features, rules, and training).
+- **Point-in-time rule:** `lower_boundary <= event_timestamp < as_of` (UTC). Exact `as_of` events are excluded.
+- **Deterministic scoring (`R01`–`R06`):** `R01` Failed logins 24h `>= 5` (+20), `R02` Top-ups 1h `>= 3` (+15), `R03` New device + failed login + high-value spend sequence (+25), `R04` 24h top-up amount `>= 1,000,000 IDR` (+15), `R05` Rapid txns 10m `>= 3` (+15), `R06` Shared device with `>= 1` other rule (+10). Capped at `100`.
+- **Isolation Forest (`isolation-forest-v1.0`):** `n_estimators=200, contamination=0.05, random_state=42`, `StandardScaler`, 10 numeric features (`if-features-v1.0`), **in-sample descriptive ranking** on the 288 active customers.
+
+Details: [`docs/scoring_methodology.md`](docs/scoring_methodology.md) · [`docs/ANALYTICS_DEFINITIONS.md`](docs/ANALYTICS_DEFINITIONS.md) · [`docs/TEMPORAL_CORRECTNESS.md`](docs/TEMPORAL_CORRECTNESS.md).
+
+---
+
+## 9. Testing & Verification
+
+```cmd
+.venv\Scripts\python.exe -m pytest -v --tb=short
+```
+
+Latest complete executed result ([`evidence/test-results.txt`](evidence/test-results.txt), UTF-8):
+
+- **`140 passed, 0 failed, 0 skipped, 0 errors, 1 warning in 521.18s (0:08:41)`**
+- Covers foundation, data generation, normalization, validation, idempotent ingestion, quarantine, temporal leakage, unknown customers, `R01`–`R06` scoring, Isolation Forest checksum/path/temporal checks, all 52 Prompt 07 case scenarios (incl. dual-session optimistic concurrency & rollback atomicity), Prompt 08 analytics/SLA sub-second boundaries, RBAC, and Streamlit `AppTest`.
+- Warning: pre-existing third-party `starlette/testclient.py:40` `anyio.abc.BlockingPortal` `DeprecationWarning`.
+
+Details: [`docs/TESTING_AND_VALIDATION.md`](docs/TESTING_AND_VALIDATION.md).
+
+---
+
+## 10. Security, Reliability & Data Integrity
+
+- **Auth & RBAC:** PBKDF2-HMAC-SHA256 salted hashes (120k iterations), HMAC-SHA256 bearer tokens with expiry, backend-enforced `admin`/`analyst` roles, horizontal case isolation (`403 case_access_denied`), sensitive note/evidence redaction, and role-scoped `/analytics/activity`.
+- **Integrity & Safety:** Parameterized SQLAlchemy queries, `PRAGMA foreign_keys=1`, optimistic locking (`version_number`), atomic rollback wrappers, SHA-256 evidence hashes, path-traversal refusal + SHA-256 artifact check on `data/models/`, secret redaction in logs/metadata, and sanitized error responses.
+
+Full matrix: [`docs/security.md`](docs/security.md).
+
+---
+
+## 11. Limitations & Responsible Use
+
+1. Synthetic dataset (`seed=42`) — not representative of real fraud prevalence.
+2. Sparse post-period `reviewed_outcomes` (`40` rows) — no predictive accuracy/recall/F1 claims.
+3. Isolation Forest metrics reflect **in-sample descriptive ranking** on the `288` training customers (not out-of-sample validation).
+4. SLA uses elapsed calendar hours (UTC) without a regional holiday calendar or pause on `PENDING_INFORMATION`/reopens.
+5. No live payment rails, streaming ingestion, automatic blocking, or binary uploads.
+6. Automated PNG screenshots remain **`PARTIAL`** in this sandbox (`RR-29`; see [`evidence/screenshots/README.md`](evidence/screenshots/README.md)).
+
+Full details: [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md).
+
+---
+
+## 12. Reviewer Quick Start
+
+1. Run setup & start both servers (Sections 4–5).
+2. Check `http://127.0.0.1:8000/api/v1/health` (`200 ok`) and `/docs`.
+3. Open `http://127.0.0.1:8501`, browse **Methodology & Limitations** (public), then sign in as `admin` (password in `.env`).
+4. Follow the timed 5–7 minute script in [`docs/REVIEWER_DEMO_GUIDE.md`](docs/REVIEWER_DEMO_GUIDE.md).
+5. Run `.venv\Scripts\python.exe -m pytest -v --tb=short` and inspect [`evidence/EVIDENCE_INDEX.md`](evidence/EVIDENCE_INDEX.md).
+
+---
+
+## 13. Project Structure
 
 ```text
 Product_1/
 ├── app/
-│   ├── api/routes/      # auth, health, ingestion, customers, features, risk, anomaly, cases, investigations, analytics
+│   ├── api/routes/      # 10 routers (70 OpenAPI paths)
 │   ├── core/            # config, constants, exceptions, logging, security
-│   ├── database/        # base, connection (PRAGMA foreign_keys=1), init_db
-│   ├── models/          # 24 SQLAlchemy tables (incl. Prompt 06 anomaly & Prompt 07 case tables)
-│   ├── schemas/         # Pydantic request/response contracts
-│   ├── services/        # ingestion, normalization, validation, features, reason_registry, risk_engine, anomaly, cases, analytics, audit
+│   ├── database/        # base, connection, init_db
+│   ├── models/          # 24 SQLAlchemy tables
+│   ├── schemas/         # Pydantic v2 contracts
+│   ├── services/        # ingestion, normalization, validation, quarantine, features, rules, anomaly, cases, analytics, audit
 │   ├── ui/              # 9 Streamlit screens + api_client + theme
 │   └── main.py          # FastAPI entrypoint
-├── data/                # raw/, processed/, quarantine/, models/ (gitignored artifact), riskradar.db
-├── docs/                # Architecture, methodology, API reference, demo guide, audit reports, FINAL_ACCEPTANCE_CHECKLIST.md
-├── evidence/            # Executed JSON/TXT/MD evidence, prompt08/, screenshots/
+├── data/                # raw/, processed/, quarantine/, models/ (gitignored), riskradar.db
+├── docs/                # Complete product documentation & audit reports
+├── evidence/            # Real JSON/TXT/MD execution evidence, prompt08/, screenshots/
 ├── scripts/             # generate_data.py, run_ingestion.py, generate_*_evidence.py
 ├── tests/               # unit/, integration/, challenge/ (140 tests)
 ├── .env.example
@@ -72,146 +258,18 @@ Product_1/
 └── README.md
 ```
 
-## 7. Prerequisites
+---
 
-- Windows 11 (or compatible Windows/Linux/macOS environment)
-- Python 3.11.x
-- Two terminal windows (one for FastAPI, one for Streamlit)
+## 14. Documentation & Evidence Index
 
-## 8. Windows CMD Setup
+- [`docs/FINAL_ACCEPTANCE_CHECKLIST.md`](docs/FINAL_ACCEPTANCE_CHECKLIST.md) — `RR-01`–`RR-19` matrix, 12-item tracker, submission gates
+- [`docs/architecture.md`](docs/architecture.md) · [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) · [`docs/TECHNICAL_REFERENCE.md`](docs/TECHNICAL_REFERENCE.md)
+- [`docs/scoring_methodology.md`](docs/scoring_methodology.md) · [`docs/ANALYTICS_DEFINITIONS.md`](docs/ANALYTICS_DEFINITIONS.md) · [`docs/security.md`](docs/security.md)
+- [`docs/TESTING_AND_VALIDATION.md`](docs/TESTING_AND_VALIDATION.md) · [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md) · [`docs/REVIEWER_DEMO_GUIDE.md`](docs/REVIEWER_DEMO_GUIDE.md)
+- [`evidence/EVIDENCE_INDEX.md`](evidence/EVIDENCE_INDEX.md) · [`evidence/execution-report.md`](evidence/execution-report.md) · [`evidence/test-results.txt`](evidence/test-results.txt)
 
-```cmd
-cd /d D:\Projects\V-TEKI\Product_1
-python -m venv .venv
-.venv\Scripts\activate
-```
+---
 
-## 9. Dependency Installation
+## 15. Project Information
 
-```cmd
-python -m pip install -r requirements.txt
-```
-
-## 10. Environment Configuration
-
-Copy `.env.example` to `.env` if you want custom overrides (safe local defaults work out of the box):
-
-```cmd
-copy .env.example .env
-```
-
-Required/supported variables in `.env.example`: `APP_NAME`, `APP_ENV`, `DATABASE_URL`, `API_HOST`, `API_PORT`, `API_BASE_URL`, `RANDOM_SEED`, `RISK_METHOD_VERSION`, `FEATURE_VERSION`, `AUTH_SECRET_KEY`, `TOKEN_TTL_MINUTES`, `LOG_LEVEL`, `ALLOWED_ORIGINS`, `RAW_DATA_DIR`, `QUARANTINE_EXPORT_DIR`, `PROCESSED_DATA_DIR`, `HIGH_VALUE_TX_THRESHOLD`, `HIGH_TOPUP_24H_THRESHOLD`, `ANOMALY_MIN_SAMPLES`, `DEMO_ADMIN_PASSWORD`, `DEMO_ANALYST_PASSWORD`.
-
-## 11. Synthetic Dataset Generation
-
-```cmd
-python scripts\generate_data.py --seed 42
-```
-
-Use `--overwrite` only when intentionally regenerating existing raw CSV files (safe overwrite guard prevents accidental replacement).
-
-## 12. Database Initialization
-
-```cmd
-python -m app.database.init_db
-```
-
-Creates all 24 tables non-destructively, records `schema_metadata`, and idempotently seeds demo accounts.
-
-## 13. Ingestion
-
-```cmd
-python scripts\run_ingestion.py
-```
-
-Running `python scripts\run_ingestion.py` a second time skips existing valid rows and records `0` new inserts and `0` new quarantine rows.
-
-## 14. Feature Engineering & Risk Assessment
-
-Trigger point-in-time feature generation and rule-based scoring as **Admin** via Swagger UI (`/docs`) or authenticated HTTP requests:
-
-- `POST /api/v1/features/batch` with `{"as_of": "2026-10-31T23:59:59Z"}`
-- `POST /api/v1/risk/score/batch` with `{"as_of": "2026-10-31T23:59:59Z"}`
-
-## 15. Isolation Forest Training, Inference & Comparison
-
-- `POST /api/v1/anomaly/train` *(Admin)* — trains and saves SHA-256-verified artifact in `data/models/`.
-- `POST /api/v1/anomaly/score/batch` *(Admin)* — infers and persists `anomaly_results`.
-- `GET /api/v1/anomaly/comparison?as_of=2026-10-31T23:59:59Z&top_k=20` *(read-only)* — compares persisted rules vs Isolation Forest on the exact same 288 active customers.
-
-## 16. Starting FastAPI
-
-```cmd
-cd /d D:\Projects\V-TEKI\Product_1
-.venv\Scripts\activate
-uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-## 17. Starting Streamlit (Second Terminal)
-
-```cmd
-cd /d D:\Projects\V-TEKI\Product_1
-.venv\Scripts\activate
-streamlit run app\ui\dashboard.py
-```
-
-- **Dashboard UI:** `http://127.0.0.1:8501`
-- **API Base:** `http://127.0.0.1:8000`
-- **Swagger / OpenAPI:** `http://127.0.0.1:8000/docs`
-- **Health Check:** `http://127.0.0.1:8000/api/v1/health`
-
-## 18. API Documentation & Endpoint Overview (`/api/v1`)
-
-- **Health & Auth:** `GET /health`, `POST /auth/login`, `GET /auth/me`
-- **Ingestion:** `POST /ingestion/run` *(Admin)*, `GET /ingestion/runs`, `GET /ingestion/runs/{run_id}`, `GET /ingestion/quarantine` *(Admin)*, `GET /ingestion/quarantine/{record_id}` *(Admin)*, `GET /ingestion/quality`, `GET /ingestion/manifest`
-- **Customers & Features:** `GET /customers`, `GET /customers/{id}`, `GET /customers/{id}/activity`, `GET /customers/{id}/devices`, `GET /features/registry`, `POST /features/generate`, `POST /features/batch` *(Admin)*, `GET /features/{id}`, `GET /features/{id}/history`
-- **Risk Scoring:** `GET /risk/methodology`, `GET /risk/registry`, `POST /risk/score` *(Admin)*, `POST /risk/score/batch` *(Admin)*, `GET /risk/queue`, `GET /risk/customers/{id}`, `GET /risk/{id}/explanation`, `GET /risk/{id}/history`, `POST /risk/compare`
-- **Anomaly & Comparison:** `POST /anomaly/train` *(Admin)*, `GET /anomaly/models`, `POST /anomaly/score` *(Admin)*, `POST /anomaly/score/batch` *(Admin)*, `GET /anomaly/queue`, `GET /anomaly/comparison`, `GET /anomaly/{id}/explanation`, `GET /anomaly/{id}/history`
-- **Case Management (Prompt 07):** `POST/GET /cases`, `GET/PATCH /cases/{id}`, `POST /cases/{id}/transition`, `POST /cases/{id}/reopen` *(Admin)*, `POST /cases/{id}/assign`, `POST /cases/{id}/unassign`, `GET /cases/{id}/assignments`, `POST/GET /cases/{id}/notes`, `POST /cases/{id}/notes/{note_id}/corrections`, `POST/GET /cases/{id}/evidence`, `GET /cases/{id}/evidence/{eid}`, `POST/GET /cases/{id}/decisions`, `GET /cases/{id}/timeline`, `GET /cases/dashboard/summary`, `GET /cases/sla/summary`, `GET /cases/workload`, `GET /cases/users`, `GET /cases/queues/{my,unassigned,team}` *(plus preserved legacy `/investigations`)*
-- **Analytics & Audit:** `GET /analytics/overview`, `GET /analytics/risk-distribution`, `GET /analytics/risk-reasons`, `GET /analytics/investigations`, `GET /analytics/sla`, `GET /analytics/activity`, `GET /analytics/methodology`, `GET /audit-logs` *(Admin)*, `GET /reviewed-outcomes`
-
-## 19. Demo Users & Roles
-
-Local seeded accounts are created by `python -m app.database.init_db`. Configure or view local demo passwords strictly via your `.env` / `.env.example` variables (`DEMO_ADMIN_PASSWORD`, `DEMO_ANALYST_PASSWORD`) — passwords are not hardcoded in documentation.
-
-| Username | Role | Permissions |
-| --- | --- | --- |
-| `admin` | `admin` | Full operational, ingestion, scoring, model training, case reassignment/reopen, and audit-log access |
-| `analyst` | `analyst` | Read queues/customers/analytics/models, open/work own or unassigned cases, record human decisions; blocked (`403`) on Admin actions & other analysts' assigned cases |
-| `analyst2` | `analyst` | Second analyst identity for horizontal RBAC isolation checks |
-
-## 20. End-to-End Reviewer Workflow
-
-See [`docs/REVIEWER_DEMO_GUIDE.md`](docs/REVIEWER_DEMO_GUIDE.md) for the timed 5-minute walkthrough covering all 9 Streamlit pages.
-
-## 21. Running Automated Tests
-
-```cmd
-.venv\Scripts\python.exe -m pytest -v --tb=short
-```
-
-Latest complete suite result (saved UTF-8 in `evidence/test-results.txt`): **`140 passed, 0 failed, 0 skipped, 1 warning`** (pre-existing `starlette`/`anyio` deprecation warning).
-
-## 22. Evidence Directory Guide
-
-- `evidence/execution-report.md`, `evidence/final-environment-report.json`, `evidence/test-results.txt`
-- `evidence/ingestion-results.json`, `evidence/ingestion-idempotency.json`, `evidence/data-quality-report.json`, `evidence/quarantine-summary.json`
-- `evidence/feature-*.json`, `evidence/temporal-leakage-check.json`
-- `evidence/risk-*.json`, `evidence/anomaly-*.json`, `evidence/model-comparison*.json`, `evidence/model-disagreement-analysis.json`
-- `evidence/case-*.json`, `evidence/prompt08/*.json`
-- `evidence/persistence-check.txt`, `evidence/failure-cases.md`, `evidence/screenshots/`
-
-## 23. Security & Responsible-Use Notes
-
-- Replace `AUTH_SECRET_KEY` and demo passwords outside local assessment usage.
-- Backend enforces RBAC, parameterized SQLAlchemy queries, sanitized error envelopes, path-escape guards on `data/models/`, SHA-256 artifact checksums, and secret-redacted logging/metadata.
-- Risk scores and Isolation Forest anomaly scores are investigation prioritization indices, **not** fraud probabilities. Post-period `reviewed_outcomes` are never used in scoring or training.
-
-## 24. Known Limitations
-
-1. Synthetic dataset (`seed=42`) — not representative of real-world fraud prevalence.
-2. Sparse post-period `reviewed_outcomes` (40 rows) — precision/recall/accuracy claims would be misleading.
-3. Isolation Forest metrics reflect **in-sample descriptive ranking** on the 288 active training customers (not out-of-sample validation).
-4. Elapsed calendar-hour UTC SLA targets (no regional business-holiday calendar).
-5. No real-time streaming, external payment integrations, automatic account blocking, or binary file uploads.
-6. Pre-existing third-party `starlette`/`anyio` `BlockingPortal` `DeprecationWarning`.
+RiskRadar is **Product 01 (Option A · Fraud & Risk Intelligence)** of the V-TEKI Enterprise Intelligence assessment (`D:\Projects\V-TEKI\Product_1`). No external license file is present in the repository root.

@@ -55,15 +55,15 @@ Every item reflects **actual executed verification results**. Valid statuses: `P
 
 | Gate | Status | Notes |
 | --- | --- | --- |
-| Clean setup documented (`README.md`) | **PASS** | All 24 sections, exact Windows CMD commands, zero literal passwords |
+| Clean setup documented (`README.md`) | **PASS** | 15 numbered sections + TOC, exact Windows CMD commands, zero literal passwords |
 | Clean-environment reproduction verified | **PARTIAL** | Fresh directory, seed-42 regen, fresh DB, full E2E Workflows A–G verified (`evidence/final-environment-report.json`). Blank-OS VM fresh PyPI install not run in this sandbox. |
 | API and UI integrated | **PASS** | 9/9 Streamlit pages verified live against `:8000` (`exceptions=0, errors=0`) |
 | Security review completed | **PASS** | PBKDF2, HMAC bearer tokens, RBAC + horizontal isolation, `sanitize_dict`, SHA-256 artifact check, path-traversal guards, no literal secrets in `README.md` |
 | Full regression passed | **PASS** | `140 passed, 0 failed, 0 skipped, 1 warning` (`evidence/test-results.txt`) |
 | End-to-end business workflow demonstrated | **PASS** | Workflows A–G verified (`RR-CASE-000001` `OPEN` → `CLOSED`, `HUMAN_ANALYST` decision) |
 | Execution evidence generated | **PASS** | `evidence/execution-report.md`, `evidence/final-environment-report.json`, all Prompt 03–08 JSONs |
-| Reviewer guide created | **PASS** | `docs/REVIEWER_DEMO_GUIDE.md` (5-minute timed walkthrough + technical explanation) |
-| Documentation reconciled | **PASS** | `README.md`, `requirements.txt` (`joblib==1.6.0` pinned), audit reports, checklist aligned |
+| Reviewer guide created | **PASS** | `docs/REVIEWER_DEMO_GUIDE.md` (5–7 minute timed walkthrough + 6 likely reviewer Q&A) |
+| Documentation reconciled | **PASS** | `README.md`, `requirements.txt` (`joblib==1.6.0` pinned), `docs/architecture.md`, `docs/USER_GUIDE.md`, `docs/TECHNICAL_REFERENCE.md`, `docs/TESTING_AND_VALIDATION.md`, `docs/LIMITATIONS_AND_ASSUMPTIONS.md`, `docs/scoring_methodology.md`, `docs/security.md`, `evidence/EVIDENCE_INDEX.md`, `docs/FINAL_DOCUMENTATION_AUDIT.md`, checklist aligned |
 | Visual PNG screenshots (`RR-29`) | **PARTIAL** | Chrome DevTools unavailable, Playwright/Selenium absent, Edge headless blocked (`0x5 Access is denied` / `577`); zero fake screenshots |
 | Live database preserved | **PASS** | `300/450/3,000/2,500/40/2/131/1,500/1,800/278/1/288/0` untouched |
 | No secrets exposed | **PASS** | Literal passwords removed from `README.md`; `.env.example` contains local dev defaults only |

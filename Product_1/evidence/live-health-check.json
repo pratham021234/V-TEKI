@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "app_name": "RiskRadar",
+  "version": "1.0.0",
+  "database_connected": true,
+  "counts": {
+    "customers": 300,
+    "devices": 450,
+    "login_events": 3000,
+    "transactions": 2500,
+    "ingestion_runs": 2,
+    "quarantine_records": 131,
+    "risk_snapshots": 1800,
+    "investigations": 0
+  }
+}
