@@ -1,0 +1,360 @@
+{
+  "critical_example_CUST_1001": {
+    "current": {
+      "snapshot_id": 1201,
+      "customer_id": "CUST-1001",
+      "score": 100.0,
+      "category": "critical",
+      "reasons": [
+        {
+          "code": "SUSPICIOUS_DEVICE_SEQUENCE",
+          "label": "New device + failed logins + high-value activity",
+          "description": "A newly observed device (within 7 days) was followed by failed login attempt(s) and a high-value purchase, transfer, or withdrawal before the cutoff.",
+          "severity": "critical",
+          "points": 25.0,
+          "evidence": {
+            "new_device_failed_login_high_value_seq": true,
+            "device_ids": [
+              "DEV-0027"
+            ],
+            "login_event_ids": [
+              "LOGIN-00005",
+              "LOGIN-00006",
+              "LOGIN-00007",
+              "LOGIN-00008",
+              "LOGIN-00009",
+              "LOGIN-00010"
+            ],
+            "transaction_ids": [
+              "TXN-00010",
+              "TXN-00011",
+              "TXN-00012"
+            ]
+          }
+        },
+        {
+          "code": "FAILED_LOGIN_SPIKE",
+          "label": "Repeated failed logins (24h)",
+          "description": "Five or more failed login attempts were observed strictly within the 24 hours before the assessment cutoff.",
+          "severity": "high",
+          "points": 20.0,
+          "evidence": {
+            "failed_logins_24h": 6,
+            "threshold": 5,
+            "event_ids": [
+              "LOGIN-00005",
+              "LOGIN-00006",
+              "LOGIN-00007",
+              "LOGIN-00008",
+              "LOGIN-00009",
+              "LOGIN-00010"
+            ]
+          }
+        },
+        {
+          "code": "HIGH_TOPUP_AMOUNT",
+          "label": "Elevated 24h top-up volume",
+          "description": "Cumulative top-up amount in the preceding 24 hours exceeded the synthetic baseline threshold.",
+          "severity": "medium",
+          "points": 15.0,
+          "evidence": {
+            "topup_amount_24h": 2329000.0,
+            "threshold": 1000000.0,
+            "transaction_ids": [
+              "TXN-00005",
+              "TXN-00006",
+              "TXN-00007",
+              "TXN-00008",
+              "TXN-00009"
+            ]
+          }
+        },
+        {
+          "code": "RAPID_TOPUPS",
+          "label": "Rapid top-up activity (1h)",
+          "description": "Three or more wallet top-ups occurred within the single hour preceding the assessment cutoff.",
+          "severity": "medium",
+          "points": 15.0,
+          "evidence": {
+            "topups_1h": 5,
+            "threshold": 3,
+            "transaction_ids": [
+              "TXN-00005",
+              "TXN-00006",
+              "TXN-00007",
+              "TXN-00008",
+              "TXN-00009"
+            ]
+          }
+        },
+        {
+          "code": "RAPID_TRANSACTIONS",
+          "label": "Rapid or clustered high-value transactions",
+          "description": "Three or more transactions occurred within a 10-minute window in the preceding 24 hours, or two or more high-value transactions occurred within 24 hours.",
+          "severity": "high",
+          "points": 15.0,
+          "evidence": {
+            "rapid_transactions_10m": 4,
+            "high_value_transactions_24h": 3,
+            "high_value_threshold": 500000.0,
+            "rapid_tx_ids": [
+              "TXN-00009",
+              "TXN-00010",
+              "TXN-00011",
+              "TXN-00012"
+            ],
+            "high_value_tx_ids": [
+              "TXN-00010",
+              "TXN-00011",
+              "TXN-00012"
+            ]
+          }
+        },
+        {
+          "code": "SHARED_DEVICE_WITH_SIGNALS",
+          "label": "Shared device co-occurring with other risk signals",
+          "description": "The account shares a device fingerprint with at least one other account AND triggered at least one independent risk rule. Shared device usage alone contributes 0 points.",
+          "severity": "medium",
+          "points": 10.0,
+          "evidence": {
+            "shared_device_accounts": 2,
+            "shared_device_ids": [
+              "DEV-0021"
+            ],
+            "shared_account_ids": [
+              "CUST-1002",
+              "CUST-1003"
+            ],
+            "co_occurring_reason_codes": [
+              "FAILED_LOGIN_SPIKE",
+              "RAPID_TOPUPS",
+              "SUSPICIOUS_DEVICE_SEQUENCE",
+              "HIGH_TOPUP_AMOUNT",
+              "RAPID_TRANSACTIONS"
+            ]
+          }
+        }
+      ],
+      "reason_codes": [
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "FAILED_LOGIN_SPIKE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TOPUPS",
+        "RAPID_TRANSACTIONS",
+        "SHARED_DEVICE_WITH_SIGNALS"
+      ],
+      "method_version": "risk-rules-v1.0",
+      "feature_version": "features-v1.0",
+      "as_of": "2026-10-31T23:59:59Z",
+      "observation_status": "sufficient",
+      "missing_data_flags": [],
+      "features": {
+        "failed_logins_24h": 6,
+        "failed_logins_7d": 6,
+        "new_devices_7d": 1,
+        "unique_devices_30d": 2,
+        "shared_device_accounts": 2,
+        "topups_1h": 5,
+        "topup_amount_24h": 2329000.0,
+        "high_value_transactions_24h": 3,
+        "rapid_transactions_10m": 4,
+        "failed_login_to_purchase": false,
+        "new_device_failed_login_high_value_seq": true,
+        "event_count_total_prior": 33
+      },
+      "requires_human_review": true,
+      "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
+      "computed_at": "2026-12-27T03:28:10Z"
+    },
+    "history": [
+      {
+        "snapshot_id": 1,
+        "as_of": "2026-09-15T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "missing_device_info"
+      },
+      {
+        "snapshot_id": 301,
+        "as_of": "2026-09-30T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 601,
+        "as_of": "2026-10-15T23:59:59Z",
+        "score": 60.0,
+        "category": "high",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 901,
+        "as_of": "2026-10-22T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 1201,
+        "as_of": "2026-10-31T23:59:59Z",
+        "score": 100.0,
+        "category": "critical",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      }
+    ]
+  },
+  "legitimate_shared_device_CUST_1059": {
+    "current": {
+      "snapshot_id": 1259,
+      "customer_id": "CUST-1059",
+      "score": 0.0,
+      "category": "low",
+      "reasons": [],
+      "reason_codes": [],
+      "method_version": "risk-rules-v1.0",
+      "feature_version": "features-v1.0",
+      "as_of": "2026-10-31T23:59:59Z",
+      "observation_status": "sufficient",
+      "missing_data_flags": [],
+      "features": {
+        "failed_logins_24h": 0,
+        "failed_logins_7d": 0,
+        "new_devices_7d": 0,
+        "unique_devices_30d": 1,
+        "shared_device_accounts": 1,
+        "topups_1h": 0,
+        "topup_amount_24h": 0,
+        "high_value_transactions_24h": 0,
+        "rapid_transactions_10m": 0,
+        "failed_login_to_purchase": false,
+        "new_device_failed_login_high_value_seq": false,
+        "event_count_total_prior": 15
+      },
+      "requires_human_review": true,
+      "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
+      "computed_at": "2026-12-27T03:28:10Z"
+    },
+    "history": [
+      {
+        "snapshot_id": 59,
+        "as_of": "2026-09-15T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 359,
+        "as_of": "2026-09-30T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 659,
+        "as_of": "2026-10-15T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 959,
+        "as_of": "2026-10-22T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 1259,
+        "as_of": "2026-10-31T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      }
+    ]
+  },
+  "legacy_blocked_clean_CUST_1079": {
+    "current": {
+      "snapshot_id": 1279,
+      "customer_id": "CUST-1079",
+      "score": 0.0,
+      "category": "low",
+      "reasons": [],
+      "reason_codes": [],
+      "method_version": "risk-rules-v1.0",
+      "feature_version": "features-v1.0",
+      "as_of": "2026-10-31T23:59:59Z",
+      "observation_status": "sufficient",
+      "missing_data_flags": [],
+      "features": {
+        "failed_logins_24h": 0,
+        "failed_logins_7d": 0,
+        "new_devices_7d": 0,
+        "unique_devices_30d": 1,
+        "shared_device_accounts": 0,
+        "topups_1h": 0,
+        "topup_amount_24h": 0,
+        "high_value_transactions_24h": 0,
+        "rapid_transactions_10m": 0,
+        "failed_login_to_purchase": false,
+        "new_device_failed_login_high_value_seq": false,
+        "event_count_total_prior": 12
+      },
+      "requires_human_review": true,
+      "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
+      "computed_at": "2026-12-27T03:28:10Z"
+    },
+    "history": [
+      {
+        "snapshot_id": 79,
+        "as_of": "2026-09-15T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 379,
+        "as_of": "2026-09-30T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 679,
+        "as_of": "2026-10-15T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 979,
+        "as_of": "2026-10-22T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      },
+      {
+        "snapshot_id": 1279,
+        "as_of": "2026-10-31T23:59:59Z",
+        "score": 0.0,
+        "category": "low",
+        "method_version": "risk-rules-v1.0",
+        "observation_status": "sufficient"
+      }
+    ]
+  }
+}

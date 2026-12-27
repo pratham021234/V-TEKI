@@ -1,0 +1,38 @@
+RISKRADAR EXECUTION REPORT
+==========================
+Dataset seed: 42
+
+Synthetic raw dataset:
+  customers.csv rows:         302
+  devices.csv rows:           475
+  login_events.csv rows:      3010
+  transactions.csv rows:      2476
+  reviewed_outcomes.csv rows: 42
+
+First ingestion run:
+  Valid records inserted:     6089
+  Duplicate records skipped:  85
+  Quarantined records:        131
+
+Second (idempotent) ingestion run:
+  Valid records inserted:     0
+  Duplicate records skipped:  6174
+  New quarantine records:     0
+
+Risk assessment (as_of=2026-10-31T23:59:59Z):
+  Customers assessed:         300
+  Critical (80-100):          10
+  High (60-79):               5
+  Medium (30-59):             19
+  Low (0-29):                 266
+  Shared-device CUST-1059:    score=0.0 (low)
+  Legacy-blocked CUST-1079:   score=0.0 (low)
+
+Alternative method (Isolation Forest):
+  Status:                     available
+  Customers compared:         288
+  Top-20 overlap:             15/20 (75.0%)
+  Spearman correlation:       0.6307
+  Disagreements:              rules_only=9, anomaly_only=19
+
+Note: See evidence/test-results.txt for actual pytest execution output.

@@ -1,0 +1,142 @@
+{
+  "first_run": {
+    "run_id": "ING-001",
+    "status": "completed",
+    "source_dir": "D:\\Projects\\V-TEKI\\Product_1\\data\\raw",
+    "customers_inserted": 300,
+    "devices_inserted": 469,
+    "login_events_inserted": 2909,
+    "transactions_inserted": 2371,
+    "reviewed_outcomes_inserted": 40,
+    "total_rows_processed": 6305,
+    "total_inserted": 6089,
+    "duplicates_skipped": 85,
+    "quarantined_records": 131,
+    "quarantined_new": 131,
+    "datasets": {
+      "customers": {
+        "total": 302,
+        "inserted": 300,
+        "duplicates_skipped": 0,
+        "quarantined": 2,
+        "quarantined_new": 2,
+        "quarantined_existing_skipped": 0
+      },
+      "devices": {
+        "total": 475,
+        "inserted": 469,
+        "duplicates_skipped": 0,
+        "quarantined": 6,
+        "quarantined_new": 6,
+        "quarantined_existing_skipped": 0
+      },
+      "login_events": {
+        "total": 3010,
+        "inserted": 2909,
+        "duplicates_skipped": 45,
+        "quarantined": 56,
+        "quarantined_new": 56,
+        "quarantined_existing_skipped": 0
+      },
+      "transactions": {
+        "total": 2476,
+        "inserted": 2371,
+        "duplicates_skipped": 40,
+        "quarantined": 65,
+        "quarantined_new": 65,
+        "quarantined_existing_skipped": 0
+      },
+      "reviewed_outcomes": {
+        "total": 42,
+        "inserted": 40,
+        "duplicates_skipped": 0,
+        "quarantined": 2,
+        "quarantined_new": 2,
+        "quarantined_existing_skipped": 0
+      }
+    },
+    "quarantine_reason_counts": {
+      "MISSING_CUSTOMER_ID": 38,
+      "INVALID_TIMESTAMP": 23,
+      "UNKNOWN_CUSTOMER_REFERENCE": 18,
+      "UNKNOWN_DEVICE_REFERENCE": 13,
+      "NEGATIVE_OR_ZERO_AMOUNT": 12,
+      "INVALID_LOGIN_STATUS": 8,
+      "UNKNOWN_TRANSACTION_TYPE": 8,
+      "INVALID_AMOUNT": 5,
+      "MISSING_DEVICE_ID": 4,
+      "INVALID_REVIEW_OUTCOME": 1,
+      "PRE_PERIOD_REVIEW_DATE": 1
+    }
+  },
+  "second_idempotent_run": {
+    "run_id": "ING-002",
+    "status": "completed",
+    "source_dir": "D:\\Projects\\V-TEKI\\Product_1\\data\\raw",
+    "customers_inserted": 0,
+    "devices_inserted": 0,
+    "login_events_inserted": 0,
+    "transactions_inserted": 0,
+    "reviewed_outcomes_inserted": 0,
+    "total_rows_processed": 6305,
+    "total_inserted": 0,
+    "duplicates_skipped": 6174,
+    "quarantined_records": 131,
+    "quarantined_new": 0,
+    "datasets": {
+      "customers": {
+        "total": 302,
+        "inserted": 0,
+        "duplicates_skipped": 300,
+        "quarantined": 2,
+        "quarantined_new": 0,
+        "quarantined_existing_skipped": 2
+      },
+      "devices": {
+        "total": 475,
+        "inserted": 0,
+        "duplicates_skipped": 469,
+        "quarantined": 6,
+        "quarantined_new": 0,
+        "quarantined_existing_skipped": 6
+      },
+      "login_events": {
+        "total": 3010,
+        "inserted": 0,
+        "duplicates_skipped": 2954,
+        "quarantined": 56,
+        "quarantined_new": 0,
+        "quarantined_existing_skipped": 56
+      },
+      "transactions": {
+        "total": 2476,
+        "inserted": 0,
+        "duplicates_skipped": 2411,
+        "quarantined": 65,
+        "quarantined_new": 0,
+        "quarantined_existing_skipped": 65
+      },
+      "reviewed_outcomes": {
+        "total": 42,
+        "inserted": 0,
+        "duplicates_skipped": 40,
+        "quarantined": 2,
+        "quarantined_new": 0,
+        "quarantined_existing_skipped": 2
+      }
+    },
+    "quarantine_reason_counts": {
+      "MISSING_CUSTOMER_ID": 38,
+      "INVALID_TIMESTAMP": 23,
+      "UNKNOWN_CUSTOMER_REFERENCE": 18,
+      "UNKNOWN_DEVICE_REFERENCE": 13,
+      "NEGATIVE_OR_ZERO_AMOUNT": 12,
+      "INVALID_LOGIN_STATUS": 8,
+      "UNKNOWN_TRANSACTION_TYPE": 8,
+      "INVALID_AMOUNT": 5,
+      "MISSING_DEVICE_ID": 4,
+      "INVALID_REVIEW_OUTCOME": 1,
+      "PRE_PERIOD_REVIEW_DATE": 1
+    }
+  }
+}
