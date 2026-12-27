@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-27T06:03:45Z",
+  "python_version": "3.11.6",
+  "platform": "win32",
+  "workflow_a_data_gen": {
+    "seed42_deterministic": true,
+    "seed99_differs": true,
+    "manifest_counts": {},
+    "sha256_customers": "600995f6055e88925847be26d422b699059e99c37c7f80f17ec2e400f71b4188"
+  },
+  "workflow_b_ingestion": {
+    "run1_inserted": 6290,
+    "run1_normalized": 146,
+    "run1_duplicates": 85,
+    "run1_quarantined": 131,
+    "run2_inserted": 0,
+    "run2_quarantined_new": 0,
+    "db_counts": {
+      "customers": 300,
+      "devices": 450,
+      "login_events": 3000,
+      "transactions": 2500,
+      "reviewed_outcomes": 40,
+      "quarantine_records": 131
+    }
+  },
+  "workflow_cd_features_risk": {
+    "as_of": "2026-10-31T23:59:59Z",
+    "total_customers": 300,
+    "assessed": 288,
+    "unassessed": 12,
+    "risk_distribution": {
+      "low": 253,
+      "medium": 21,
+      "high": 4,
+      "critical": 10,
+      "unassessed": 12
+    }
+  },
+  "workflow_e_anomaly": {
+    "model_version": "isolation-forest-v1.0",
+    "training_population": 288,
+    "flagged": 15,
+    "metrics": {
+      "top_k": 20,
+      "rule_top_k_count": 20,
+      "anomaly_top_k_count": 20,
+      "intersection_count": 15,
+      "union_count": 25,
+      "overlap_percentage": 60.0,
+      "overlap_formula": "intersection_count / union_count * 100",
+      "spearman_rank_correlation": 0.6093,
+      "spearman_p_value": 0.0
+    },
+    "agreement_distribution": {
+      "agreement": 26,
+      "rule_only": 9,
+      "anomaly_only": 15,
+      "neither": 238
+    },
+    "evaluation_mode": "in_sample_descriptive_ranking"
+  },
+  "workflow_f_case": {
+    "case_reference": "RR-CASE-000001",
+    "final_status": "CLOSED",
+    "decision": "SUSPICIOUS_ACTIVITY_IDENTIFIED",
+    "decision_origin": "HUMAN_ANALYST",
+    "timeline_events": 10
+  },
+  "workflow_g_failures": {
+    "unknown_customer_rejected": true
+  },
+  "persistence_after_restart": true,
+  "live_artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+  "clean_env_scope_note": "Verified clean directory/data/SQLite DB reproducibility using existing Python 3.11 .venv; fresh pip install from PyPI into a blank OS VM was not executed in this sandbox."
+}

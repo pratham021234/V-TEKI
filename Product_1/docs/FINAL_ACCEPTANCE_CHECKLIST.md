@@ -2,37 +2,69 @@
 
 Central tracking document for Product 01 (Option A · Fraud & Risk Intelligence) of the V-TEKI Enterprise Intelligence assessment.
 
-Every item below reflects **actual executed verification results** — no item is marked Pass without execution evidence.
+Every item reflects **actual executed verification results**. Valid statuses: `PASS`, `FAIL`, `PARTIAL`, `NOT VERIFIED`.
 
-| Req ID | Description | Priority | Status | Verification Method | Actual Verification Result |
+---
+
+## A. Blueprint Acceptance Traceability Matrix (`RR-01`–`RR-19`)
+
+| ID | Blueprint Requirement | Priority | Implementation Location | Verification Evidence | Status |
 | --- | --- | --- | --- | --- | --- |
-| RR-01 | Four synthetic source datasets (`customers`, `devices`, `login_events`, `transactions`) plus post-period `reviewed_outcomes` generated reproducibly with fixed seed | Must | **Pass** | `tests/unit/test_data_generation_and_quality.py` + `scripts/generate_data.py --seed 42` | Byte-for-byte identical SHA-256 across runs; different seeds differ; safe CLI `--overwrite` guard verified; enriched `dataset_manifest.json` (`v1.0.0`) |
-| RR-02 | Required data-quality imperfections included (duplicates, missing IDs, inconsistent casing/whitespace, mixed timestamps, invalid timestamps/amounts/enums, shared devices, legacy blocked flags, post-period labels) | Must | **Pass** | `data/raw/dataset_manifest.json` + `evidence/data-quality-report.json` | 6,305 raw rows: 5,944 valid clean, 145 normalized, 85 duplicates, 131 rejected/quarantined; overall quality score **96.57%** |
-| RR-03 | Normalization, validation, and quarantine pipeline isolates invalid records with traceable reason codes and raw payload | Must | **Pass** | `tests/unit/test_normalization.py`, `tests/unit/test_validation.py`, `tests/unit/test_data_generation_and_quality.py`, `tests/challenge/test_missing_identifiers.py`, live `/api/v1/ingestion/quarantine` | Includes ISO-3 currency validation; 131 quarantined rows persisted with `source_file`, `source_row`, `reason_code`, `reason_description`, SHA-256 fingerprint, and raw payload |
-| RR-04 | Persistent SQLite storage with SQLAlchemy models, foreign keys, unique constraints, indexes, and schema versioning | Must | **Pass** | `tests/integration/test_database_persistence.py` + `tests/unit/test_foundation.py` + `evidence/persistence-check.txt` | All 15 tables created (`Numeric(18, 2)` amount, `PRAGMA foreign_keys=1`); exact baseline rows persist across engine restart |
-| RR-05 | Idempotent ingestion: repeated ingestion does not double-count valid records or duplicate quarantine rows; conflicts quarantined | Must | **Pass** | `tests/integration/test_ingestion_prompt03.py` + `tests/challenge/test_duplicates.py` + `evidence/ingestion-idempotency.json` | Run 1 (`ING-001`): **6,290** inserted (`300/450/3,000/2,500/40`), **146** normalized, **85** dupes skipped, **131** quarantined. Run 2 (`ING-002`): **0** inserted, **6,375** dupes skipped, **0** new quarantine rows |
-| RR-06 | At least eight documented point-in-time features (exceeds minimum of five) with observation-history metadata | Must | **Pass** | `docs/FEATURE_ENGINEERING.md` + `docs/feature_dictionary.md` + `GET /api/v1/features/registry` + `tests/unit/test_feature_prompt04.py` | 12 versioned features (`features-v1.0`, `hv-baseline-v1.0`), `Decimal`-safe successful top-ups, snapshot idempotency (`idempotent_reused`), **846.9 ms** batch for 300 customers (**167.19 ms** reuse) |
-| RR-07 | Strict temporal leakage protection: events at or after `as_of` and post-period `reviewed_outcomes` excluded from historical features and scores | Must | **Pass** | `tests/challenge/test_temporal_leakage.py` + `tests/unit/test_feature_prompt04.py` + `evidence/temporal-leakage-check.json` | Verified lower boundary inclusive, upper boundary strictly exclusive (`< as_of`), future peer devices excluded, post-period `confirmed_fraud` excluded (`identical: true`, `PASS`) |
-| RR-08 | Deterministic 0–100 explainable additive risk score with capped contributions and risk categories | Must | **Pass** | `tests/unit/test_risk_scoring_prompt05.py` + `evidence/risk-scoring-summary.json` | Integer score 0–100 across `R01`–`R06`; **300** scored under `risk-rules-v1.0-p05`: **10 critical, 4 high, 21 medium, 265 low** (`assessed: 288, unassessed: 12`); **837.25 ms** full compute, **182.97 ms** idempotent reuse |
-| RR-09 | Central versioned reason-code registry, method version, feature version, and event-level supporting evidence | Must | **Pass** | `GET /api/v1/risk/registry` + `GET /api/v1/risk/CUST-1001/explanation` + `evidence/risk-score-samples.json` | `R01`–`R06` single source of truth; neutral analyst language + `next_verification_step` + `feature_snapshot_id` + window bounds + revision-preserving `force_recompute` (`+rev2`) |
-| RR-10 | Responsible scoring safeguards: shared device alone = 0 pts, `legacy_blocked` alone = 0 pts, missing data flagged (not silently penalized) | Must | **Pass** | `tests/unit/test_risk_scoring_prompt05.py` + `evidence/risk-rule-validation.json` | All 13 rule checks `true`; `R06` alone = `0`, `legacy_blocked` = `0`, missing features = `0`, `unassessed` separated from `assessed` |
-| RR-11 | Alternative ranking via Isolation Forest trained strictly on point-in-time features, with overlap/correlation/disagreement analysis and explicit unavailable state when prerequisites are unmet | Must | **Pass** | `tests/unit/test_anomaly_prompt06.py` + `evidence/model-comparison-summary.json` + `evidence/anomaly-temporal-check.json` | Persisted `isolation-forest-v1.0` (`n_estimators=200, contamination=0.05, random_state=42`, SHA-256 artifact); trained on 288 active customers (`1,053.03 ms`), batch inferred in **`183.47 ms`** (**`3 SELECT`s**); Top-20 overlap **15/25 union (60.0%)**, Spearman **0.6093**, `agreement: 26`, `rule_only: 9`, `anomaly_only: 15`, `neither: 238` |
-| RR-12 | FastAPI versioned REST API (`/api/v1`) with Pydantic validation, structured sanitized errors, OpenAPI/Swagger docs, and health endpoint | Must | **Pass** | `tests/integration/test_risk_api.py` + live HTTP checks on `127.0.0.1:8000` | `/api/v1/health` → `200 ok`; `/docs` → `200`; `422` sanitized validation errors; zero stack traces exposed |
-| RR-13 | Ranked investigation queue API with filters, deterministic ordering, and pagination | Must | **Pass** | `GET /api/v1/risk/queue` + `tests/unit/test_risk_scoring_prompt05_1.py` + `evidence/risk-api-rbac-verification.json` | Default `include_unassessed=false` excludes 12 unassessed (`total=288`); deterministic band/score/ID sort; `422 invalid_timestamp` on bad `as_of` |
-| RR-14 | Customer profile, activity timeline, device analysis, and risk history APIs (404 for unknown customer) | Must | **Pass** | `tests/challenge/test_unknown_customer.py` + live API verification | HTTP `404` across all 7 customer/feature/risk/investigation routes for unknown IDs |
-| RR-15 | Investigation case management: enterprise `/api/v1/cases` lifecycle (create, assign, notes/revisions, evidence, decisions, resolve, close, reopen) stored separately from `reviewed_outcomes` | Must | **Pass** | `tests/integration/test_investigations.py` + `tests/unit/test_investigation_cases_prompt07.py` + `evidence/case-*.json` | Legacy `/investigations` preserved; full Prompt 07 `/cases` state machine (`OPEN`→`CLOSED` + Admin reopen), duplicate safeguard (`409`), optimistic lock (`409`), SLA, horizontal RBAC (`403`), and Streamlit `Case Management` screen (`exceptions=0`) verified |
-| RR-16 | Append-only investigation history, note revisions, evidence integrity hashes, and system audit trail | Strong | **Pass** | `tests/unit/test_investigation_cases_prompt07.py` + `evidence/case-rbac-audit-summary.json` | All 14 `CASE_*` audit actions (`request_id`-correlated), SHA-256 evidence hashes, immutable `original_content` note revisions, and append-only assignment/status/decision tables verified |
-| RR-17 | Security & RBAC: signed bearer tokens, PBKDF2 password hashes, backend role enforcement (Admin vs Analyst), safe logging, parameterized queries, no secrets committed | Must | **Pass** | `tests/integration/test_security_rbac.py` + live RBAC checks | Unauth/spoofed `X-Role` → `401`; Analyst on Admin endpoints → `403` + audited; `sanitize_dict` redacts secrets/emails/tokens |
-| RR-18 | Streamlit Executive Overview dashboard using 100% live backend data | Must | **Pass** | Live FastAPI + Streamlit `AppTest` + `evidence/prompt08/executive-overview.json` | 8 KPIs (`300` total, `288` assessed, `12` unassessed separated from `253` low), 7-state case chart, workload/SLA, data quality (`records_received: 6506`) + nav button, RBAC activity; `exceptions=0, errors=0` |
-| RR-19 | Streamlit Investigation Queue screen with filters, sorting, and pagination | Must | **Pass** | Live FastAPI + Streamlit `AppTest` | `exceptions=0, errors=0, dataframes=1`; includes non-color-only band markers (`▲ CRITICAL`, `◆ HIGH`), `assessment_status` filter, customer search, and `include_unassessed` toggle |
-| RR-20 | Streamlit Customer Detail & Investigation screen (evidence, timeline, devices, risk history, case panel) | Must | **Pass** | Live FastAPI + Streamlit `AppTest` | `exceptions=0, errors=0, dataframes=4`; includes horizontal Plotly rule contribution chart, `feature_snapshot_id`, window bounds, and `Verify next` guidance |
-| RR-21 | Streamlit Data Quality, Ingestion Center & Quarantine Explorer (Admin-protected) | Strong | **Pass** | Live FastAPI + Streamlit `AppTest` | `exceptions=0, errors=0, dataframes=5`; includes single-dataset scope, live `/ingestion/quality` scorecard, run history, and quarantine explorer |
-| RR-22 | Streamlit Model Comparison dashboard (Rules vs Isolation Forest + disagreement explanations + label disclaimer) | Strong | **Pass** | Live FastAPI + Streamlit `AppTest` | `exceptions=0, errors=0, dataframes=3`; includes active model metadata, `|A∩B|/|A∪B|` overlap, score distribution histogram, scatter plot, and side-by-side Prompt 05 vs Prompt 06 inspector |
-| RR-23 | Streamlit Case History & Audit Viewer | Strong | **Pass** | Live FastAPI + Streamlit `AppTest` | Consolidated Prompt 07 enterprise case history + unified timeline + decisions + redacted evidence + Admin-only audit logs + legacy panel; `exceptions=0, errors=0, dataframes=1` |
-| RR-24 | Streamlit Methodology & Limitations page driven by backend API | Strong | **Pass** | Live FastAPI + Streamlit `AppTest` + `GET /api/v1/analytics/methodology` | Renders `R01`–`R06` registry, 12-feature dictionary, live persisted Isolation Forest metadata with explicit in-sample disclosure & responsible-use banner; `exceptions=0, errors=0, dataframes=3` |
-| RR-25 | Automated test suite (unit, integration, challenge, security, temporal leakage, duplicates, persistence) passing | Must | **Pass** | Single complete run -> `evidence/test-results.txt` & `evidence/prompt08/test-results.txt` (UTF-8) | **140 passed, 0 failed, 0 skipped, 1 warning** (`521.18s`) |
-| RR-26 | Failure cases properly handled and documented | Must | **Pass** | `tests/challenge/test_failure_cases.py` + `evidence/failure-cases.md` | Verified malformed CSV, missing file, invalid rows, unknown customer, insufficient anomaly samples, duplicate case, invalid close |
-| RR-27 | Honest label limitations documented and surfaced in UI, API, and docs (no misleading fraud accuracy claims) | Must | **Pass** | Inspect `docs/limitations.md`, `/api/v1/risk/methodology`, model comparison API/UI | Post-period label warning surfaced consistently in API, UI, docs, and README |
-| RR-28 | Complete documentation (incl. `PROMPT_08_IMPLEMENTATION_PLAN.md`, `EXECUTIVE_DASHBOARD.md`, `ANALYTICS_DEFINITIONS.md`, `METHODOLOGY_AND_RESPONSIBLE_USE.md`, `PROMPT_08_FINAL_AUDIT.md`, `PROMPT_08_1_FINAL_AUDIT.md`, and all prior docs) and `.env.example` matching actual implementation | Must | **Pass** | File review | All docs created and aligned with implemented code and actual metrics |
-| RR-29 | Complete execution evidence (`test-results.txt`, `ingestion-results.json`, `risk-queue.json`, `risk-explanation.json`, `model-comparison.json`, `persistence-check.txt`, `execution-report.txt`, `failure-cases.md`, `screenshots/`) | Must | **Partial (Visual PNGs pending local Chrome)** | Inspect `evidence/` directory | All 8 text/JSON/MD evidence files generated from live execution; PNG UI screenshots blocked in this environment because Chrome DevTools remote debugging was not enabled (see `evidence/screenshots/README.md`) |
-| RR-30 | Full end-to-end reviewer demonstration walkthrough succeeds on live backend + frontend | Must | **Pass (API + AppTest)** | Live FastAPI (`:8000`) + Streamlit (`:8501`) + `AppTest` across all 7 screens | Backend health/docs/RBAC/queue/explanations/compare/quarantine/audit verified live; Streamlit server `200 ok`; all 7 screens passed `AppTest` with 0 exceptions |
+| RR-01 | Four synthetic datasets + post-period `reviewed_outcomes` | Must | `scripts/generate_data.py` | `data/raw/dataset_manifest.json`, `evidence/final-environment-report.json` (`300/450/3,000/2,500/40`, deterministic `seed=42`, `seed=99` differs) | **PASS** |
+| RR-02 | Required data-quality imperfections included | Must | `scripts/generate_data.py`, `app/services/validation_service.py` | `evidence/data-quality-report.json` (`6,506` raw: `6,144` clean, `146` normalized, `85` dupes, `131` quarantined, **96.68%** quality score) | **PASS** |
+| RR-03 | Invalid records quarantined with reasons | Must | `app/services/quarantine_service.py`, `app/services/ingestion_service.py` | `evidence/quarantine-summary.json` (`131` traceable rows with raw payload & reason codes) | **PASS** |
+| RR-04 | Persistent storage implemented | Must | `app/database/`, `app/models/` | **24** SQLAlchemy tables (`PRAGMA foreign_keys=1`, `Numeric(18,2)`), `evidence/persistence-check.txt`, `evidence/final-environment-report.json` | **PASS** |
+| RR-05 | Repeated ingestion does not double count | Must | `app/services/ingestion_service.py` | `evidence/ingestion-idempotency.json` (`ING-001`: `6,290` inserted; `ING-002`: `0` inserted, `0` new quarantine) | **PASS** |
+| RR-06 | At least five documented point-in-time features | Must | `app/services/feature_registry.py`, `app/services/feature_service.py` | 12 features (`features-v1.0`, `hv-baseline-v1.0`), `evidence/feature-generation.json` | **PASS** |
+| RR-07 | Future events excluded from features | Must | `app/services/feature_service.py` | `tests/challenge/test_temporal_leakage.py`, `evidence/temporal-leakage-check.json`, `evidence/anomaly-temporal-check.json` (`PASS`) | **PASS** |
+| RR-08 | Deterministic 0–100 risk score | Must | `app/services/risk_engine.py` | `tests/unit/test_risk_scoring_prompt05.py`, `evidence/risk-scoring-summary.json` (`288` assessed, `12` unassessed) | **PASS** |
+| RR-09 | Reason codes and method version | Must | `app/services/reason_registry.py` | `R01`–`R06` single source of truth, `evidence/risk-score-samples.json` | **PASS** |
+| RR-10 | Alternative anomaly/ranking method | Must | `app/services/anomaly_service.py`, `app/models/anomaly.py` | `isolation-forest-v1.0` (`n_estimators=200, cont=0.05, seed=42`, SHA-256 verified), `evidence/model-comparison-summary.json` (`15/25`, `60.0%`, Spearman `0.6093`, in-sample disclosed) | **PASS** |
+| RR-11 | Ranked review queue API | Must | `app/api/routes/risk.py` | `GET /api/v1/risk/queue`, `evidence/risk-queue.json` (excludes unassessed by default, `422 invalid_timestamp`) | **PASS** |
+| RR-12 | Customer evidence/detail API | Must | `app/api/routes/customers.py`, `app/api/routes/risk.py` | `tests/challenge/test_unknown_customer.py` (`404` on unknown IDs) | **PASS** |
+| RR-13 | Basic investigation interface | Must | `app/ui/dashboard.py`, `app/ui/customer_detail.py`, `app/ui/cases.py` | All **9/9** Streamlit screens pass `AppTest` against live `:8000` (`exceptions=0, errors=0`) | **PASS** |
+| RR-14 | Duplicate, missing-ID, leakage and unknown-customer tests | Must | `tests/` | `evidence/test-results.txt`: **`140 passed, 0 failed, 0 skipped, 1 warning`** (`521.18s`) | **PASS** |
+| RR-15 | Actual execution evidence | Must | `evidence/`, `scripts/generate_*_evidence.py` | `evidence/execution-report.md`, `evidence/final-environment-report.json`, Prompt 03–08 JSONs | **PASS** |
+| RR-16 | Honest label limitations | Must | `docs/limitations.md`, `docs/METHODOLOGY_AND_RESPONSIBLE_USE.md`, UI/API notices | Post-period label warning & in-sample anomaly disclosure surfaced in API, UI, and docs | **PASS** |
+| RR-17 | Analyst investigation history | Strong | `app/models/case.py`, `app/services/case_service.py`, `app/ui/investigation_history.py` | Prompt 07 7-state case lifecycle, immutable note revisions, SHA-256 evidence, append-only decisions, `14` `CASE_*` audit actions | **PASS** |
+| RR-18 | Comparison dashboard | Strong | `app/ui/model_comparison.py`, `app/api/routes/anomaly.py` | Scatter, overlap, histogram, disagreement table, side-by-side Prompt 05/06 inspector (`AppTest` `exceptions=0`) | **PASS** |
+| RR-19 | Methodology page | Strong | `app/ui/methodology.py`, `GET /api/v1/analytics/methodology` | Public live page rendering `R01`–`R06`, 12 features, persisted Isolation Forest metadata, responsible-use banner | **PASS** |
+
+---
+
+## B. Blueprint 12-Item Completion Tracker
+
+| # | Tracker Item | Status |
+| --- | --- | --- |
+| 1 | Synthetic data generator and four required datasets (+ reviewed outcomes) | **PASS** |
+| 2 | Data validation, normalization and quarantine | **PASS** |
+| 3 | Idempotent ingestion and persistent database (24 tables) | **PASS** |
+| 4 | Eight or more point-in-time features (12 implemented) | **PASS** |
+| 5 | Deterministic risk scoring and reason registry (`R01`–`R06`) | **PASS** |
+| 6 | Isolation Forest comparison (`isolation-forest-v1.0`, in-sample disclosed) | **PASS** |
+| 7 | FastAPI endpoints (`/api/v1/*`, OpenAPI/Swagger, RBAC) | **PASS** |
+| 8 | Streamlit investigation dashboard (9 live screens) | **PASS** |
+| 9 | Customer evidence and activity timeline | **PASS** |
+| 10 | Investigation decisions and audit trail (Prompt 07 `/api/v1/cases`) | **PASS** |
+| 11 | Mandatory challenge tests (140 passing) | **PASS** |
+| 12 | Execution evidence and README | **PASS** |
+
+---
+
+## C. Final Submission Gates
+
+| Gate | Status | Notes |
+| --- | --- | --- |
+| Clean setup documented (`README.md`) | **PASS** | All 24 sections, exact Windows CMD commands, zero literal passwords |
+| Clean-environment reproduction verified | **PARTIAL** | Fresh directory, seed-42 regen, fresh DB, full E2E Workflows A–G verified (`evidence/final-environment-report.json`). Blank-OS VM fresh PyPI install not run in this sandbox. |
+| API and UI integrated | **PASS** | 9/9 Streamlit pages verified live against `:8000` (`exceptions=0, errors=0`) |
+| Security review completed | **PASS** | PBKDF2, HMAC bearer tokens, RBAC + horizontal isolation, `sanitize_dict`, SHA-256 artifact check, path-traversal guards, no literal secrets in `README.md` |
+| Full regression passed | **PASS** | `140 passed, 0 failed, 0 skipped, 1 warning` (`evidence/test-results.txt`) |
+| End-to-end business workflow demonstrated | **PASS** | Workflows A–G verified (`RR-CASE-000001` `OPEN` → `CLOSED`, `HUMAN_ANALYST` decision) |
+| Execution evidence generated | **PASS** | `evidence/execution-report.md`, `evidence/final-environment-report.json`, all Prompt 03–08 JSONs |
+| Reviewer guide created | **PASS** | `docs/REVIEWER_DEMO_GUIDE.md` (5-minute timed walkthrough + technical explanation) |
+| Documentation reconciled | **PASS** | `README.md`, `requirements.txt` (`joblib==1.6.0` pinned), audit reports, checklist aligned |
+| Visual PNG screenshots (`RR-29`) | **PARTIAL** | Chrome DevTools unavailable, Playwright/Selenium absent, Edge headless blocked (`0x5 Access is denied` / `577`); zero fake screenshots |
+| Live database preserved | **PASS** | `300/450/3,000/2,500/40/2/131/1,500/1,800/278/1/288/0` untouched |
+| No secrets exposed | **PASS** | Literal passwords removed from `README.md`; `.env.example` contains local dev defaults only |
+| No fabricated results | **PASS** | All metrics, hashes, counts, and blockers come directly from real tool outputs |
