@@ -1,0 +1,223 @@
+"""HTTP client wrapper for RiskRadar FastAPI backend.
+
+The Streamlit presentation layer NEVER imports ORM models, database sessions,
+or risk calculation services directly. All data originates from /api/v1.
+"""
+
+from __future__ import annotations
+
+import os
+from typing import Any, Optional
+
+import httpx
+
+
+DEFAULT_API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+
+class ApiError(Exception):
+    def __init__(self, status_code: int, message: str, code: str = "api_error", details: Any = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.message = message
+        self.code = code
+        self.details = details
+
+
+class RiskRadarClient:
+    def __init__(self, base_url: str = DEFAULT_API_BASE_URL, token: Optional[str] = None) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.token = token
+
+    def _headers(self) -> dict[str, str]:
+        headers = {"Accept": "application/json"}
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        return headers
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: Optional[dict[str, Any]] = None,
+        json_body: Optional[dict[str, Any]] = None,
+        timeout: float = 30.0,
+    ) -> dict[str, Any]:
+        url = f"{self.base_url}/api/v1{path}"
+        cleaned_params = {k: v for k, v in (params or {}).items() if v is not None and v != ""}
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.request(
+                    method,
+                    url,
+                    headers=self._headers(),
+                    params=cleaned_params or None,
+                    json=json_body,
+                )
+        except httpx.RequestError as exc:
+            raise ApiError(
+                0,
+                f"Cannot reach RiskRadar API at {self.base_url}. Ensure the backend server is running.",
+                code="connection_error",
+            ) from exc
+
+        if resp.status_code >= 400:
+            try:
+                body = resp.json()
+                err = body.get("error", {})
+                msg = err.get("message") or body.get("detail") or f"HTTP {resp.status_code} error"
+                code = err.get("code", "http_error")
+                details = err.get("details")
+            except Exception:
+                msg = f"HTTP {resp.status_code}: {resp.text[:200]}"
+                code = "http_error"
+                details = None
+            raise ApiError(resp.status_code, msg, code=code, details=details)
+
+        return resp.json()
+
+    # Public
+    def health(self) -> dict[str, Any]:
+        return self._request("GET", "/health", timeout=5.0)
+
+    def login(self, username: str, password: str) -> dict[str, Any]:
+        return self._request("POST", "/auth/login", json_body={"username": username, "password": password})
+
+    def methodology(self) -> dict[str, Any]:
+        return self._request("GET", "/risk/methodology")
+
+    # Authenticated
+    def me(self) -> dict[str, Any]:
+        return self._request("GET", "/auth/me")
+
+    def overview(self, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", "/analytics/overview", params={"as_of": as_of})
+
+    def manifest(self) -> dict[str, Any]:
+        return self._request("GET", "/ingestion/manifest")
+
+    def ingestion_runs(self, limit: int = 50) -> dict[str, Any]:
+        return self._request("GET", "/ingestion/runs", params={"limit": limit})
+
+    def trigger_ingestion(self) -> dict[str, Any]:
+        return self._request("POST", "/ingestion/run", json_body={}, timeout=60.0)
+
+    def quarantine(
+        self,
+        *,
+        source_file: Optional[str] = None,
+        reason_code: Optional[str] = None,
+        search: Optional[str] = None,
+        offset: int = 0,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/ingestion/quarantine",
+            params={
+                "source_file": source_file,
+                "reason_code": reason_code,
+                "search": search,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+
+    def customers(self, search: Optional[str] = None, limit: int = 300) -> dict[str, Any]:
+        return self._request("GET", "/customers", params={"search": search, "limit": limit})
+
+    def customer_detail(self, customer_id: str) -> dict[str, Any]:
+        return self._request("GET", f"/customers/{customer_id}")
+
+    def customer_activity(self, customer_id: str, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", f"/customers/{customer_id}/activity", params={"as_of": as_of})
+
+    def customer_devices(self, customer_id: str, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", f"/customers/{customer_id}/devices", params={"as_of": as_of})
+
+    def customer_risk(self, customer_id: str, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", f"/risk/customers/{customer_id}", params={"as_of": as_of})
+
+    def score_customer(self, customer_id: str, as_of: str) -> dict[str, Any]:
+        return self._request("POST", "/risk/score", json_body={"customer_id": customer_id, "as_of": as_of})
+
+    def score_batch(self, as_of: str, include_default_history: bool = False) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/risk/score/batch",
+            json_body={"as_of": as_of, "include_default_history": include_default_history},
+            timeout=60.0,
+        )
+
+    def queue(
+        self,
+        *,
+        as_of: Optional[str] = None,
+        category: Optional[str] = None,
+        min_score: float = 0.0,
+        max_score: float = 100.0,
+        investigation_status: Optional[str] = None,
+        min_activity: int = 0,
+        sort_by: str = "score_desc",
+        offset: int = 0,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/risk/queue",
+            params={
+                "as_of": as_of,
+                "category": category,
+                "min_score": min_score,
+                "max_score": max_score,
+                "investigation_status": investigation_status,
+                "min_activity": min_activity,
+                "sort_by": sort_by,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+
+    def compare_models(self, as_of: str, top_k: int = 20, include_retrospective: bool = False) -> dict[str, Any]:
+        return self._request(
+            "POST",
+            "/risk/compare",
+            json_body={
+                "as_of": as_of,
+                "top_k": top_k,
+                "include_retrospective": include_retrospective,
+            },
+            timeout=45.0,
+        )
+
+    def investigations(
+        self,
+        *,
+        status: Optional[str] = None,
+        customer_id: Optional[str] = None,
+        outcome: Optional[str] = None,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/investigations",
+            params={"status": status, "customer_id": customer_id, "outcome": outcome},
+        )
+
+    def create_investigation(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("POST", "/investigations", json_body=payload)
+
+    def update_investigation(self, investigation_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._request("PATCH", f"/investigations/{investigation_id}", json_body=payload)
+
+    def investigation_history(self, investigation_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/investigations/{investigation_id}/history")
+
+    def audit_logs(
+        self,
+        *,
+        action: Optional[str] = None,
+        actor: Optional[str] = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        return self._request("GET", "/audit-logs", params={"action": action, "actor": actor, "limit": limit})

@@ -1,0 +1,126 @@
+{
+  "dataset_name": "RiskRadar Synthetic Wallet Risk Dataset",
+  "generator": "scripts/generate_data.py",
+  "seed": 42,
+  "generated_at_utc": "2026-12-27T00:00:00Z",
+  "event_period": {
+    "start": "2026-09-01T00:00:00Z",
+    "end": "2026-10-31T23:59:59Z"
+  },
+  "review_period": {
+    "start": "2026-11-01T00:00:00Z",
+    "end": "2026-11-20T17:00:00Z"
+  },
+  "archetypes": {
+    "critical_high_risk_customers": 18,
+    "moderate_risk_customers": 30,
+    "anomaly_only_customers": 10,
+    "legitimate_family_shared_customers": 20,
+    "legacy_blocked_clean_customers": 15,
+    "no_activity_customers": 8,
+    "missing_device_customers": 4,
+    "normal_customers": 195
+  },
+  "files": {
+    "customers.csv": {
+      "row_count": 302,
+      "sha256": "600995f6055e88925847be26d422b699059e99c37c7f80f17ec2e400f71b4188",
+      "columns": [
+        "customer_id",
+        "full_name",
+        "email",
+        "phone",
+        "account_created_at",
+        "account_status",
+        "legacy_blocked",
+        "country",
+        "created_at"
+      ]
+    },
+    "devices.csv": {
+      "row_count": 475,
+      "sha256": "7bd7844ffb9763ebf0c85aec1e1c12c7e2c1557bda270dd9bd966ec57629c273",
+      "columns": [
+        "device_id",
+        "customer_id",
+        "device_fingerprint",
+        "device_type",
+        "first_seen_at",
+        "last_seen_at",
+        "is_emulator"
+      ]
+    },
+    "login_events.csv": {
+      "row_count": 3010,
+      "sha256": "5098df836949537f0c1e2d7b1490f2c15afa80d4ba738a4f4179be63c49d6d1f",
+      "columns": [
+        "event_id",
+        "customer_id",
+        "device_id",
+        "event_type",
+        "event_timestamp",
+        "login_status",
+        "ip_address",
+        "location"
+      ]
+    },
+    "transactions.csv": {
+      "row_count": 2476,
+      "sha256": "77984deec448d0f263cb84a129ec326c65143690ceac17febe347e9709b0f8e8",
+      "columns": [
+        "transaction_id",
+        "customer_id",
+        "device_id",
+        "transaction_timestamp",
+        "transaction_type",
+        "amount",
+        "currency",
+        "status",
+        "merchant_id"
+      ]
+    },
+    "reviewed_outcomes.csv": {
+      "row_count": 42,
+      "sha256": "24988cd49730a4553151b32b96c48815782955317b0355567faae5b15dbf95dc",
+      "columns": [
+        "review_id",
+        "customer_id",
+        "outcome",
+        "reviewed_at",
+        "reviewer_id",
+        "review_notes"
+      ]
+    }
+  },
+  "injected_imperfections": {
+    "duplicate_login_events": 45,
+    "duplicate_transactions": 40,
+    "inconsistent_casing_or_whitespace": 76,
+    "mixed_valid_timestamps": 70,
+    "missing_customer_id_customers": 1,
+    "invalid_timestamp_customers": 1,
+    "missing_customer_id_devices": 3,
+    "unknown_customer_id_devices": 3,
+    "missing_customer_id_logins": 18,
+    "unknown_customer_id_logins": 8,
+    "unknown_device_id_logins": 10,
+    "invalid_timestamp_logins": 12,
+    "invalid_login_status": 8,
+    "missing_customer_id_transactions": 16,
+    "unknown_customer_id_transactions": 7,
+    "unknown_device_id_transactions": 7,
+    "negative_or_zero_amount_transactions": 12,
+    "non_numeric_amount_transactions": 5,
+    "invalid_timestamp_transactions": 10,
+    "unknown_transaction_type": 8,
+    "invalid_reviewed_outcomes": 2,
+    "legitimate_shared_device_pairs": 10,
+    "suspicious_shared_device_customers": 6,
+    "legacy_blocked_clean_customers": 15
+  },
+  "notes": [
+    "All identities, contact fields, IP addresses, and events are purely synthetic.",
+    "legacy_blocked is an unverified historical operational flag, NOT ground-truth fraud.",
+    "reviewed_outcomes occur strictly after the Sep-Oct 2026 event period and must never leak into earlier scores."
+  ]
+}

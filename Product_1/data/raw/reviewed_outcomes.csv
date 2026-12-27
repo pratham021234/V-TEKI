@@ -1,0 +1,43 @@
+review_id,customer_id,outcome,reviewed_at,reviewer_id,review_notes
+REV-001,CUST-1001,confirmed_fraud,2026-11-02T14:15:00Z,ANALYST-002,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-002,CUST-1002,confirmed_fraud,2026-11-03T13:10:00Z,ANALYST-003,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-003,CUST-1003,confirmed_fraud,2026-11-04T12:34:00Z,ANALYST-001,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-004,CUST-1004,confirmed_fraud,2026-11-05T15:28:00Z,ANALYST-002,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-005,CUST-1005,confirmed_fraud,2026-11-06T09:28:00Z,ANALYST-003,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-006,CUST-1006,confirmed_fraud,2026-11-07T16:24:00Z,ANALYST-001,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-007,CUST-1007,confirmed_fraud,2026-11-08T09:19:00Z,ANALYST-002,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-008,CUST-1008,confirmed_fraud,2026-11-09T11:39:00Z,ANALYST-003,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-009,CUST-1009,confirmed_fraud,2026-11-10T12:41:00Z,ANALYST-001,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-010,CUST-1010,confirmed_fraud,2026-11-11T16:40:00Z,ANALYST-002,Synthetic post-period review: confirmed unauthorized access pattern.
+REV-011,CUST-1011,inconclusive,2026-11-12T15:45:00Z,ANALYST-003,Synthetic post-period review: insufficient external evidence.
+REV-012,CUST-1012,inconclusive,2026-11-13T15:30:00Z,ANALYST-001,Synthetic post-period review: insufficient external evidence.
+REV-013,CUST-1013,inconclusive,2026-11-14T13:03:00Z,ANALYST-002,Synthetic post-period review: insufficient external evidence.
+REV-014,CUST-1014,inconclusive,2026-11-15T16:31:00Z,ANALYST-003,Synthetic post-period review: insufficient external evidence.
+REV-015,CUST-1015,inconclusive,2026-11-16T11:04:00Z,ANALYST-001,Synthetic post-period review: insufficient external evidence.
+REV-016,CUST-1079,confirmed_legitimate,2026-11-17T09:28:00Z,ANALYST-002,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-017,CUST-1080,confirmed_legitimate,2026-11-18T14:11:00Z,ANALYST-003,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-018,CUST-1081,confirmed_legitimate,2026-11-19T13:44:00Z,ANALYST-001,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-019,CUST-1082,confirmed_legitimate,2026-11-02T09:01:00Z,ANALYST-002,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-020,CUST-1083,confirmed_legitimate,2026-11-03T12:13:00Z,ANALYST-003,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-021,CUST-1084,confirmed_legitimate,2026-11-04T09:50:00Z,ANALYST-001,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-022,CUST-1085,confirmed_legitimate,2026-11-05T14:04:00Z,ANALYST-002,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-023,CUST-1086,confirmed_legitimate,2026-11-06T09:44:00Z,ANALYST-003,Synthetic post-period review: legacy block triggered by travel/false positive.
+REV-024,CUST-1059,confirmed_legitimate,2026-11-07T16:09:00Z,ANALYST-001,Synthetic post-period review: verified household device sharing.
+REV-025,CUST-1060,confirmed_legitimate,2026-11-08T13:29:00Z,ANALYST-002,Synthetic post-period review: verified household device sharing.
+REV-026,CUST-1061,confirmed_legitimate,2026-11-09T11:22:00Z,ANALYST-003,Synthetic post-period review: verified household device sharing.
+REV-027,CUST-1062,confirmed_legitimate,2026-11-10T13:11:00Z,ANALYST-001,Synthetic post-period review: verified household device sharing.
+REV-028,CUST-1063,confirmed_legitimate,2026-11-11T15:22:00Z,ANALYST-002,Synthetic post-period review: verified household device sharing.
+REV-029,CUST-1064,confirmed_legitimate,2026-11-12T13:04:00Z,ANALYST-003,Synthetic post-period review: verified household device sharing.
+REV-030,CUST-1019,confirmed_legitimate,2026-11-13T15:47:00Z,ANALYST-001,Synthetic post-period review: verified customer activity.
+REV-031,CUST-1020,confirmed_legitimate,2026-11-14T12:37:00Z,ANALYST-002,Synthetic post-period review: verified customer activity.
+REV-032,CUST-1021,confirmed_legitimate,2026-11-15T11:31:00Z,ANALYST-003,Synthetic post-period review: verified customer activity.
+REV-033,CUST-1022,confirmed_legitimate,2026-11-16T15:48:00Z,ANALYST-001,Synthetic post-period review: verified customer activity.
+REV-034,CUST-1023,confirmed_legitimate,2026-11-17T12:37:00Z,ANALYST-002,Synthetic post-period review: verified customer activity.
+REV-035,CUST-1049,inconclusive,2026-11-18T14:44:00Z,ANALYST-003,Synthetic post-period review: customer unreachable for confirmation.
+REV-036,CUST-1050,inconclusive,2026-11-19T11:14:00Z,ANALYST-001,Synthetic post-period review: customer unreachable for confirmation.
+REV-037,CUST-1051,inconclusive,2026-11-02T10:35:00Z,ANALYST-002,Synthetic post-period review: customer unreachable for confirmation.
+REV-038,CUST-1052,inconclusive,2026-11-03T11:50:00Z,ANALYST-003,Synthetic post-period review: customer unreachable for confirmation.
+REV-039,CUST-1106,confirmed_legitimate,2026-11-04T12:24:00Z,ANALYST-001,Synthetic post-period review: routine activity confirmed.
+REV-040,CUST-1107,confirmed_legitimate,2026-11-05T12:42:00Z,ANALYST-002,Synthetic post-period review: routine activity confirmed.
+REV-BAD-OUTCOME,CUST-1116,auto_banned,2026-11-12T10:00:00Z,ANALYST-001,Invalid outcome test row
+REV-PRE-PERIOD,CUST-1117,confirmed_legitimate,2026-10-10T10:00:00Z,ANALYST-001,Pre-period date violates post-period review policy

@@ -1,0 +1,1740 @@
+# **PRODUCT 01 — RISKRADAR**
+
+
+
+Option A · Fraud & Risk Intelligence
+
+Product blueprint v1.0
+
+
+
+[AML Compliance Dashboard UI/UX | Risk Intelligence by Shahed Mahmud on Dribbble](https://images.openai.com/static-rsc-4/sRW0oWB1z1R1hxNnrFKzbb84uAsVTnBFw_DmosiXQYNrsoLNYxFgmg5A-bmaVYZfdqlxRDGPkWMbAejrD51wFWxpUntgBo3WRQZF9mTh4xxnioxDgQpXp-2qDCZVhr0iOlhOQjdyBsRkPG7iLxm3qFBfSHLXNHUEy9ieRxZaIYk?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27409868-AML-Compliance-Dashboard-UI-UX-Risk-Intelligence?utm_source=chatgpt.com)
+
+# **RiskRadar**
+
+**Explainable Fraud Risk Investigation & Prioritization Platform**
+
+*Know which customers deserve investigation first, understand why, and give analysts the evidence to make informed decisions.*
+
+We are going to design RiskRadar as a small but credible enterprise risk-investigation product, not a generic fraud detection dashboard.
+
+The central business problem is:
+
+A fictional digital wallet company has hundreds of customers, inconsistent event records, shared devices, suspicious transactions and unreliable historical fraud labels.
+
+Its risk operations team needs to answer one question every morning:
+
+> "As of now, which customers should we review first, and why?"
+
+RiskRadar will answer that question through data ingestion, data quality checks, point-in-time feature engineering, explainable risk scoring, alternative anomaly ranking and a human investigation interface.
+
+**Our product philosophy:** RiskRadar prioritizes investigations. It does not automatically declare customers fraudulent, block accounts or claim fraud-detection accuracy unsupported by the available labels.
+
+# **1. Product vision and objectives**
+
+## **1.1 Business objectives**
+
+RiskRadar must accomplish six business objectives.
+
+| Objective                     | Product capability                        |
+| ----------------------------- | ----------------------------------------- |
+| Understand messy data         | Validated ingestion and quarantine        |
+| Identify suspicious patterns  | Point-in-time feature engineering         |
+| Prioritize customers          | Explainable 0–100 risk scoring            |
+| Compare analytical approaches | Rule baseline vs anomaly detection        |
+| Support investigations        | Customer evidence and review queue        |
+| Preserve accountability       | Investigation decisions and audit history |
+
+## **1.2 Target users**
+
+We will implement two practical user roles.
+
+**Risk Analyst**
+
+Primary
+
+- View prioritized investigation queue.
+- Open customer profiles.
+- Examine supporting events.
+- Review risk reasons.
+- Record investigation outcomes.
+
+  **Risk Administrator**
+- Manage ingestion runs.
+- Inspect quarantined records.
+- Review scoring methodology.
+- View system audit history.
+
+We will keep authentication simple for this assessment. A local demo identity or seeded users with role checks is sufficient; we won't spend time building an elaborate identity platform.
+
+## **1.3 What RiskRadar will not do**
+
+Explicit non-goals:
+
+- Real-time fraud streaming.
+- Deep learning fraud prediction.
+- Graph neural networks.
+- Automatic customer blocking.
+- Production payment integrations.
+- Claims of certified fraud detection.
+- Training on legacy block decisions as if they were confirmed fraud.
+
+These limitations come directly from the assessment's intended scope.
+
+# **2. Complete product architecture**
+
+[When 99% Accuracy Is a Bug, Not a Breakthrough | by The Desk of Ayo | Feb, 2026 | Medium](https://images.openai.com/static-rsc-4/xAeU_dVOyCg-peSRFuCVvi1NkRyx2TUENnuZNaomd5cJtiNmJBjowH4UYVNNCkw6oK_vhmluUJLfPI28LQ0PBNF66TqCRjOFzEm_apQuplu5OhMfZjMY_zeCKjRctwRyQSgjsrTUlvXn43abH_eqOY4PTXhPehVATuT7GrkFYQY?purpose=inline)
+
+We will use a modular monolith architecture.
+
+This is deliberate: one application, one database, clearly separated modules. Microservices would add deployment and coordination overhead without improving this assessment.
+
+## **2.1 Technology stack**
+
+| Layer             | Technology      | Purpose                       |
+| ----------------- | --------------- | ----------------------------- |
+| Language          | Python 3.11+    | Core development              |
+| Backend           | FastAPI         | API and business logic        |
+| Frontend          | Streamlit       | Investigation dashboard       |
+| Database          | SQLite          | Persistent storage            |
+| Data processing   | Pandas          | Data cleaning and aggregation |
+| Validation        | Pydantic        | Input/output schemas          |
+| ML                | Scikit-learn    | Isolation Forest              |
+| Testing           | Pytest          | Automated verification        |
+| API documentation | Swagger/OpenAPI | API exploration               |
+| Visualization     | Plotly          | Risk and activity charts      |
+
+Why these choices?
+
+- FastAPI makes business logic accessible through documented endpoints.
+- Streamlit enables a functional analyst interface quickly.
+- SQLite provides persistence without infrastructure overhead.
+- Pandas simplifies synthetic event processing.
+- Scikit-learn gives us a practical unsupervised comparison method.
+- Pytest gives reviewers reproducible evidence.
+
+We can reuse your existing Python backend experience and API/testing knowledge, but RiskRadar's domain logic will be implemented independently.&#x20;
+
+## **2.2 Architecture layers**
+
+**Presentation Layer**
+
+Streamlit investigation dashboard
+
+**API Layer – FastAPI**
+
+Customers · Ingestion · Risk · Investigations · Analytics
+
+**Business Logic Layer**
+
+Validation · Normalization · Features · Scoring · Anomaly Detection
+
+**Persistence Layer**
+
+SQLite · Event Records · Risk Snapshots · Audit Logs · Quarantine
+
+The key architectural principle is that the Streamlit frontend never calculates risk scores itself. It requests results from the backend. All business decisions happen server-side.
+
+# **3. Data generation and synthetic dataset**
+
+This is one of the most important parts of the assessment.
+
+V-TEKI specifically requires four related tables:
+
+1. Customer profiles.
+2. Devices.
+3. Login events.
+4. Transactions.
+
+We must also create a reviewed-outcomes file whose review dates occur after the event period.
+
+## **3.1 Dataset specifications**
+
+Required dataset
+
+| Dataset           | Target volume | Purpose                       |
+| ----------------- | ------------- | ----------------------------- |
+| Customers         | 300           | Customer identity and profile |
+| Devices           | 450           | Device registry               |
+| Login events      | 3,000         | Login activity                |
+| Transactions      | 2,500         | Wallet activity               |
+| Reviewed outcomes | 40            | Limited human-reviewed cases  |
+
+These are proposed synthetic dataset sizes, not company-provided figures.
+
+Generate approximately two months of activity, for example 1 September–31 October 2026, with a separate review period in November 2026.
+
+## **3.2 Customer profiles**
+
+File:
+
+`data/raw/customers.csv`
+
+Proposed fields:
+
+| Column             | Type      | Example               |
+| ------------------ | --------- | --------------------- |
+| customer_id        | String    | CUST-1001             |
+| full_name          | String    | Synthetic User 001    |
+| email              | String    | user001\@example.test |
+| phone              | String    | Synthetic phone       |
+| account_created_at | Timestamp | 2026-09-05            |
+| account_status     | String    | active                |
+| legacy_blocked     | Boolean   | false                 |
+| country            | String    | ID                    |
+| created_at         | Timestamp | 2026-09-05            |
+
+Important:
+
+`legacy_blocked` is a historical operational decision, not confirmed fraud.
+
+We will never use it as ground truth.
+
+## **3.3 Devices**
+
+File:
+
+`data/raw/devices.csv`
+
+| Column             | Type      | Example    |
+| ------------------ | --------- | ---------- |
+| device_id          | String    | DEV-0001   |
+| customer_id        | String    | CUST-1001  |
+| device_fingerprint | String    | FP-AB123   |
+| device_type        | String    | Android    |
+| first_seen_at      | Timestamp | 2026-09-06 |
+| last_seen_at       | Timestamp | 2026-10-25 |
+| is_emulator        | Boolean   | false      |
+
+A shared device must be possible.
+
+For example, two legitimate family members can share one device.
+
+The scoring engine must not interpret device sharing as automatic evidence of fraud.
+
+## **3.4 Login events**
+
+File:
+
+`data/raw/login_events.csv`
+
+| Column          | Type      | Example      |
+| --------------- | --------- | ------------ |
+| event_id        | String    | LOGIN-0001   |
+| customer_id     | String    | CUST-1001    |
+| device_id       | String    | DEV-0001     |
+| event_type      | String    | login        |
+| event_timestamp | Timestamp | 2026-10-12   |
+| login_status    | String    | failed       |
+| ip_address      | String    | Synthetic IP |
+| location        | String    | Jakarta      |
+
+Include:
+
+- Successful logins.
+- Failed logins.
+- Multiple attempts.
+- New devices.
+- Inconsistent timestamps.
+- Duplicate events.
+- Missing customer identifiers.
+
+## **3.5 Transactions**
+
+File:
+
+`data/raw/transactions.csv`
+
+| Column                | Type      | Example    |
+| --------------------- | --------- | ---------- |
+| transaction_id        | String    | TXN-0001   |
+| customer_id           | String    | CUST-1001  |
+| device_id             | String    | DEV-0001   |
+| transaction_timestamp | Timestamp | 2026-10-12 |
+| transaction_type      | String    | top_up     |
+| amount                | Decimal   | 250000     |
+| currency              | String    | IDR        |
+| status                | String    | successful |
+| merchant_id           | String    | MER-001    |
+
+Transaction types:
+
+- Top-up.
+- Transfer.
+- Wallet purchase.
+- Withdrawal.
+
+## **3.6 Reviewed outcomes**
+
+File:
+
+`data/raw/reviewed_outcomes.csv`
+
+| Column       | Example              |
+| ------------ | -------------------- |
+| review_id    | REV-001              |
+| customer_id  | CUST-1001            |
+| outcome      | confirmed_legitimate |
+| reviewed_at  | 2026-11-05           |
+| reviewer_id  | ANALYST-001          |
+| review_notes | Synthetic review     |
+
+Allowed outcomes:
+
+- `confirmed_fraud`
+- `confirmed_legitimate`
+- `inconclusive`
+
+All review dates must be after the event period.
+
+The reviewed outcomes will only be used for retrospective evaluation and analysis, never as features for earlier risk scores.
+
+## **3.7 Required data imperfections**
+
+We must deliberately inject the following imperfections:
+
+**Synthetic data quality challenge matrix**
+
+**Duplicate records**
+
+Repeated transaction and login event IDs.
+
+**Missing identifiers**
+
+Null customer IDs or device IDs.
+
+**Inconsistent identifiers**
+
+Whitespace, different casing and formatting.
+
+**Mixed timestamps**
+
+ISO timestamps and alternative date formats.
+
+**Shared devices**
+
+Both legitimate family sharing and suspicious sharing.
+
+**Legacy blocked flags**
+
+Some blocked customers are not confirmed fraud.
+
+**Post-period labels**
+
+Human reviews occur after the event period.
+
+The generator should have a fixed random seed so the data is reproducible.
+
+We should generate all datasets through one script:
+
+`python scripts/generate_data.py --seed 42`
+
+The generator should also produce a small dataset manifest describing record counts and injected imperfections.
+
+# **4. Data ingestion and quality pipeline**
+
+This module is responsible for turning unreliable raw files into validated, normalized, persistent records.
+
+## **4.1 Ingestion workflow**
+
+1. Read raw CSV files.
+2. Validate file structure and required columns.
+3. Normalize identifiers and timestamps.
+4. Validate business rules.
+5. Separate valid and invalid records.
+6. Write invalid records to quarantine with reasons.
+7. Upsert valid records into persistent storage.
+8. Record ingestion statistics and run status.
+
+## **4.2 Validation rules**
+
+Examples:
+
+| Validation                  | Expected handling                         |
+| --------------------------- | ----------------------------------------- |
+| Missing customer ID         | Quarantine                                |
+| Unknown device reference    | Quarantine or unresolved-reference status |
+| Invalid timestamp           | Quarantine                                |
+| Negative transaction amount | Quarantine                                |
+| Duplicate transaction ID    | Deduplicate idempotently                  |
+| Unknown transaction type    | Quarantine                                |
+| Invalid login status        | Quarantine                                |
+
+We should distinguish duplicate records from invalid records.
+
+Duplicates should not be silently inserted twice, and invalid records should never disappear without explanation.
+
+## **4.3 Quarantine schema**
+
+```sql
+CREATE TABLE quarantine_records (
+    id INTEGER PRIMARY KEY,
+    source_file TEXT NOT NULL,
+    source_row INTEGER,
+    record_type TEXT NOT NULL,
+    raw_payload TEXT NOT NULL,
+    reason_code TEXT NOT NULL,
+    reason_description TEXT,
+    quarantined_at TEXT NOT NULL,
+    ingestion_run_id TEXT NOT NULL
+);
+```
+
+The raw payload is synthetic data, so it is safe for this exercise.
+
+## **4.4 Idempotent ingestion**
+
+This is essential.
+
+If the reviewer runs ingestion twice, records must not double.
+
+Approach:
+
+- Assign stable event IDs.
+- Use unique constraints.
+- Use SQLite UPSERT or conflict handling.
+- Track ingestion runs.
+- Return inserted, updated, duplicate and quarantined counts.
+
+Example output:
+
+```json
+{
+  "run_id": "ING-001",
+  "status": "completed",
+  "customers_inserted": 300,
+  "transactions_inserted": 2410,
+  "login_events_inserted": 2890,
+  "duplicates_skipped": 75,
+  "quarantined_records": 125
+}
+```
+
+This is illustrative output; actual figures must come from execution.
+
+# **5. Point-in-time feature engineering**
+
+Mandatory assessment requirement
+
+This is arguably the most technically important component of RiskRadar.
+
+We must calculate customer features using only information available before a specified `as_of` timestamp.
+
+For example:
+
+If an analyst asks for a risk score as of 15 October 2026, the system cannot use a transaction from 20 October or a human review performed in November.
+
+This is called preventing temporal leakage.
+
+## **5.1 Feature definitions**
+
+We will implement at least eight features, exceeding the required minimum of five.
+
+| Feature                       | Description                             | Why it matters                 |
+| ----------------------------- | --------------------------------------- | ------------------------------ |
+| `failed_logins_24h`           | Failed logins in preceding 24 hours     | Repeated access attempts       |
+| `failed_logins_7d`            | Failed logins in preceding 7 days       | Repeated account-access issues |
+| `new_devices_7d`              | Newly observed devices in 7 days        | Device novelty                 |
+| `unique_devices_30d`          | Distinct devices in 30 days             | Device usage patterns          |
+| `shared_device_accounts`      | Other customer accounts sharing devices | Possible suspicious sharing    |
+| `topups_1h`                   | Number of top-ups in preceding hour     | Rapid activity                 |
+| `topup_amount_24h`            | Total top-up amount in 24 hours         | Unusual wallet funding         |
+| `high_value_transactions_24h` | High-value transactions in 24 hours     | Unusual financial activity     |
+| `failed_login_to_purchase`    | Failed logins preceding a purchase      | Potential sequence anomaly     |
+
+We will document all feature definitions and their time windows in:
+
+`docs/feature_dictionary.md`
+
+## **5.2 Feature calculation**
+
+Define:
+
+\\[ F(c,t)=\\{f_1,f_2,\ldots,f_n\\} \\]
+
+Where:
+
+- \\(c\\) = customer.
+- \\(t\\) = as-of timestamp.
+- \\(F\\) = features available to the scoring engine.
+
+All event queries must enforce:
+
+\\[ event\\\_timestamp < t \\]
+
+We will use a consistent timezone convention, preferably UTC internally.
+
+The feature engine should also distinguish:
+
+- No activity.
+- Missing source data.
+- Insufficient observation history.
+
+A missing observation should not automatically become a zero-risk signal.
+
+## **5.3 Feature output example**
+
+```json
+{
+  "customer_id": "CUST-1042",
+  "as_of": "2026-10-15T12:00:00Z",
+  "features": {
+    "failed_logins_24h": 6,
+    "failed_logins_7d": 11,
+    "new_devices_7d": 1,
+    "unique_devices_30d": 2,
+    "shared_device_accounts": 3,
+    "topups_1h": 5,
+    "topup_amount_24h": 850000,
+    "high_value_transactions_24h": 1,
+    "failed_login_to_purchase": true
+  }
+}
+```
+
+Illustrative data only.
+
+## **5.4 Feature engineering tests**
+
+Must test:
+
+1. Event exactly at the as-of timestamp.
+2. Event after the as-of timestamp.
+3. Event within the 24-hour window.
+4. Event outside the 24-hour window.
+5. Customer with no events.
+6. Customer with missing device information.
+7. Unknown customer.
+8. Repeated event IDs.
+
+The most important test is that future events never influence historical features.
+
+# **6. Explainable risk scoring engine**
+
+Mandatory assessment requirement
+
+RiskRadar will use a deterministic, transparent rule-based scoring model.
+
+It must produce:
+
+- Score from 0–100.
+- Risk category.
+- Reason codes.
+- Supporting evidence.
+- Scoring method version.
+- As-of timestamp.
+
+## **6.1 Risk categories**
+
+| Score  | Category | Interpretation                 |
+| ------ | -------- | ------------------------------ |
+| 0–29   | Low      | Low investigation priority     |
+| 30–59  | Medium   | Requires monitoring or review  |
+| 60–79  | High     | Prioritize investigation       |
+| 80–100 | Critical | Highest investigation priority |
+
+These are operational prioritization bands, not fraud probabilities.
+
+## **6.2 Scoring formula**
+
+I recommend a weighted additive model with capped contributions.
+
+\\[ R(c,t)=\min\left(100,\sum\_{i=1}^{n}w_i(c,t)\right) \\]
+
+Where each \\(w_i\\) represents a documented rule contribution.
+
+Proposed rules:
+
+| Rule                                                                  | Points |
+| --------------------------------------------------------------------- | ------ |
+| 5+ failed logins within 24h                                           | +20    |
+| 3+ top-ups within one hour                                            | +15    |
+| New device followed by failed logins and high-value purchase          | +25    |
+| Unusually high top-up amount relative to synthetic baseline           | +15    |
+| Multiple suspicious rapid transactions                                | +15    |
+| Multiple accounts sharing a device with additional suspicious signals | +10    |
+
+Important safeguards:
+
+- Shared-device evidence alone contributes zero risk points.
+- Legacy-blocked status contributes zero risk points.
+- Missing data does not automatically contribute risk points.
+- Each rule has a documented reason code.
+- Repeated evidence for the same event should not produce duplicated points.
+
+## **6.3 Example score explanation**
+
+**CUST-1042**
+
+High priority
+
+# **60 / 100**
+
+**Reason breakdown**
+
+Repeated failed logins
+
+**+20**
+
+Rapid top-ups
+
+**+15**
+
+New device + suspicious sequence
+
+**+25**
+
+**Total**\
+**60 / 100**
+
+Illustrative scoring example. Method: risk-rules-v1.0. Human investigation required.
+
+## **6.4 Reason-code architecture**
+
+Never hardcode explanations directly into frontend components.
+
+Create a central reason-code registry.
+
+Example:
+
+```python
+REASON_CODES = {
+    "FAILED_LOGIN_SPIKE": {
+        "label": "Repeated failed logins",
+        "description": "Multiple failed login attempts "
+                       "were observed within 24 hours.",
+        "severity": "high"
+    },
+    "RAPID_TOPUPS": {
+        "label": "Rapid top-up activity",
+        "description": "Several top-ups occurred "
+                       "within a short period.",
+        "severity": "medium"
+    }
+}
+```
+
+The scoring engine should return structured evidence, not just a number.
+
+## **6.5 Scoring versioning**
+
+Every score must store:
+
+```json
+{
+  "method_version": "risk-rules-v1.0",
+  "feature_version": "features-v1.0",
+  "score": 60,
+  "as_of": "2026-10-15T12:00:00Z"
+}
+```
+
+If scoring weights change later, the reviewer must still be able to identify which methodology generated an older score.
+
+# **7. Alternative ranking and anomaly detection**
+
+Mandatory assessment requirement
+
+We need one alternative ranking or anomaly-detection method compared against our rule-based baseline.
+
+I recommend **Isolation Forest**.
+
+## **7.1 Why Isolation Forest?**
+
+It provides an unsupervised anomaly-detection baseline without requiring reliable fraud labels.
+
+It can identify unusual combinations of activity features.
+
+For example:
+
+- Many failed logins.
+- Unusual top-up frequency.
+- New devices.
+- Unusual transaction amounts.
+
+However, anomaly does not mean fraud.
+
+A legitimate customer can behave unusually.
+
+## **7.2 Implementation**
+
+Use Scikit-learn:
+
+```python
+from sklearn.ensemble import IsolationForest
+
+model = IsolationForest(
+    n_estimators=100,
+    contamination="auto",
+    random_state=42
+)
+```
+
+The model should train on historical synthetic feature vectors available at the scoring cutoff, not future events.
+
+We should explicitly document:
+
+- Which records were used for fitting.
+- Which features were used.
+- The training cutoff.
+- How unknown customers are scored.
+- What happens when there is insufficient training data.
+
+Normalize the anomaly output into a ranking score, such as 0–100, for display. This score is a relative anomaly ranking, not a probability.
+
+## **7.3 Comparison dashboard**
+
+[Compare](https://images.openai.com/static-rsc-4/xfHDqjDtQVjeggl_udYzJPXdXSZr1G5rcHAk_s9H8R1jJZn-pbBg7J2C-EPszzLlTn7DrnRHPBN4m_eKadWn-OyrP6WbEDV0XcakI6p-53zsJKZGaBIexUydXfM7C6lnBUjUU-ITHIgwaxw11X4fhXSol_87TLb6c4HJ7divY00?purpose=inline)
+
+We will show:
+
+| Customer  | Rule score | Anomaly score | Interpretation              |
+| --------- | ---------- | ------------- | --------------------------- |
+| CUST-1001 | 85         | 78            | Both flag unusual behavior  |
+| CUST-1002 | 25         | 82            | Unusual feature combination |
+| CUST-1003 | 72         | 31            | Rule-triggered behavior     |
+| CUST-1004 | 15         | 12            | Low relative priority       |
+
+Illustrative results only.
+
+We should evaluate the methods using:
+
+- Top-20 queue overlap.
+- Rank correlation.
+- Distribution of risk categories.
+- Qualitative investigation review.
+- Limited retrospective analysis using reviewed outcomes, with clear label limitations.
+
+We should not claim conventional fraud precision, recall or accuracy as if the sparse, biased reviewed outcomes were representative.
+
+# **8. Investigation and case management**
+
+This is where RiskRadar becomes a product rather than simply a scoring script.
+
+The analyst should be able to move from a ranked customer to an investigation decision.
+
+## **8.1 Investigation workflow**
+
+1. Open the prioritized customer queue.
+2. Select a customer.
+3. Inspect the score and reason codes.
+4. Review transaction and login evidence.
+5. Record an investigation decision.
+6. Save the decision with reviewer and timestamp.
+
+## **8.2 Investigation outcomes**
+
+We will support:
+
+- `confirmed_fraud`
+- `confirmed_legitimate`
+- `inconclusive`
+- `requires_follow_up`
+
+These investigation decisions must be stored separately from original synthetic review labels.
+
+A new analyst decision must not silently rewrite the original dataset.
+
+## **8.3 Investigation database schema**
+
+```sql
+CREATE TABLE investigations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id TEXT NOT NULL,
+    risk_snapshot_id INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    outcome TEXT,
+    analyst_id TEXT NOT NULL,
+    notes TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+```
+
+We will also maintain an investigation history table to preserve status changes rather than overwrite the only record of an earlier decision.
+
+# **9. Complete database design**
+
+RiskRadar needs persistent storage for source data, processing results, features, risk assessments and analyst decisions.
+
+We will use SQLite with SQLAlchemy or Python's SQLite interface. I recommend SQLAlchemy for maintainable data access.
+
+## **9.1 Entity relationship model**
+
+This diagram is the logical model. The implementation should also include foreign keys, unique constraints, appropriate indexes and migration/version management.
+
+## **9.2 Required database tables**
+
+| Table                 | Responsibility                |
+| --------------------- | ----------------------------- |
+| customers             | Clean customer profiles       |
+| devices               | Device information            |
+| login_events          | Normalized login activity     |
+| transactions          | Normalized financial events   |
+| ingestion_runs        | Ingestion history             |
+| quarantine_records    | Invalid input records         |
+| feature_snapshots     | Point-in-time feature values  |
+| risk_snapshots        | Calculated risk scores        |
+| risk_reasons          | Explainable scoring reasons   |
+| investigations        | Analyst cases                 |
+| investigation_history | Decision history              |
+| reviewed_outcomes     | Original retrospective labels |
+| audit_logs            | Important system actions      |
+
+### **Important indexes**
+
+Create indexes on:
+
+- `customers.customer_id`
+- `transactions.customer_id, transaction_timestamp`
+- `login_events.customer_id, event_timestamp`
+- `devices.device_fingerprint`
+- `risk_snapshots.customer_id, as_of`
+- `investigations.status`
+
+This helps avoid full-table scans as the event dataset grows.
+
+# **10. Complete backend API specification**
+
+We will build a versioned REST API.
+
+Base path:
+
+`/api/v1`
+
+## **10.1 API endpoint catalogue**
+
+| Method | Endpoint                       | Purpose                           |
+| ------ | ------------------------------ | --------------------------------- |
+| GET    | `/health`                      | Health check                      |
+| POST   | `/ingestion/run`               | Start ingestion                   |
+| GET    | `/ingestion/runs`              | List ingestion runs               |
+| GET    | `/ingestion/runs/{id}`         | View ingestion results            |
+| GET    | `/ingestion/quarantine`        | View quarantined records          |
+| GET    | `/customers`                   | Search customers                  |
+| GET    | `/customers/{id}`              | Customer details                  |
+| GET    | `/customers/{id}/activity`     | Login and transaction timeline    |
+| POST   | `/features/generate`           | Generate point-in-time features   |
+| GET    | `/features/{customer_id}`      | Retrieve feature snapshot         |
+| POST   | `/risk/score`                  | Calculate customer risk           |
+| POST   | `/risk/score/batch`            | Score a customer population       |
+| GET    | `/risk/queue`                  | Get ranked investigation queue    |
+| GET    | `/risk/customers/{id}`         | Customer risk explanation         |
+| POST   | `/risk/compare`                | Compare rules and anomaly ranking |
+| GET    | `/investigations`              | List cases                        |
+| POST   | `/investigations`              | Create investigation              |
+| PATCH  | `/investigations/{id}`         | Update investigation              |
+| GET    | `/investigations/{id}/history` | Investigation history             |
+| GET    | `/analytics/overview`          | Dashboard statistics              |
+| GET    | `/audit-logs`                  | Audit history                     |
+
+We don't need to implement every endpoint if time becomes constrained. The ingestion, customer detail, feature generation, scoring, queue and investigation endpoints are the core.
+
+## **10.2 Risk scoring request**
+
+```json
+{
+  "customer_id": "CUST-1042",
+  "as_of": "2026-10-15T12:00:00Z",
+  "method_version": "risk-rules-v1.0"
+}
+```
+
+## **10.3 Risk scoring response**
+
+```json
+{
+  "customer_id": "CUST-1042",
+  "score": 60,
+  "category": "high",
+  "reasons": [
+    {
+      "code": "FAILED_LOGIN_SPIKE",
+      "points": 20
+    },
+    {
+      "code": "RAPID_TOPUPS",
+      "points": 15
+    },
+    {
+      "code": "SUSPICIOUS_DEVICE_SEQUENCE",
+      "points": 25
+    }
+  ],
+  "method_version": "risk-rules-v1.0",
+  "as_of": "2026-10-15T12:00:00Z",
+  "requires_human_review": true
+}
+```
+
+All responses must use validated schemas.
+
+Unknown customer IDs should return HTTP 404 rather than an empty or misleading score.
+
+## **10.4 Error-handling standards**
+
+| Situation                       | HTTP response |
+| ------------------------------- | ------------- |
+| Invalid request                 | 422           |
+| Unknown customer                | 404           |
+| Duplicate conflicting operation | 409           |
+| Unauthorized access             | 403           |
+| Unexpected server failure       | 500           |
+
+Errors must have consistent structured responses, without exposing stack traces or sensitive values.
+
+# **11. Frontend design and complete screen inventory**
+
+This is where the reviewer interacts with RiskRadar.
+
+We will use a premium, restrained financial operations interface.
+
+## **11.1 Design direction**
+
+**RiskRadar**
+
+# **Risk Overview**
+
+# **1,284**
+
+Customers assessed
+
+## **42**
+
+High
+
+## **18**
+
+Critical
+
+Illustrative visual direction
+
+## **Investigation**
+
+Customer
+
+## **CUST-1042**
+
+# **60/100**
+
+High priority
+
+**Evidence summary**
+
+Failed logins · Rapid top-ups · New device
+
+Illustrative visual direction
+
+The actual product must use real backend values, not static mockup numbers.
+
+## **11.2 Screen 1 – Executive overview**
+
+Purpose: Understand the overall risk situation.
+
+Components:
+
+- Total customers assessed.
+- Total high-priority customers.
+- Critical-priority customers.
+- Open investigations.
+- New ingestion runs.
+- Quarantined records.
+- Risk distribution chart.
+- Daily investigation activity.
+- Latest scoring run.
+- Recent audit events.
+
+Important: Dashboard totals must be derived from database queries, not hardcoded values.
+
+## **11.3 Screen 2 – Investigation queue**
+
+[Sardine Risk Platform Updates - August 2023](https://images.openai.com/static-rsc-4/U8dMpMfWs5Xvyrdi7dh3EcSSOlJHfQwwMj0diwhMouf-9xEsSZx_Jad22uk63Q-90wqAt7WzeUTajWGvteCRlLjrIjlslv3jPC1poY0w48qQTXS_Lvt8rhALOkBN58NLMyHSZ-stkS2EwaPexZapvV2M5igQBpCf2586B872ANw?purpose=inline)
+
+Columns:
+
+| Column               | Purpose                  |
+| -------------------- | ------------------------ |
+| Priority             | Risk ranking             |
+| Customer ID          | Customer reference       |
+| Risk score           | 0–100                    |
+| Category             | Low/Medium/High/Critical |
+| Primary reason       | Main triggering signal   |
+| Last activity        | Latest eligible event    |
+| Investigation status | Open/Under Review/Closed |
+| Action               | Open investigation       |
+
+Filters:
+
+- Risk category.
+- Score range.
+- Investigation status.
+- Date/as-of time.
+- Minimum activity threshold.
+
+Sorting:
+
+- Highest risk score first.
+- Latest activity.
+- Oldest unreviewed case.
+
+The queue must support pagination and deterministic ordering.
+
+## **11.4 Screen 3 – Customer investigation**
+
+[Sardine Fraud & AML Platform Updates - September 2025](https://images.openai.com/static-rsc-4/Hm5jcAt5vWq__CEBcI7w4CUDToHi03VKykNxbqIQcqJeNahv-ntfeZqiAVEjSRFKtq8cRPg9YERKaisghPIX0Qk3j6-3oO9h5WT0oXzPSUpO5M59MgPOQX-qF6Dr0x8-TAxw_GEJoUuw3eRAfKsHebjeAB_-q9ARQWtC0tjhjMI?purpose=inline)
+
+This is our most important screen.
+
+Sections:
+
+**Customer summary**
+
+- Customer ID.
+- Account creation date.
+- Account status.
+- Legacy blocked indicator, clearly marked as unverified historical context.
+
+**Risk assessment**
+
+- Risk score.
+- Risk category.
+- Scoring method version.
+- As-of timestamp.
+- Reason codes.
+- Supporting feature values.
+
+**Activity timeline**
+
+- Login events.
+- Failed login events.
+- Device changes.
+- Top-ups.
+- High-value transactions.
+
+**Device information**
+
+- Known devices.
+- First and last observed.
+- Shared account relationships.
+- Device novelty.
+
+**Investigation panel**
+
+- Current case status.
+- Analyst notes.
+- Investigation outcome.
+- Decision history.
+
+## **11.5 Screen 4 – Data quality and ingestion**
+
+[Best Practices and Recommendations for Monitoring with DLT on Databricks](https://images.openai.com/static-rsc-4/w6YE2Rl7Dd_I66M4ryPGYaVDLB7HHkWtxoWd9QfFHreN6NGveyycETEFA3ZfEdNYLQ4b_L59yMy3b6zLzq4lT2O_iVc4s8Kv6PKHL6D0woh0mOxTAW8YOPBVQ7ohA4oS6wIqueX6egwUwGtawAWOof-YCi6Sma4CTR1T-scgcFA?purpose=inline)
+
+Show:
+
+- Dataset names.
+- Last ingestion run.
+- Total rows processed.
+- Accepted rows.
+- Duplicate rows skipped.
+- Quarantined rows.
+- Validation reasons.
+- Ingestion status.
+
+Include a button to trigger ingestion.
+
+The UI must display the backend's actual ingestion result.
+
+## **11.6 Screen 5 – Model comparison**
+
+Show:
+
+- Rule-based queue.
+- Isolation Forest ranking.
+- Top-20 overlap.
+- Rank correlation.
+- Customers identified by only one method.
+- Explanation of why the methods disagree.
+
+This screen demonstrates that different analytical approaches identify different types of unusual behavior.
+
+## **11.7 Screen 6 – Investigation history and audit**
+
+Show:
+
+- Customer ID.
+- Analyst.
+- Action.
+- Previous status.
+- New status.
+- Timestamp.
+- Associated risk snapshot.
+
+This makes analyst decisions traceable.
+
+## **11.8 Screen 7 – Methodology and limitations**
+
+A dedicated screen explaining:
+
+- Feature definitions.
+- Risk scoring rules.
+- Risk thresholds.
+- Anomaly detection methodology.
+- Method versions.
+- Known limitations.
+- What risk scores do and do not mean.
+
+This is a useful reviewer-facing feature because it exposes the product's actual decision logic.
+
+# **12. Security, privacy and reliability**
+
+The assessment explicitly evaluates security and privacy by design.
+
+We should implement the following.
+
+| Area              | Implementation                        |
+| ----------------- | ------------------------------------- |
+| Input validation  | Pydantic schemas                      |
+| SQL injection     | Parameterized queries/ORM             |
+| Role access       | Backend authorization checks          |
+| Secrets           | Environment variables                 |
+| Sensitive logging | No raw credentials or unnecessary PII |
+| Error responses   | Sanitized structured errors           |
+| Data integrity    | Unique constraints and transactions   |
+| Reproducibility   | Fixed random seed                     |
+| Persistence       | SQLite                                |
+| Auditability      | Append-only audit history             |
+| Time handling     | UTC timestamps                        |
+| Scoring integrity | Versioned scoring method              |
+
+### **12.1 Security rules**
+
+1. The frontend cannot change scoring weights.
+2. Analysts cannot change administrator-only ingestion settings.
+3. All investigation decisions must be associated with an authenticated or seeded user identity.
+4. Raw synthetic records may appear in authorized quarantine views, but sensitive values should not be written to logs.
+5. An unknown customer cannot be scored.
+6. A scoring request cannot use reviewed outcomes from the future.
+7. An audit record must be written for important changes.
+
+### **12.2 Failure handling**
+
+We need meaningful failures, not just try/except everywhere.
+
+Examples:
+
+- CSV missing required columns → fail the file with a clear validation report.
+- Some rows invalid → quarantine those rows and process valid rows.
+- Database transaction fails → rollback.
+- Duplicate ingestion → no duplicate counting.
+- Insufficient anomaly training data → deterministic fallback or clearly reported unavailable comparison.
+- Unknown customer → 404.
+- Feature calculation failure → no misleading risk score.
+
+# **13. Complete automated testing blueprint**
+
+Mandatory assessment requirement
+
+We will use Pytest and divide tests by module.
+
+## **13.1 Test structure**
+
+```plaintext
+tests/
+│
+├── conftest.py
+│
+├── unit/
+│   ├── test_normalization.py
+│   ├── test_validation.py
+│   ├── test_features.py
+│   ├── test_risk_scoring.py
+│   └── test_anomaly_detection.py
+│
+├── integration/
+│   ├── test_ingestion_pipeline.py
+│   ├── test_database_persistence.py
+│   ├── test_risk_api.py
+│   └── test_investigations.py
+│
+└── challenge/
+    ├── test_duplicates.py
+    ├── test_missing_identifiers.py
+    ├── test_temporal_leakage.py
+    ├── test_shared_devices.py
+    └── test_unknown_customer.py
+```
+
+## **13.2 Required challenge tests**
+
+| Test                        | Expected behavior                                   |
+| --------------------------- | --------------------------------------------------- |
+| Duplicate transaction       | Only one transaction stored                         |
+| Duplicate ingestion         | No double counting                                  |
+| Missing customer ID         | Quarantine with reason                              |
+| Mixed timestamp formats     | Valid timestamps normalized                         |
+| Invalid timestamp           | Quarantined                                         |
+| Legitimate shared device    | No automatic fraud conclusion                       |
+| Legacy blocked flag         | No automatic fraud label                            |
+| Future transaction          | Excluded from historical features                   |
+| Future reviewed outcome     | Excluded from scoring                               |
+| Unknown customer            | 404                                                 |
+| Empty feature history       | Valid empty/insufficient-history handling           |
+| Malformed CSV               | Clear ingestion failure                             |
+| Missing database connection | Graceful failure                                    |
+| Repeated scoring            | Same result for same data, as-of and method version |
+
+## **13.3 Example test for temporal leakage**
+
+```python
+def test_future_events_are_excluded():
+    features = feature_service.generate(
+        customer_id="CUST-1001",
+        as_of="2026-10-15T12:00:00Z"
+    )
+
+    assert features["failed_logins_24h"] == 2
+    assert features["topups_1h"] == 1
+```
+
+The fixture must contain future events that would otherwise change these values. The exact expected numbers must match that fixture.
+
+## **13.4 Example test for shared devices**
+
+```python
+def test_shared_device_alone_is_not_fraud():
+    customer = make_customer(
+        shared_device_accounts=3,
+        failed_logins_24h=0,
+        suspicious_transactions=0
+    )
+
+    result = risk_engine.score(customer)
+
+    assert result.score == 0
+    assert "SHARED_DEVICE_ACCOUNTS" not in result.reason_codes
+```
+
+This test captures a critical business rule.
+
+## **13.5 Test execution evidence**
+
+Commands:
+
+```bash
+pytest tests/ -v
+```
+
+And:
+
+```bash
+pytest tests/ --cov=app --cov-report=term-missing
+```
+
+We will save the actual output in:
+
+`evidence/option-a/test-results.txt`
+
+Coverage is useful, but correctness of important challenge cases matters more than chasing a high percentage.
+
+# **14. Complete project folder structure**
+
+This is the proposed implementation structure for Option A.
+
+We will preserve V-TEKI's required folder naming convention rather than use the product name as the repository folder.
+
+```plaintext
+VTEKI-ENTERPRISE-INTELLIGENCE/
+│
+└── option-a-fraud-risk/
+    │
+    ├── app/
+    │   ├── main.py
+    │   ├── config.py
+    │   │
+    │   ├── api/
+    │   │   ├── routes/
+    │   │   │   ├── health.py
+    │   │   │   ├── ingestion.py
+    │   │   │   ├── customers.py
+    │   │   │   ├── features.py
+    │   │   │   ├── risk.py
+    │   │   │   ├── investigations.py
+    │   │   │   └── analytics.py
+    │   │   └── dependencies.py
+    │   │
+    │   ├── core/
+    │   │   ├── exceptions.py
+    │   │   ├── logging.py
+    │   │   ├── security.py
+    │   │   └── constants.py
+    │   │
+    │   ├── models/
+    │   │   ├── customer.py
+    │   │   ├── device.py
+    │   │   ├── login_event.py
+    │   │   ├── transaction.py
+    │   │   ├── risk_snapshot.py
+    │   │   ├── investigation.py
+    │   │   └── audit.py
+    │   │
+    │   ├── schemas/
+    │   │   ├── ingestion.py
+    │   │   ├── customer.py
+    │   │   ├── features.py
+    │   │   ├── risk.py
+    │   │   └── investigation.py
+    │   │
+    │   ├── services/
+    │   │   ├── ingestion_service.py
+    │   │   ├── normalization_service.py
+    │   │   ├── validation_service.py
+    │   │   ├── quarantine_service.py
+    │   │   ├── feature_service.py
+    │   │   ├── risk_engine.py
+    │   │   ├── reason_registry.py
+    │   │   ├── anomaly_service.py
+    │   │   ├── investigation_service.py
+    │   │   └── audit_service.py
+    │   │
+    │   ├── repositories/
+    │   │   ├── customer_repository.py
+    │   │   ├── event_repository.py
+    │   │   ├── risk_repository.py
+    │   │   └── investigation_repository.py
+    │   │
+    │   ├── database/
+    │   │   ├── connection.py
+    │   │   ├── base.py
+    │   │   └── init_db.py
+    │   │
+    │   └── ui/
+    │       ├── dashboard.py
+    │       ├── queue.py
+    │       ├── customer_detail.py
+    │       ├── data_quality.py
+    │       ├── model_comparison.py
+    │       ├── investigation_history.py
+    │       └── methodology.py
+    │
+    ├── data/
+    │   ├── raw/
+    │   ├── processed/
+    │   └── quarantine/
+    │
+    ├── scripts/
+    │   ├── generate_data.py
+    │   ├── seed_demo_users.py
+    │   └── run_ingestion.py
+    │
+    ├── tests/
+    │   ├── unit/
+    │   ├── integration/
+    │   └── challenge/
+    │
+    ├── docs/
+    │   ├── architecture.md
+    │   ├── feature_dictionary.md
+    │   ├── scoring_methodology.md
+    │   ├── security.md
+    │   └── limitations.md
+    │
+    ├── evidence/
+    │   ├── test-results.txt
+    │   ├── ingestion-results.json
+    │   ├── risk-queue.json
+    │   ├── model-comparison.json
+    │   └── failure-cases.md
+    │
+    ├── requirements.txt
+    ├── .env.example
+    ├── .gitignore
+    └── README.md
+```
+
+This is the target structure, not a requirement to create every file before the core implementation works.
+
+## **14.1 Dependency specification**
+
+Proposed `requirements.txt`:
+
+```plaintext
+fastapi
+uvicorn[standard]
+streamlit
+pandas
+numpy
+pydantic
+sqlalchemy
+scikit-learn
+plotly
+pytest
+httpx
+pytest-cov
+python-dateutil
+```
+
+We should pin the versions that actually work in the final environment before submission.
+
+## **14.2 Environment configuration**
+
+`.env.example`
+
+```env
+APP_NAME=RiskRadar
+APP_ENV=development
+DATABASE_URL=sqlite:///./data/riskradar.db
+API_HOST=127.0.0.1
+API_PORT=8000
+RANDOM_SEED=42
+RISK_METHOD_VERSION=risk-rules-v1.0
+```
+
+Do not commit actual secrets.
+
+For the assessment, no external API key is needed.
+
+# **15. Application execution and developer experience**
+
+The reviewer must be able to run RiskRadar without complicated setup.
+
+## **15.1 Startup sequence**
+
+From the Option A directory:
+
+```bash
+python -m venv .venv
+```
+
+Windows CMD:
+
+```cmd
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Generate synthetic data:
+
+```bash
+python scripts/generate_data.py --seed 42
+```
+
+Initialize the database:
+
+```bash
+python -m app.database.init_db
+```
+
+Run ingestion:
+
+```bash
+python scripts/run_ingestion.py
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+Start the frontend in a second terminal:
+
+```bash
+streamlit run app/ui/dashboard.py
+```
+
+The reviewer can access:
+
+- Dashboard: `http://localhost:8501`
+- API: `http://localhost:8000`
+- Swagger: `http://localhost:8000/docs`
+
+The final README should include these commands and a clean-machine setup procedure.
+
+## **15.2 Startup and readiness checks**
+
+We should also provide:
+
+- Database initialization checks.
+- Missing-data checks.
+- API health endpoint.
+- Frontend API connectivity checks.
+- Clear error if ingestion hasn't run yet.
+
+The dashboard must never silently display fabricated statistics when the backend is unavailable.
+
+# **16. Execution evidence and reviewer demonstration**
+
+I want the reviewer to experience RiskRadar in a specific order.
+
+## **16.1 Five-minute demonstration script**
+
+| Time      | Demonstration                                             |
+| --------- | --------------------------------------------------------- |
+| 0:00–0:40 | Open overview dashboard and explain the business problem  |
+| 0:40–1:20 | Run ingestion and demonstrate quarantine                  |
+| 1:20–2:10 | Open prioritized customer queue                           |
+| 2:10–3:00 | Investigate one suspicious customer and explain the score |
+| 3:00–3:40 | Compare rule-based and anomaly rankings                   |
+| 3:40–4:20 | Demonstrate a legitimate shared-device case               |
+| 4:20–5:00 | Show tests, temporal leakage protection and limitations   |
+
+This is a proposed demonstration sequence, not a substitute for actual execution evidence.
+
+## **16.2 Evidence files**
+
+Our final evidence directory should contain:
+
+| File                     | What it proves                          |
+| ------------------------ | --------------------------------------- |
+| `test-results.txt`       | Actual passing and failing test results |
+| `ingestion-results.json` | Data ingestion and quarantine           |
+| `risk-queue.json`        | Ranked customer queue                   |
+| `risk-explanation.json`  | Explainable scoring                     |
+| `model-comparison.json`  | Alternative ranking                     |
+| `persistence-check.txt`  | Data survives application restart       |
+| `failure-cases.md`       | Negative-case behavior                  |
+| `screenshots/`           | Actual UI appearance                    |
+
+Screenshots alone are insufficient according to the assessment.
+
+## **16.3 Sample execution evidence**
+
+We should produce an actual execution report like:
+
+```plaintext
+RISKRADAR EXECUTION REPORT
+
+Synthetic dataset:
+  Customers generated: [actual]
+  Devices generated: [actual]
+  Login events generated: [actual]
+  Transactions generated: [actual]
+
+Ingestion:
+  Valid records: [actual]
+  Duplicate records skipped: [actual]
+  Quarantined records: [actual]
+
+Risk assessment:
+  Customers assessed: [actual]
+  High priority: [actual]
+  Critical priority: [actual]
+
+Alternative method:
+  Isolation Forest: [available/unavailable]
+  Queue overlap: [actual]
+
+Tests:
+  Passed: [actual]
+  Failed: [actual]
+```
+
+We will never fill these placeholders with invented success statistics.
+
+# **17. RiskRadar's evaluation and quality strategy**
+
+A strong submission needs more than a working application. We need to know what success means.
+
+## **17.1 Acceptance criteria**
+
+These are our internal completion gates.
+
+| ID    | Acceptance criterion                                      | Priority           |
+| ----- | --------------------------------------------------------- | ------------------ |
+| RR-01 | Four synthetic source datasets generated                  | Must               |
+| RR-02 | Required imperfections included                           | Must               |
+| RR-03 | Invalid records quarantined with reasons                  | Must               |
+| RR-04 | Persistent storage implemented                            | Must               |
+| RR-05 | Repeated ingestion does not double count                  | Must               |
+| RR-06 | At least five documented point-in-time features           | Must               |
+| RR-07 | Future events excluded from features                      | Must               |
+| RR-08 | Deterministic 0–100 risk score                            | Must               |
+| RR-09 | Reason codes and method version                           | Must               |
+| RR-10 | Alternative anomaly/ranking method                        | Must               |
+| RR-11 | Ranked review queue API                                   | Must               |
+| RR-12 | Customer evidence/detail API                              | Must               |
+| RR-13 | Basic investigation interface                             | Must               |
+| RR-14 | Duplicate, missing-ID, leakage and unknown-customer tests | Must               |
+| RR-15 | Actual execution evidence                                 | Must               |
+| RR-16 | Honest label limitations                                  | Must               |
+| RR-17 | Analyst investigation history                             | Strong enhancement |
+| RR-18 | Comparison dashboard                                      | Strong enhancement |
+| RR-19 | Methodology page                                          | Strong enhancement |
+
+## **17.2 Definition of done**
+
+RiskRadar is complete when:
+
+- A reviewer can generate synthetic data.
+- A reviewer can ingest the data.
+- The database persists cleaned records.
+- Invalid records have traceable quarantine reasons.
+- The reviewer can request historical risk scores.
+- Future events cannot influence historical results.
+- Each risk score has understandable reasons.
+- The alternative ranking method can be compared with the baseline.
+- The investigation queue works.
+- A customer can be investigated and a decision recorded.
+- Automated tests cover the mandatory challenge cases.
+- The application can be reproduced from the README.
+
+# **18. Actual implementation schedule – 4.5 hours**
+
+This is where we need to be disciplined.
+
+The blueprint describes the complete product design. However, V-TEKI expects approximately 4–5 hours per option. We cannot spend 10 hours implementing optional features.
+
+I recommend this implementation schedule:
+
+# **Option A – 4 hours 30 minutes**
+
+Target focused development time
+
+**Project foundation**
+
+0:00–0:35
+
+Folder structure, dependencies, database and synthetic data generator
+
+**Ingestion pipeline**
+
+0:35–1:20
+
+Normalization, validation, quarantine, duplicate handling and persistence
+
+**Feature engineering and scoring**
+
+1:20–2:10
+
+Five or more point-in-time features, deterministic scoring and reason codes
+
+**Alternative ranking**
+
+2:10–2:45
+
+Isolation Forest and baseline comparison
+
+**API and investigation interface**
+
+2:45–3:35
+
+Ranked queue, customer evidence and basic analyst workflow
+
+**Automated testing**
+
+3:35–4:15
+
+Duplicates, missing IDs, temporal leakage and unknown customer
+
+**Execution evidence**
+
+4:15–4:30
+
+Actual outputs, limitations and README
+
+**Total planned time**
+
+# **4h 30m**
+
+If something runs over time, reduce UI polish and optional analytics before sacrificing ingestion, point-in-time correctness, explainability or mandatory tests.
+
+# **19. Priority classification**
+
+To prevent scope creep, we'll use three implementation levels.
+
+| Level                | Features                                                   |
+| -------------------- | ---------------------------------------------------------- |
+| P0 – Mandatory       | All assessment minimum requirements                        |
+| P1 – Differentiation | Strong evidence, investigation history, clear methodology  |
+| P2 – Optional        | Advanced charts, elaborate animations, extensive analytics |
+
+**Our rule: No P1 or P2 work until all P0 requirements are working.**
+
+In particular, we will not build an elaborate model comparison interface while temporal leakage tests are still failing.
+
+# **20. Final product acceptance walkthrough**
+
+Before declaring RiskRadar finished, we should be able to perform this entire scenario:
+
+## **End-to-end business scenario**
+
+Target demonstration
+
+1. **Generate data**
+
+   Generate 300 synthetic customers and their associated device, login and transaction records.
+2. **Ingest data**
+
+   Import the datasets, normalize timestamps, skip duplicates and quarantine invalid records.
+3. **Assess risk**
+
+   Generate point-in-time features and calculate a deterministic score for every eligible customer.
+4. **Compare methods**
+
+   Compare the rule-based ranking against Isolation Forest.
+5. **Investigate**
+
+   Select a customer, inspect supporting activity and understand the reason behind the score.
+6. **Record decision**
+
+   Record the analyst's outcome with an audit trail.
+7. **Verify reliability**
+
+   Re-run ingestion, test an unknown customer and demonstrate that future events cannot affect an earlier score.
+
+# **21. My final recommendation**
+
+I want RiskRadar to have three particularly strong characteristics:
+
+1. **Temporal correctness:** No future information contaminates a historical assessment.
+2. **Explainability:** Every risk score can be traced to actual synthetic events and documented rules.
+3. **Responsible decision-making:** Unusual behavior is not automatically treated as fraud.
+
+These three principles should be visible in the code, API responses, interface, tests and documentation.
+
+That consistency is more valuable than adding another ten dashboard features.
+
+## **22. Product 1 – Blueprint completion checklist**
+
+**RiskRadar implementation tracker**
+
+0/12 complete
+
+Synthetic data generator and four required datasets
+
+Data validation, normalization and quarantine
+
+Idempotent ingestion and persistent database
+
+Eight or more point-in-time features
+
+Deterministic risk scoring and reason registry
+
+Isolation Forest comparison
+
+FastAPI endpoints
+
+Streamlit investigation dashboard
+
+Customer evidence and activity timeline
+
+Investigation decisions and audit trail
+
+Mandatory challenge tests
+
+Execution evidence and README
+
+Reset tracker
+
+*This tracker records implementation progress, not proof of completion. Actual code and test results must verify every item.*
+
+**Next step:** We should now move from blueprint to implementation. I recommend starting with the complete RiskRadar foundation: project setup, dependency configuration, database models, synthetic dataset generator and ingestion pipeline. We'll build it in your Windows environment, verify each module, and only then move to the scoring engine.
+
+The important thing is that we build something you can confidently open, run, explain and defend in front of V-TEKI's technical team.
