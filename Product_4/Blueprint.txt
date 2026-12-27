@@ -1,0 +1,1025 @@
+# **Product 4 — Option D: Data Governance & Privacy Intelligence**
+
+# **DataSentinel**
+
+Option D
+
+**Product concept:** An enterprise data discovery and privacy intelligence application that scans registered data sources, identifies potentially sensitive columns, evaluates basic privacy policies, and gives a human reviewer the ability to confirm findings or request remediation.
+
+The strongest way to build this is not as a generic PII detector. Build it as a **privacy discovery and review system that knows when it is uncertain**.
+
+The V-TEKI assessment specifically expects source registration, metadata discovery, profiling, PII classification with confidence or uncertainty, sensitivity classification, policy evaluation, persistent findings without raw sensitive samples, human review and remediation, an audit trail, and automated tests.&#x20;
+
+V-TEKI_AI_Solution_Engineer_Assessment_2027_Candidate_v2.0.pdf
+
+
+
+## **1. What exactly are we building?**
+
+[BigID for Data Governance](https://images.openai.com/static-rsc-4/pj7HHBv090orRcrNBBjA0V-iF2k2vsKTaOfbRW2BUf2icwmkdNvLOn9LFcHfOkp8THOtoVDnJPYNr8Ui6oCEgA3Y02SZWgiICUNWUgUQekggMacNSuZEVTCQE5CuFdu1EzPs_hxhtFCx3qattRyGXsIjZQ9-oS8VCRJpgVpdb9s?purpose=inline)
+
+[AI-driven Data Discovery & PII Identification | Data Discovery & Audit | Privacy Labs](https://images.openai.com/static-rsc-4/mAfFGse7zo2sn_0_sKu-AVJQwyLWUGe1ekYWKFIGxoI3DxEki6qIvBlbxdEVvpkgcWibsFnO9c2-TjY_yRS4ZDYxNxk4wZIuCWu4yqugIB6OG0w-AH_CuRjvNEkdPsLYxVHH_nX2t7L2br6gBrJEBQ7_bQjsNso_pTIxOS7VNPU?purpose=inline)
+
+[Unified AI Data Security Platform for the Cloud Era | Cyera](https://images.openai.com/static-rsc-4/8H5eWK6LjJGm1GUulncOanrMWynZ2KlJtY5h87Rj6hOZDlT9tlh3QCyyQxv_mjYIspPnLSggAKQPfTMmQSuaRVv1aTyplg7PGJv1b8v2Zq9aXE2hzU1gHvlR7dvdIme0vbHw8eeR5oSXgjOn05Lf5dIuOjIvMCQZ9KzZanbPqQ8?purpose=inline)
+
+[Introducing PII data identification and handling using AWS Glue DataBrew | AWS Big Data Blog](https://images.openai.com/static-rsc-4/hF1K11IjLAmVFd1vbo8iemG9XaJs0WYUG_GH0_4gW4DzkjsUTPet_WndFYfKZnSAC552ZVhkD175mAOVRvrcWsdy6GO_gk0BVE8o8Kne_9si_n1XZexn006tZACsnF0164H1A8ZGJg6DxhOhKJE8uapM0U4HVtrLO-JCWj9Bv-Y?purpose=inline)
+
+20
+
+Imagine a fictional company with four different data sources:
+
+- Customer CRM
+- HR employee records
+- E-commerce orders
+- Application logs
+
+The company doesn't know which columns contain personal or sensitive information.
+
+For example:
+
+| Source | Column        | Actual content                     | Expected classification |
+| ------ | ------------- | ---------------------------------- | ----------------------- |
+| CRM    | customer_name | Customer names                     | Direct identifier       |
+| CRM    | email_address | Email addresses                    | Personal data           |
+| HR     | national_id   | Synthetic national ID values       | Sensitive identifier    |
+| Orders | order_number  | 16-digit order numbers             | Not national ID         |
+| Logs   | event_details | Sometimes contains email addresses | Ambiguous               |
+| CRM    | field_01      | Unknown content                    | Needs investigation     |
+
+DataSentinel should discover these patterns and generate reviewable findings.
+
+**The important distinction:** A column name or matching pattern is evidence, not proof. The system must not claim that a dataset is compliant simply because it scanned it.
+
+## **2. Recommended technology stack**
+
+Keep the stack consistent with your other products.
+
+| Layer           | Technology                  | Purpose                          |
+| --------------- | --------------------------- | -------------------------------- |
+| Language        | Python 3.11+                | Processing and classification    |
+| Backend         | FastAPI                     | Source and finding APIs          |
+| Database        | SQLite + SQLAlchemy         | Persistent registry and findings |
+| Validation      | Pydantic                    | Structured outputs               |
+| Data processing | pandas                      | CSV profiling                    |
+| Classification  | Regex + deterministic rules | PII detection                    |
+| Frontend        | Streamlit                   | Governance dashboard             |
+| Testing         | Pytest + HTTPX              | Unit and integration tests       |
+
+**My recommendation:** Do not use an LLM for PII detection in this product. Deterministic detection is easier to validate, cheaper, reproducible, and sufficient for the required vertical slice.
+
+## **3. System architecture**
+
+[Global Implementation of PII Identification, Remediation and Data Governance](https://images.openai.com/static-rsc-4/ND8Gxa6mUy11mI4zswR4xHrKdebf64l3NzAK6FFGgD8lwSvUWyn4-kj77GOjMrq0kga2FfaL5dpRGVbzh2v1X7uBMaI7zmIuu_8pOZanG_Q2pTl7yUYlu2_3rnYGUGB6C6in55seLzkya_QyJhQtA8hLZPIpd-7Wxc3I7DUcR0s?purpose=inline)
+
+[chainsys.com](https://www.chainsys.com/case-study/global-implementation-of-pii-identification-remediation-and-data-governance?utm_source=chatgpt.com)
+
+The system should follow this pipeline:
+
+1. Register a data source.
+2. Read its metadata and schema.
+3. Load synthetic CSV data.
+4. Profile columns.
+5. Detect potential PII using column names, data patterns and sample-level analysis in memory.
+6. Assign a classification and confidence.
+7. Assign sensitivity levels.
+8. Evaluate the configured privacy policies.
+9. Persist findings without raw sensitive values.
+10. Present findings to a human reviewer.
+11. Record confirmation, false-positive or remediation decisions.
+12. Maintain an audit history.
+
+### **Important security design**
+
+Raw sample values may be inspected in memory to classify a column, but they must not be persisted in findings, audit events, logs or API responses.
+
+For example, store:
+
+```json
+{
+  "column_name": "email_address",
+  "detected_type": "EMAIL",
+  "confidence": 0.99,
+  "sample_count": 100,
+  "match_count": 96
+}
+```
+
+Do not store:
+
+```json
+{
+  "column_name": "email_address",
+  "sample_value": "someone@example.com"
+}
+```
+
+The example confidence is illustrative, not a measured accuracy claim.
+
+## **4. Synthetic data you must create**
+
+The assessment requires three or four synthetic data sources, a registry with some missing metadata, ambiguous columns, false-positive patterns and uninformative column names.&#x20;
+
+V-TEKI_AI_Solution_Engineer_Assessment_2027_Candidate_v2.0.pdf
+
+
+
+I recommend creating four CSV datasets with approximately 50–100 rows each.
+
+### **A. Customer CRM —&#x20;**`customers.csv`
+
+| Column        | Example            | Expected result      |
+| ------------- | ------------------ | -------------------- |
+| customer_id   | CUST-1001          | Internal identifier  |
+| customer_name | Alex Morgan        | Personal data        |
+| email_address | alex\@example.test | Email                |
+| phone_number  | +62 812 3456 7890  | Phone                |
+| city          | Jakarta            | Location information |
+| field_01      | Mixed values       | Unknown / review     |
+
+### **B. HR records —&#x20;**`employees.csv`
+
+| Column        | Example                  | Expected result       |
+| ------------- | ------------------------ | --------------------- |
+| employee_id   | EMP-001                  | Internal identifier   |
+| employee_name | Jordan Lee               | Personal data         |
+| work_email    | jordan\@example.test     | Email                 |
+| national_id   | Synthetic NIK-like value | Potential national ID |
+| salary        | 12000000                 | Confidential          |
+| department    | Engineering              | Internal              |
+
+Use clearly fictional national-ID-like values. Never use real personal identifiers.
+
+### **C. Orders —&#x20;**`orders.csv`
+
+| Column            | Example           | Expected result     |
+| ----------------- | ----------------- | ------------------- |
+| order_number      | 1234567890123456  | Not national ID     |
+| customer_id       | CUST-1001         | Internal identifier |
+| total_amount      | 450000            | Financial data      |
+| shipping_address  | Synthetic address | Personal data       |
+| payment_reference | PAY-2026-001      | Internal reference  |
+
+This source is particularly important: a 16-digit order number must not automatically be classified as a national ID.
+
+### **D. Application logs —&#x20;**`application_logs.csv`
+
+| Column        | Example        | Expected result  |
+| ------------- | -------------- | ---------------- |
+| log_id        | LOG-001        | Internal         |
+| event_type    | LOGIN          | Internal         |
+| event_details | User logged in | Internal         |
+| metadata      | Mixed JSON     | Ambiguous        |
+| field_02      | Mixed values   | Unknown / review |
+
+Some `event_details` records should contain synthetic email addresses, while others should not.
+
+This tests whether your system can detect sensitive information in free-text columns without automatically classifying every text column as personal data.
+
+### **E. Source registry metadata**
+
+Create `sources.json` with fields like:
+
+```json
+{
+  "source_id": "SRC-001",
+  "source_name": "Customer CRM",
+  "source_type": "CSV",
+  "file_path": "data/customers.csv",
+  "owner": "Customer Operations",
+  "description": "Customer profile information",
+  "access_level": "all_staff",
+  "business_purpose": "Customer relationship management"
+}
+```
+
+Some sources should intentionally have:
+
+- No owner.
+- No description.
+- Unknown business purpose.
+- Missing access-level metadata.
+
+These missing fields should create governance findings rather than silently receiving invented metadata.
+
+## **5. Core engineering modules**
+
+### **Module 1 — Data source registration**
+
+Create an API:
+
+```http
+POST /api/sources
+```
+
+Example:
+
+```json
+{
+  "source_name": "Customer CRM",
+  "source_type": "CSV",
+  "file_path": "data/customers.csv",
+  "owner": "Customer Operations",
+  "description": "Customer information",
+  "access_level": "all_staff"
+}
+```
+
+The backend should:
+
+- Validate the source type.
+- Validate that the registered file is inside an approved data directory.
+- Check that the file exists.
+- Generate a source ID.
+- Store metadata.
+- Record a source registration event.
+
+Do not allow arbitrary file paths to be passed through and read without validation. Restrict file access to the configured synthetic data directory.
+
+### **Module 2 — Metadata discovery and data profiling**
+
+This module inspects the registered source.
+
+For every column, calculate:
+
+- Data type.
+- Total row count.
+- Null count.
+- Null percentage.
+- Distinct value count.
+- Duplicate percentage.
+- Basic format distribution.
+- Example pattern statistics.
+
+Example output:
+
+```json
+{
+  "source_id": "SRC-001",
+  "column_name": "email_address",
+  "data_type": "object",
+  "total_rows": 100,
+  "null_count": 4,
+  "null_percentage": 4.0,
+  "distinct_count": 96,
+  "duplicate_percentage": 0.0
+}
+```
+
+Do not return actual sensitive sample values.
+
+An important detail: calculate statistics in memory and persist only the safe metadata.
+
+### **Module 3 — PII classification engine**
+
+This is the core intelligence of DataSentinel.
+
+Build a classification engine using three signals:
+
+1. Column name.
+2. Value-pattern matches.
+3. Distribution and context.
+
+Recommended detection categories:
+
+| PII type       | Detection approach                        |
+| -------------- | ----------------------------------------- |
+| Email          | Email pattern                             |
+| Phone          | Phone pattern with country-format checks  |
+| Person name    | Column-name heuristic and optional review |
+| National ID    | Format plus contextual evidence           |
+| Address        | Column-name heuristic and optional review |
+| Financial data | Column name and data type                 |
+| Free-text PII  | Pattern scanning within text              |
+| Unknown        | Insufficient evidence                     |
+
+A useful design is to separate detection from classification:
+
+```python
+def classify_column(column_name, values):
+    ...
+    return {
+        "detected_type": "EMAIL",
+        "confidence": 0.98,
+        "evidence": {
+            "column_name_match": True,
+            "pattern_match_ratio": 0.96,
+            "sample_size": 100
+        },
+        "requires_review": False
+    }
+```
+
+The function should never return raw values.
+
+**Do not claim a confidence score is statistically calibrated.** It is a rule-based confidence indicator unless you actually calibrate and evaluate it.
+
+### **Module 4 — False-positive handling**
+
+This is one of the most important parts of the assessment.
+
+Consider:
+
+```plaintext
+order_number = 1234567890123456
+```
+
+A naive detector may classify every 16-digit number as a national ID.
+
+Your engine should use contextual signals:
+
+- Column name includes `order` or `transaction`.
+- Source is an orders dataset.
+- Values follow a consistent order-number pattern.
+- No supporting national-ID evidence exists.
+
+Expected output:
+
+```json
+{
+  "column_name": "order_number",
+  "detected_type": "INTERNAL_IDENTIFIER",
+  "confidence": 0.94,
+  "requires_review": false
+}
+```
+
+This is illustrative. The actual rule and threshold should be documented and tested.
+
+For `national_id`, the classification should use stronger evidence, such as the column name and a valid synthetic format.
+
+For ambiguous free-text columns, report potential PII and request human review instead of claiming certainty.
+
+### **Module 5 — Sensitivity classification**
+
+PII type and sensitivity are related, but they are not the same thing.
+
+Create four levels:
+
+| Level        | Meaning                                     | Example                 |
+| ------------ | ------------------------------------------- | ----------------------- |
+| Public       | Approved for public access                  | Public product category |
+| Internal     | Business-use information                    | Department              |
+| Confidential | Restricted business or personal information | Salary                  |
+| Restricted   | Highly sensitive personal identifiers       | National ID             |
+
+Each finding should include:
+
+- PII type.
+- Sensitivity level.
+- Confidence.
+- Reason.
+- Review status.
+- Source and column reference.
+
+Do not classify every personal-data field as `restricted`. Your rules should explain why a particular level was assigned.
+
+### **Module 6 — Policy evaluation engine**
+
+This is where DataSentinel starts behaving like a governance tool instead of just a scanner.
+
+Create a small policy configuration.
+
+Example:
+
+```yaml
+policies:
+  - id: POL-001
+    name: Restricted data access control
+    condition:
+      sensitivity: restricted
+      source_access_level: all_staff
+    severity: high
+    recommendation: Restrict access and assign an owner.
+
+  - id: POL-002
+    name: Missing data owner
+    condition:
+      owner_missing: true
+    severity: medium
+    recommendation: Assign a responsible data owner.
+
+  - id: POL-003
+    name: Missing source description
+    condition:
+      description_missing: true
+    severity: low
+    recommendation: Document the source purpose.
+```
+
+Example result:
+
+```json
+{
+  "policy_id": "POL-001",
+  "source_id": "SRC-002",
+  "column_name": "national_id",
+  "severity": "high",
+  "finding": "Restricted data is present in a source accessible to all staff.",
+  "recommendation": "Restrict access and assign an owner.",
+  "status": "OPEN"
+}
+```
+
+This is a policy warning based on the synthetic configuration, not a legal compliance determination.
+
+### **Module 7 — Human review and remediation**
+
+Create a review workflow.
+
+A reviewer should be able to:
+
+- Confirm a classification.
+- Mark a finding as a false positive.
+- Assign a remediation action.
+- Add a comment.
+- Change the review status.
+
+Example review states:
+
+```plaintext
+OPEN
+  |
+  +---- CONFIRMED
+  |
+  +---- FALSE_POSITIVE
+  |
+  +---- REMEDIATION_ASSIGNED
+             |
+             +---- RESOLVED
+```
+
+Example API:
+
+```http
+POST /api/findings/{finding_id}/review
+```
+
+Example input:
+
+```json
+{
+  "decision": "confirmed",
+  "comment": "Column contains synthetic national identifier values."
+}
+```
+
+For remediation, allow actions such as:
+
+- Assign a data owner.
+- Recommend access restriction.
+- Request metadata completion.
+- Request manual review of ambiguous content.
+
+Do not implement automatic deletion or modification of source datasets. That is explicitly outside the expected scope.
+
+### **Module 8 — Audit trail**
+
+Every important review action should be recorded.
+
+Example:
+
+```json
+{
+  "event_id": "AUD-001",
+  "finding_id": "FND-001",
+  "actor": "analyst_001",
+  "action": "MARKED_FALSE_POSITIVE",
+  "previous_status": "OPEN",
+  "new_status": "FALSE_POSITIVE",
+  "timestamp": "2026-12-27T09:00:00Z"
+}
+```
+
+Record:
+
+- Source registration.
+- Profiling started and completed.
+- Classification created.
+- Policy triggered.
+- Finding confirmed.
+- Finding marked false positive.
+- Remediation assigned.
+- Remediation completed.
+
+Never put the underlying sensitive values in the audit trail.
+
+## **6. Database design**
+
+Use SQLite and SQLAlchemy.
+
+Recommended tables:
+
+| Table                 | Purpose                               |
+| --------------------- | ------------------------------------- |
+| `data_sources`        | Registered source metadata            |
+| `source_columns`      | Discovered column metadata            |
+| `column_profiles`     | Profiling statistics                  |
+| `classifications`     | PII type, sensitivity and confidence  |
+| `policy_rules`        | Configured governance policies        |
+| `policy_findings`     | Policy violations and recommendations |
+| `reviews`             | Human review decisions                |
+| `remediation_actions` | Assigned remediation work             |
+| `audit_logs`          | Review and system event history       |
+| `scan_runs`           | Scan execution status and summary     |
+
+Suggested relationships:
+
+```plaintext
+data_sources
+    |
+    +---- source_columns
+              |
+              +---- column_profiles
+              |
+              +---- classifications
+                        |
+                        +---- policy_findings
+                                  |
+                                  +---- reviews
+                                  |
+                                  +---- remediation_actions
+
+scan_runs
+audit_logs
+```
+
+Use foreign keys and unique constraints to avoid creating duplicate findings every time the same source is scanned.
+
+### **Important persistence decision**
+
+Store a source fingerprint or file hash and a scan version. This helps you identify whether a source has changed since its previous scan.
+
+Do not store raw sensitive values or entire sensitive rows as evidence.
+
+## **7. Backend API design**
+
+Recommended endpoints:
+
+| Method | Endpoint                       | Purpose                        |
+| ------ | ------------------------------ | ------------------------------ |
+| GET    | `/health`                      | Health check                   |
+| POST   | `/api/sources`                 | Register a source              |
+| GET    | `/api/sources`                 | List sources                   |
+| GET    | `/api/sources/{id}`            | Source details                 |
+| POST   | `/api/sources/{id}/scan`       | Profile and classify source    |
+| GET    | `/api/sources/{id}/profile`    | View profiling results         |
+| GET    | `/api/sources/{id}/findings`   | View findings                  |
+| GET    | `/api/findings`                | List all findings              |
+| GET    | `/api/findings/{id}`           | Finding details                |
+| POST   | `/api/findings/{id}/review`    | Confirm or mark false positive |
+| POST   | `/api/findings/{id}/remediate` | Assign remediation             |
+| GET    | `/api/audit-logs`              | Audit history                  |
+| GET    | `/api/analytics/overview`      | Governance metrics             |
+
+For every endpoint, validate IDs and allowed status transitions. Do not trust client-supplied classifications or review history.
+
+## **8. Frontend — Data Governance Dashboard**
+
+[BigID for Data Governance](https://images.openai.com/static-rsc-4/pj7HHBv090orRcrNBBjA0V-iF2k2vsKTaOfbRW2BUf2icwmkdNvLOn9LFcHfOkp8THOtoVDnJPYNr8Ui6oCEgA3Y02SZWgiICUNWUgUQekggMacNSuZEVTCQE5CuFdu1EzPs_hxhtFCx3qattRyGXsIjZQ9-oS8VCRJpgVpdb9s?purpose=inline)
+
+[AI-driven Data Discovery & PII Identification | Data Discovery & Audit | Privacy Labs](https://images.openai.com/static-rsc-4/mAfFGse7zo2sn_0_sKu-AVJQwyLWUGe1ekYWKFIGxoI3DxEki6qIvBlbxdEVvpkgcWibsFnO9c2-TjY_yRS4ZDYxNxk4wZIuCWu4yqugIB6OG0w-AH_CuRjvNEkdPsLYxVHH_nX2t7L2br6gBrJEBQ7_bQjsNso_pTIxOS7VNPU?purpose=inline)
+
+[PII scanning and data mapping - Dxtra Documentation](https://images.openai.com/static-rsc-4/tCGXNZyU_jZGKOL_V6BYLhRT8OvDFUEEJgF5kFA60c9k4ozuzZ7Dt7AKs05z2YvF4uJq5sDGKtTHv1av3a1-97o5jh1hBXKsb23hO5LVFTeW_hfMe_uIrhBd3TZt8Z0u9-mmdzFgM0w1LoxnXpDjygBqkJdRKIJWTtVR_plK1SY?purpose=inline)
+
+[38 Data profiling tools - DBMS Tools](https://images.openai.com/static-rsc-4/KF2oZZXaLKHEck4f8c3QseMWNm2y7GEPvQjJXdj1OU9zrTb2FQ2ejLr0OUdZUSHcE_I1hFvg4vIu3xssZoI4shPQBzVb-y46spgFuBcvf4DTfjcMhREpC8Emy_i_o_PtzNtcTn0SRve_F_gg_pWe2tQU7Y_Mum8tQUUVuy0mX8U?purpose=inline)
+
+19
+
+Build five screens using Streamlit.
+
+### **Screen 1 — Governance overview**
+
+Show:
+
+- Total registered sources.
+- Sources scanned.
+- Columns profiled.
+- Potential PII findings.
+- High-severity policy findings.
+- Findings awaiting review.
+- False positives.
+- Remediation actions outstanding.
+
+### **Screen 2 — Data source registry**
+
+A table showing:
+
+| Source           | Owner        | Access    | Scan status |
+| ---------------- | ------------ | --------- | ----------- |
+| Customer CRM     | Customer Ops | All staff | Scanned     |
+| HR Records       | Missing      | All staff | Scanned     |
+| Orders           | Commerce     | Internal  | Scanned     |
+| Application Logs | Missing      | Internal  | Pending     |
+
+Allow the reviewer to open a source and inspect its metadata.
+
+### **Screen 3 — Discovery and profiling**
+
+Show each column with:
+
+- Column name.
+- Data type.
+- Row count.
+- Null percentage.
+- Distinct count.
+- Detected PII type.
+- Confidence.
+- Sensitivity.
+
+Example:
+
+| Column        | Detection                   | Confidence | Sensitivity  |
+| ------------- | --------------------------- | ---------- | ------------ |
+| email_address | Email                       | 99%\*      | Confidential |
+| national_id   | Potential national ID       | 96%\*      | Restricted   |
+| order_number  | Internal identifier         | 94%\*      | Internal     |
+| event_details | Possible email in free text | 65%\*      | Review       |
+
+\*Illustrative values only, not measured evaluation results.
+
+### **Screen 4 — Policy findings and review centre**
+
+This should be the most important screen.
+
+Display:
+
+- Finding description.
+- Source and column.
+- Evidence summary without sensitive samples.
+- Policy triggered.
+- Severity.
+- Suggested remediation.
+- Review status.
+
+Buttons should support:
+
+- Confirm.
+- False positive.
+- Assign remediation.
+
+### **Screen 5 — Audit and remediation**
+
+Show:
+
+- Reviewer.
+- Decision.
+- Timestamp.
+- Previous status.
+- New status.
+- Remediation owner.
+- Remediation state.
+
+This gives reviewers a way to verify that the system records actual decisions rather than merely changing a UI label.
+
+## **9. Mandatory challenge cases**
+
+These are explicitly required by the assessment. Make them central to your test suite.
+
+| Challenge                    | Expected behavior                                           |
+| ---------------------------- | ----------------------------------------------------------- |
+| Ambiguous free-text column   | Detect possible PII and request review                      |
+| 16-digit order number        | Do not automatically classify as national ID                |
+| Missing source metadata      | Generate metadata-quality finding                           |
+| Uninformative column name    | Use content profiling; mark uncertainty if evidence is weak |
+| Sensitive values in findings | Never persist or return raw samples                         |
+| Sensitive values in logs     | Redact or omit them                                         |
+| False-positive review        | Persist reviewer decision                                   |
+| Repeated scan                | Avoid duplicate active findings                             |
+
+### **A particularly important example**
+
+Consider the following two columns:
+
+```plaintext
+national_id = 1234567890123456
+order_number = 1234567890123456
+```
+
+The values have the same shape. But their meanings are different.
+
+A naive regex detector will classify both as the same sensitive identifier.
+
+DataSentinel should combine column name, source context and pattern evidence. If it cannot distinguish them confidently, it should request review rather than assert a classification.
+
+That is a good example to demonstrate during your technical defense.
+
+## **10. Testing strategy**
+
+Use Pytest and HTTPX.
+
+Aim for around 18–20 focused tests. This is a suggested engineering target, not a prescribed assessment count.
+
+| Test                               | Expected result                |
+| ---------------------------------- | ------------------------------ |
+| Register valid CSV source          | Accepted                       |
+| Register missing file              | Validation error               |
+| Register unsupported file type     | Rejected                       |
+| Discover source metadata           | Columns identified             |
+| Profile missing values             | Correct statistics             |
+| Detect email column                | Classified as email            |
+| Detect synthetic phone values      | Potential phone classification |
+| Detect national ID column          | Potential national ID          |
+| 16-digit order number              | Not classified as national ID  |
+| Ambiguous free text                | Review required                |
+| Uninformative column               | Uncertain classification       |
+| Missing owner                      | Metadata finding generated     |
+| Missing description                | Metadata finding generated     |
+| Restricted data + all-staff access | Policy finding generated       |
+| Sensitive sample value             | Not stored in findings         |
+| Sensitive sample value             | Not written to logs            |
+| Confirm finding                    | Decision persisted             |
+| False-positive decision            | Decision persisted             |
+| Repeated scan                      | No duplicate active findings   |
+| Audit history                      | Reviewer action recorded       |
+
+Add a dedicated test that serializes findings, API responses and audit events and checks that known synthetic sensitive test values do not appear in them.
+
+For example, if a synthetic email is used as input, assert that the email string does not occur in the stored finding or audit record.
+
+This is stronger than simply checking that your Python logger did not print a value once.
+
+## **11. Recommended project folder structure**
+
+Create the following inside your main V-TEKI repository:
+
+```plaintext
+option-d-data-governance/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── api/
+│   │   ├── sources.py
+│   │   ├── scans.py
+│   │   ├── findings.py
+│   │   ├── reviews.py
+│   │   └── analytics.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── security.py
+│   │   └── logging_config.py
+│   │
+│   ├── models/
+│   │   ├── data_source.py
+│   │   ├── source_column.py
+│   │   ├── classification.py
+│   │   ├── finding.py
+│   │   ├── review.py
+│   │   └── audit.py
+│   │
+│   ├── schemas/
+│   │   ├── source.py
+│   │   ├── profile.py
+│   │   ├── finding.py
+│   │   └── review.py
+│   │
+│   ├── services/
+│   │   ├── source_registry.py
+│   │   ├── metadata_discovery.py
+│   │   ├── profiler.py
+│   │   ├── pii_detector.py
+│   │   ├── sensitivity_classifier.py
+│   │   ├── policy_engine.py
+│   │   ├── finding_service.py
+│   │   ├── review_service.py
+│   │   ├── remediation_service.py
+│   │   └── audit_service.py
+│   │
+│   ├── database/
+│   │   ├── connection.py
+│   │   └── init_db.py
+│   │
+│   └── ui/
+│       └── dashboard.py
+│
+├── data/
+│   ├── customers.csv
+│   ├── employees.csv
+│   ├── orders.csv
+│   ├── application_logs.csv
+│   ├── sources.json
+│   └── policies.yaml
+│
+├── scripts/
+│   ├── generate_data.py
+│   └── seed_database.py
+│
+├── tests/
+│   ├── test_source_registry.py
+│   ├── test_profiling.py
+│   ├── test_pii_detection.py
+│   ├── test_false_positives.py
+│   ├── test_policy_engine.py
+│   ├── test_sensitive_data_leakage.py
+│   ├── test_reviews.py
+│   └── test_audit.py
+│
+├── evidence/
+│   ├── test-results.txt
+│   ├── sample-findings.json
+│   └── privacy-checks.txt
+│
+├── docs/
+│   └── architecture.md
+│
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+You can reduce the number of files if necessary. Do not create empty modules just to match the tree.
+
+## **12. Windows setup and run commands**
+
+From the main repository:
+
+```cmd
+cd option-d-data-governance
+
+python -m venv .venv
+
+.venv\Scripts\activate
+
+python -m pip install --upgrade pip
+
+pip install fastapi uvicorn sqlalchemy pydantic pandas streamlit pytest httpx pyyaml
+```
+
+Generate synthetic data:
+
+```cmd
+python scripts/generate_data.py
+```
+
+Initialize the database and register sources:
+
+```cmd
+python -m app.database.init_db
+python scripts/seed_database.py
+```
+
+Start backend:
+
+```cmd
+uvicorn app.main:app --reload --port 8004
+```
+
+Start dashboard in another terminal:
+
+```cmd
+.venv\Scripts\activate
+streamlit run app/ui/dashboard.py
+```
+
+Run tests:
+
+```cmd
+python -m pytest tests -v
+```
+
+Save actual test output:
+
+```cmd
+python -m pytest tests -v > evidence/test-results.txt 2>&1
+```
+
+These are planned commands; they require the corresponding application files to be implemented.
+
+## **13. Four-and-a-half-hour implementation schedule**
+
+# **4h 30m**
+
+Suggested Option D implementation budget
+
+**25 min**
+
+**Foundation and synthetic data**
+
+Create the four CSVs, registry, database and models.
+
+**40 min**
+
+**Registration and profiling**
+
+Register sources, discover columns and calculate safe profiling statistics.
+
+**55 min**
+
+**PII and sensitivity detection**
+
+Implement email, phone, national-ID heuristics, uncertainty and false-positive handling.
+
+**35 min**
+
+**Policy engine**
+
+Implement access-level and missing-metadata policies.
+
+**35 min**
+
+**Review and audit**
+
+Confirm findings, mark false positives and assign remediation.
+
+**40 min**
+
+**Dashboard and APIs**
+
+Build the source inventory, findings and review interface.
+
+**40 min**
+
+**Testing and evidence**
+
+Test false positives, missing metadata and sensitive-value leakage.
+
+If time is limited, implement email detection, national-ID versus order-number differentiation, ambiguous free-text review, metadata checks, one policy rule, human review and audit persistence first.
+
+Do not spend time building a sophisticated data catalog.
+
+## **14. Definition of done**
+
+**Option D progress**
+
+# **0/19**
+
+Generate three or four synthetic data sources.
+
+Create source registry with deliberately missing metadata.
+
+Register sources through the backend.
+
+Discover column metadata and profile data.
+
+Detect email and phone patterns.
+
+Detect potential national-ID columns.
+
+Distinguish 16-digit order numbers from national IDs.
+
+Handle ambiguous free-text columns with uncertainty.
+
+Handle uninformative column names.
+
+Assign sensitivity levels.
+
+Evaluate restricted-data access policy.
+
+Persist findings without raw sensitive sample values.
+
+Build human review interface.
+
+Support confirm and false-positive decisions.
+
+Assign and track remediation actions.
+
+Persist audit history.
+
+Test missing metadata and false positives.
+
+Verify sensitive values do not appear in findings or logs.
+
+Save actual test output and representative evidence.
+
+## **15. How to make DataSentinel stand out**
+
+These are the engineering decisions I would emphasize:
+
+| Differentiator                   | Why it matters                                              |
+| -------------------------------- | ----------------------------------------------------------- |
+| Context-aware PII detection      | Avoids simplistic regex-only classification                 |
+| Explicit uncertainty             | Does not turn weak evidence into a confident claim          |
+| False-positive management        | Demonstrates practical classification quality               |
+| Sensitive-value-safe persistence | Prevents the discovery system becoming another privacy risk |
+| Policy-driven findings           | Connects detection to an operational business problem       |
+| Human review and remediation     | Makes the result actionable                                 |
+| Audit history                    | Provides traceability for reviewer decisions                |
+
+### **What I would deliberately avoid**
+
+- Claiming legal compliance or certification.
+- Building a full enterprise data catalog.
+- Real customer or employee data.
+- Automatic deletion of source records.
+- Complex ML models without a proper evaluation dataset.
+- Storing raw PII to make findings look more convincing.
+- Claiming that regex detection can identify every type of personal data.
+
+The assessment explicitly says that a complete governance platform, real-system lineage, automated deletion and compliance certification are not expected.&#x20;
+
+V-TEKI_AI_Solution_Engineer_Assessment_2027_Candidate_v2.0.pdf
+
+
+
+## **16. Final product positioning**
+
+> **DataSentinel — Data Governance & Privacy Intelligence**
+>
+> A lightweight data discovery and governance application that registers data sources, profiles columns, identifies potential personal and sensitive information, evaluates configurable privacy policies, and supports human review and remediation. It uses evidence-based classification, explicit uncertainty handling, privacy-safe findings and auditable review decisions.
+
+**My strongest recommendation:** Make the 16-digit order-number versus national-ID example your signature demonstration. Show the same numeric pattern in two different contexts, explain why a naive detector fails, and demonstrate how your system uses context and uncertainty to avoid an unsupported classification.
+
+That is a clear, testable engineering decision.
+
