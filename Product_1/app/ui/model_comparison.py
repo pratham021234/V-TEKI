@@ -1,4 +1,4 @@
-"""Screen 5 — Model Comparison (Deterministic Rules vs Isolation Forest)."""
+"""Screen 5 — Model Comparison (Deterministic Rules vs Persisted Isolation Forest)."""
 
 from __future__ import annotations
 
@@ -13,108 +13,146 @@ from app.ui.theme import kpi_card, page_header
 def render(client: RiskRadarClient) -> None:
     page_header(
         "Model Comparison — Rules vs Isolation Forest",
-        "Compare deterministic explainable risk scoring against unsupervised Isolation Forest anomaly ranking trained strictly at the as-of cutoff.",
+        "Compare persisted deterministic risk scoring (R01–R06) against persisted unsupervised Isolation Forest anomaly ranking on the exact same customer population and cutoff.",
     )
 
     c1, c2, c3, c4 = st.columns([2.4, 1.3, 1.8, 1.2])
-    as_of = c1.text_input("Training & Comparison Cutoff (UTC)", value=st.session_state.get("selected_as_of") or "2026-10-31T23:59:59Z")
+    as_of = c1.text_input("Comparison Cutoff (UTC)", value=st.session_state.get("selected_as_of") or "2026-10-31T23:59:59Z")
     top_k = c2.number_input("Top-K Overlap", min_value=5, max_value=50, value=20, step=5)
     include_retro = c3.checkbox("Include post-period review check", value=True)
-    run_btn = c4.button("Run Comparison", type="primary", use_container_width=True)
+    run_btn = c4.button("Load Comparison", type="primary", use_container_width=True)
 
-    if run_btn or "last_comparison" not in st.session_state:
+    if run_btn or "last_p06_comparison" not in st.session_state:
         try:
-            st.session_state["last_comparison"] = client.compare_models(as_of.strip(), int(top_k), include_retro)
-        except ApiError as exc:
-            st.error(f"Comparison failed: {exc.message}")
-            return
+            st.session_state["last_p06_comparison"] = client.anomaly_comparison(as_of.strip(), int(top_k), include_retro)
+        except ApiError:
+            # Graceful fallback to legacy comparison if persisted model has not been trained yet
+            try:
+                st.session_state["last_p06_comparison"] = client.compare_models(as_of.strip(), int(top_k), include_retro)
+            except ApiError as exc:
+                st.error(f"Comparison failed: {exc.message}")
+                return
 
-    comp = st.session_state["last_comparison"]
+    comp = st.session_state["last_p06_comparison"]
     if comp.get("status") != "available":
-        st.warning(
-            f"**Isolation Forest comparison unavailable:** {comp.get('reason')}\n\n"
-            f"Required min samples: `{comp.get('required_min_samples')}` · Actual samples: `{comp.get('actual_samples')}`"
-        )
+        st.warning(f"Isolation Forest comparison unavailable: {comp.get('reason')}")
         return
+
+    meta = comp.get("model_metadata")
+    if meta:
+        with st.expander(f"Active Model Metadata — `{meta['model_version']}` (trained on {meta['training_population_size']} customers)", expanded=False):
+            mc1, mc2, mc3, mc4 = st.columns(4)
+            mc1.metric("Feature Version", meta["feature_version"])
+            mc2.metric("Training Cutoff", meta["training_cutoff"][:10])
+            mc3.metric("Contamination", f"{meta['contamination']:.2f}")
+            mc4.metric("Estimators", str(meta["n_estimators"]))
+            st.caption(f"Trained at: `{meta['trained_at']}` · Preprocessing: `{meta['preprocessing_version']}` · SHA-256: `{meta['artifact_sha256'][:16]}...`")
 
     metrics = comp["metrics"]
     agree = comp["agreement_distribution"]
+    overlap_count = metrics.get("intersection_count", metrics.get("top_k_overlap_count", 0))
+    overlap_pct = metrics.get("overlap_percentage", metrics.get("top_k_overlap_pct", 0.0))
+    union_count = metrics.get("union_count", metrics["top_k"])
+    eligible_count = comp.get("eligible_customers", comp.get("customers_compared", 0))
+    corr_val = metrics.get("spearman_rank_correlation")
+    corr_txt = f"{corr_val:.4f}" if corr_val is not None else "N/A"
 
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        kpi_card("Customers Compared", comp["customers_compared"], f"Excluded no-activity: {comp['excluded_no_activity_customers']}")
+        kpi_card("Eligible Customers", eligible_count, f"Cutoff: {comp['as_of'][:10]}")
     with k2:
-        kpi_card(f"Top-{metrics['top_k']} Overlap", f"{metrics['top_k_overlap_count']} / {metrics['top_k']}", f"{metrics['top_k_overlap_pct']:.1f}% · Jaccard {metrics['top_k_jaccard']:.2f}")
+        kpi_card(f"Top-{metrics['top_k']} Overlap", f"{overlap_count} / {union_count} union", f"{overlap_pct:.1f}% (|A∩B| / |A∪B|)")
     with k3:
-        kpi_card("Spearman Correlation", f"{metrics['spearman_rank_correlation']:.3f}", f"p-value = {metrics['spearman_p_value']:.2e}")
+        kpi_card("Spearman Correlation", corr_txt, f"p = {metrics.get('spearman_p_value', 'N/A')}")
     with k4:
-        kpi_card("Disagreements", agree["rules_only"] + agree["anomaly_only"], f"{agree['anomaly_only']} IF-only · {agree['rules_only']} rules-only")
+        r_only = agree.get("rule_only", agree.get("rules_only", 0))
+        a_only = agree.get("anomaly_only", 0)
+        kpi_card("Disagreements", r_only + a_only, f"{a_only} anomaly-only · {r_only} rule-only")
 
     st.markdown(
-        f'<div class="rr-disclaimer">{comp["disclaimer"]} &nbsp;·&nbsp; '
-        f'Training cutoff: <code>{comp["training_cutoff"]}</code> &nbsp;·&nbsp; '
-        f'Models: <code>{comp["rule_method_version"]}</code> vs <code>{comp["anomaly_model_version"]}</code></div>',
+        '<div class="rr-disclaimer"><b>Methodology Notice:</b> Isolation Forest identifies statistically unusual behavior '
+        'relative to its training population. It does <b>not</b> estimate fraud probability or establish wrongdoing. '
+        'The deterministic rule engine remains an independent approach.</div>',
         unsafe_allow_html=True,
     )
 
     df = pd.DataFrame(comp["comparisons"])
-    left, right = st.columns([1.45, 1])
-    with left:
+    if "rule_band" not in df.columns and "rule_category" in df.columns:
+        df["rule_band"] = df["rule_category"]
+
+    c_left, c_mid, c_right = st.columns([1.3, 1, 1])
+    color_map = {
+        "agreement": "#B91C1C",
+        "both_flagged": "#B91C1C",
+        "rule_only": "#D97706",
+        "rules_only": "#D97706",
+        "anomaly_only": "#2563EB",
+        "neither": "#94A3B8",
+    }
+    with c_left:
         fig = px.scatter(
             df,
             x="rule_score",
             y="anomaly_score",
             color="agreement_group",
-            hover_data=["customer_id", "rule_category", "interpretation"],
-            color_discrete_map={
-                "both_flagged": "#B91C1C",
-                "rules_only": "#D97706",
-                "anomaly_only": "#2563EB",
-                "neither": "#94A3B8",
-            },
-            title="Rule Score vs Relative Anomaly Score (0–100)",
-            height=380,
+            hover_data=["customer_id", "rule_band", "interpretation"],
+            color_discrete_map=color_map,
+            title="Rule Score vs Relative Anomaly Score",
+            height=340,
         )
-        fig.update_layout(
-            plot_bgcolor="white",
-            paper_bgcolor="white",
-            xaxis_title="Deterministic Rule Score (0–100)",
-            yaxis_title="Isolation Forest Anomaly Score (0–100)",
-            margin=dict(l=10, r=10, t=40, b=10),
-        )
+        fig.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
         st.plotly_chart(fig, use_container_width=True)
 
-    with right:
+    with c_mid:
         a_df = pd.DataFrame([{"Group": k.replace("_", " ").title(), "Customers": v} for k, v in agree.items()])
-        fig_a = px.bar(
-            a_df,
-            x="Group",
-            y="Customers",
-            color="Group",
-            title="Agreement & Disagreement Breakdown",
-            height=380,
-            color_discrete_map={
-                "Both Flagged": "#B91C1C",
-                "Rules Only": "#D97706",
-                "Anomaly Only": "#2563EB",
-                "Neither": "#94A3B8",
-            },
-        )
-        fig_a.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
+        fig_a = px.bar(a_df, x="Group", y="Customers", color="Group", title="Agreement / Disagreement", height=340)
+        fig_a.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
         st.plotly_chart(fig_a, use_container_width=True)
 
-    st.markdown("#### Customer-Level Ranking & Disagreement Analysis")
-    grp_filter = st.multiselect(
-        "Filter by Agreement Group",
-        options=["both_flagged", "anomaly_only", "rules_only", "neither"],
-        default=["both_flagged", "anomaly_only", "rules_only"],
-    )
+    with c_right:
+        fig_h = px.histogram(df, x="anomaly_score", nbins=20, title="Anomaly Score Distribution", height=340, color_discrete_sequence=["#1D4ED8"])
+        fig_h.update_layout(plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=35, b=10))
+        st.plotly_chart(fig_h, use_container_width=True)
+
+    # Disagreement investigation table + side-by-side inspector
+    st.markdown("#### Side-by-Side Disagreement Inspector")
+    grp_opts = list(agree.keys())
+    default_grps = [g for g in grp_opts if g != "neither"]
+    grp_filter = st.multiselect("Filter Agreement Group", options=grp_opts, default=default_grps)
     filtered = df[df["agreement_group"].isin(grp_filter)] if grp_filter else df
     st.dataframe(
-        filtered[["customer_id", "rule_score", "rule_category", "anomaly_score", "agreement_group", "interpretation"]].head(60),
+        filtered[["customer_id", "rule_score", "rule_band", "anomaly_score", "agreement_group", "interpretation"]].head(60),
         use_container_width=True,
         hide_index=True,
     )
+
+    if not filtered.empty and meta:
+        sel_cid = st.selectbox("Inspect Customer Side-by-Side", options=filtered["customer_id"].head(60).tolist())
+        left_p, right_p = st.columns(2)
+        with left_p:
+            st.markdown("##### Rule-Based Explanation (Prompt 05)")
+            try:
+                rexp = client.risk_explanation(sel_cid, as_of.strip())
+                st.write(f"**Score:** `{rexp['score']}/100` (`{rexp['band'].upper()}`) · Status: `{rexp['assessment_status']}`")
+                if rexp.get("reasons"):
+                    for r in rexp["reasons"]:
+                        st.write(f"- **+{r['points']} pts** `{r['rule_id']}` {r['title']} (`{r.get('observed_value')}` vs `{r.get('threshold')}`)")
+                else:
+                    st.info("No rule thresholds triggered.")
+            except ApiError as exc:
+                st.warning(exc.message)
+        with right_p:
+            st.markdown("##### Isolation Forest Explanation (Prompt 06)")
+            try:
+                aexp = client.anomaly_explanation(sel_cid, as_of.strip())
+                st.write(f"**Anomaly Score:** `{aexp['anomaly_score']:.2f}/100` · Flag: `{aexp['anomaly_flag']}` · Rank: `#{aexp['anomaly_rank']}`")
+                devs = aexp.get("feature_deviations", [])
+                if devs:
+                    st.dataframe(pd.DataFrame(devs), use_container_width=True, hide_index=True)
+                else:
+                    st.caption("No strong standardized feature deviations (|z| >= 0.75).")
+            except ApiError as exc:
+                st.warning(exc.message)
 
     retro = comp.get("retrospective_analysis")
     if retro:

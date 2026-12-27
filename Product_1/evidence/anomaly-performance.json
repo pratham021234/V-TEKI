@@ -1,0 +1,8 @@
+{
+  "training_elapsed_ms": 1053.03,
+  "training_population_size": 288,
+  "batch_first_elapsed_ms": 183.47,
+  "batch_first_select_queries": 3,
+  "batch_repeat_elapsed_ms": 164.91,
+  "batch_repeat_reused": 288
+}

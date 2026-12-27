@@ -34,3 +34,10 @@ See `tests/challenge/test_temporal_leakage.py` and `evidence/temporal-leakage-ch
 - Forced recomputation preserves prior historical snapshots by writing a revision tag (`risk-rules-v1.0+rev2`), preventing silent overwriting of past risk assessments.
 - Queue and overview endpoints deduplicate revisions to the latest snapshot per customer at the requested `as_of`.
 - See `evidence/risk-temporal-check.json` and `tests/unit/test_risk_scoring_prompt05.py::test_db_backed_historical_score_unaffected_by_future_events`.
+
+## Isolation Forest Temporal Guarantees (Prompt 06)
+
+- `train_anomaly_model` filters `FeatureSnapshot` strictly to `as_of == training_cutoff` and `feature_version == f_ver`, excluding future snapshots and post-period `reviewed_outcomes`.
+- `StandardScaler` preprocessing is fit strictly on the training population at `training_cutoff` and persisted with the model artifact.
+- `compare_persisted_models` aligns both rule snapshots and anomaly results on the **exact same `as_of` cutoff and customer population**.
+- See `evidence/anomaly-temporal-check.json` and `tests/unit/test_anomaly_prompt06.py`.

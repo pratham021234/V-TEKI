@@ -206,6 +206,23 @@ class RiskRadarClient:
             timeout=45.0,
         )
 
+    def anomaly_models(self) -> dict[str, Any]:
+        return self._request("GET", "/anomaly/models")
+
+    def anomaly_comparison(self, as_of: str, top_k: int = 20, include_retrospective: bool = False) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/anomaly/comparison",
+            params={"as_of": as_of, "top_k": top_k, "include_retrospective": include_retrospective},
+            timeout=45.0,
+        )
+
+    def anomaly_explanation(self, customer_id: str, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", f"/anomaly/{customer_id}/explanation", params={"as_of": as_of})
+
+    def risk_explanation(self, customer_id: str, as_of: Optional[str] = None) -> dict[str, Any]:
+        return self._request("GET", f"/risk/{customer_id}/explanation", params={"as_of": as_of})
+
     def investigations(
         self,
         *,

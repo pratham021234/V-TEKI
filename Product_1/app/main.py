@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import __version__
-from app.api.routes import analytics, auth, customers, features, health, ingestion, investigations, risk
+from app.api.routes import analytics, anomaly, auth, customers, features, health, ingestion, investigations, risk
 from app.config import get_settings
 from app.core.exceptions import RiskRadarError
 from app.core.logging import configure_logging, get_logger
@@ -116,6 +116,7 @@ def create_app() -> FastAPI:
     app.include_router(customers.router, prefix=prefix)
     app.include_router(features.router, prefix=prefix)
     app.include_router(risk.router, prefix=prefix)
+    app.include_router(anomaly.router, prefix=prefix)
     app.include_router(investigations.router, prefix=prefix)
     app.include_router(analytics.router, prefix=prefix)
 

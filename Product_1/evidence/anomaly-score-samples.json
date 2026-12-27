@@ -1,0 +1,333 @@
+{
+  "CUST-1001": {
+    "result_id": 1,
+    "model_id": 1,
+    "model_version": "isolation-forest-v1.0",
+    "feature_version": "features-v1.0",
+    "customer_id": "CUST-1001",
+    "feature_snapshot_id": 1201,
+    "training_cutoff": "2026-10-31T23:59:59Z",
+    "as_of": "2026-10-31T23:59:59Z",
+    "raw_decision_score": -0.07336,
+    "anomaly_score": 92.63,
+    "anomaly_flag": true,
+    "anomaly_rank": 2,
+    "percentile": 99.65,
+    "feature_deviations": [
+      {
+        "feature": "high_value_transactions_24h",
+        "value": 5.0,
+        "z_score": 5.09
+      },
+      {
+        "feature": "shared_device_accounts",
+        "value": 2.0,
+        "z_score": 5.04
+      },
+      {
+        "feature": "topups_1h",
+        "value": 4.0,
+        "z_score": 3.7
+      },
+      {
+        "feature": "topup_amount_24h",
+        "value": 2024000.0,
+        "z_score": 3.63
+      }
+    ],
+    "created_at": "2026-12-27T04:38:36Z",
+    "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud.",
+    "feature_snapshot": {
+      "failed_logins_24h": 6,
+      "failed_logins_7d": 6,
+      "new_devices_7d": 1,
+      "unique_devices_30d": 2,
+      "shared_device_accounts": 2,
+      "topups_1h": 4,
+      "topup_amount_24h": 2024000.0,
+      "high_value_transactions_24h": 5,
+      "rapid_transactions_10m": 3,
+      "failed_login_to_purchase": false,
+      "new_device_failed_login_high_value_seq": true,
+      "event_count_total_prior": 32
+    },
+    "model_metadata": {
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "feature_set_version": "if-features-v1.0",
+      "preprocessing_version": "standard-scaler-v1.0",
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "training_population_size": 288,
+      "feature_names": [
+        "failed_logins_24h",
+        "failed_logins_7d",
+        "new_devices_7d",
+        "unique_devices_30d",
+        "shared_device_accounts",
+        "topups_1h",
+        "topup_amount_24h",
+        "high_value_transactions_24h",
+        "rapid_transactions_10m",
+        "event_count_total_prior"
+      ],
+      "contamination": 0.05,
+      "n_estimators": 200,
+      "random_state": 42,
+      "score_min_ref": -0.28409117208742696,
+      "score_max_ref": 0.1017927601477494,
+      "artifact_filename": "isolation-forest-v1.0.joblib",
+      "artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+      "status": "active",
+      "trained_by": "prompt06-evidence",
+      "trained_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model. It is NOT a probability of fraud."
+    },
+    "limitations": [
+      "Feature deviations are descriptive z-score context, not causal proof of why the tree ensemble isolated this point.",
+      "Anomaly score reflects statistical unusualness relative to the training population, NOT fraud probability."
+    ]
+  },
+  "CUST-1049": {
+    "result_id": 49,
+    "model_id": 1,
+    "model_version": "isolation-forest-v1.0",
+    "feature_version": "features-v1.0",
+    "customer_id": "CUST-1049",
+    "feature_snapshot_id": 1249,
+    "training_cutoff": "2026-10-31T23:59:59Z",
+    "as_of": "2026-10-31T23:59:59Z",
+    "raw_decision_score": 0.021354,
+    "anomaly_score": 68.09,
+    "anomaly_flag": false,
+    "anomaly_rank": 19,
+    "percentile": 93.75,
+    "feature_deviations": [
+      {
+        "feature": "unique_devices_30d",
+        "value": 5.0,
+        "z_score": 4.41
+      },
+      {
+        "feature": "failed_logins_7d",
+        "value": 12.0,
+        "z_score": 3.74
+      },
+      {
+        "feature": "new_devices_7d",
+        "value": 1.0,
+        "z_score": 3.05
+      },
+      {
+        "feature": "event_count_total_prior",
+        "value": 29.0,
+        "z_score": 2.5
+      }
+    ],
+    "created_at": "2026-12-27T04:38:36Z",
+    "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud.",
+    "feature_snapshot": {
+      "failed_logins_24h": 4,
+      "failed_logins_7d": 12,
+      "new_devices_7d": 1,
+      "unique_devices_30d": 5,
+      "shared_device_accounts": 0,
+      "topups_1h": 2,
+      "topup_amount_24h": 950000.0,
+      "high_value_transactions_24h": 0,
+      "rapid_transactions_10m": 2,
+      "failed_login_to_purchase": false,
+      "new_device_failed_login_high_value_seq": false,
+      "event_count_total_prior": 29
+    },
+    "model_metadata": {
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "feature_set_version": "if-features-v1.0",
+      "preprocessing_version": "standard-scaler-v1.0",
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "training_population_size": 288,
+      "feature_names": [
+        "failed_logins_24h",
+        "failed_logins_7d",
+        "new_devices_7d",
+        "unique_devices_30d",
+        "shared_device_accounts",
+        "topups_1h",
+        "topup_amount_24h",
+        "high_value_transactions_24h",
+        "rapid_transactions_10m",
+        "event_count_total_prior"
+      ],
+      "contamination": 0.05,
+      "n_estimators": 200,
+      "random_state": 42,
+      "score_min_ref": -0.28409117208742696,
+      "score_max_ref": 0.1017927601477494,
+      "artifact_filename": "isolation-forest-v1.0.joblib",
+      "artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+      "status": "active",
+      "trained_by": "prompt06-evidence",
+      "trained_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model. It is NOT a probability of fraud."
+    },
+    "limitations": [
+      "Feature deviations are descriptive z-score context, not causal proof of why the tree ensemble isolated this point.",
+      "Anomaly score reflects statistical unusualness relative to the training population, NOT fraud probability."
+    ]
+  },
+  "CUST-1059": {
+    "result_id": 59,
+    "model_id": 1,
+    "model_version": "isolation-forest-v1.0",
+    "feature_version": "features-v1.0",
+    "customer_id": "CUST-1059",
+    "feature_snapshot_id": 1259,
+    "training_cutoff": "2026-10-31T23:59:59Z",
+    "as_of": "2026-10-31T23:59:59Z",
+    "raw_decision_score": 0.116457,
+    "anomaly_score": 43.44,
+    "anomaly_flag": false,
+    "anomaly_rank": 58,
+    "percentile": 80.21,
+    "feature_deviations": [
+      {
+        "feature": "shared_device_accounts",
+        "value": 1.0,
+        "z_score": 2.37
+      },
+      {
+        "feature": "event_count_total_prior",
+        "value": 15.0,
+        "z_score": -1.03
+      }
+    ],
+    "created_at": "2026-12-27T04:38:36Z",
+    "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud.",
+    "feature_snapshot": {
+      "failed_logins_24h": 0,
+      "failed_logins_7d": 0,
+      "new_devices_7d": 0,
+      "unique_devices_30d": 1,
+      "shared_device_accounts": 1,
+      "topups_1h": 0,
+      "topup_amount_24h": 0.0,
+      "high_value_transactions_24h": 0,
+      "rapid_transactions_10m": 0,
+      "failed_login_to_purchase": false,
+      "new_device_failed_login_high_value_seq": false,
+      "event_count_total_prior": 15
+    },
+    "model_metadata": {
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "feature_set_version": "if-features-v1.0",
+      "preprocessing_version": "standard-scaler-v1.0",
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "training_population_size": 288,
+      "feature_names": [
+        "failed_logins_24h",
+        "failed_logins_7d",
+        "new_devices_7d",
+        "unique_devices_30d",
+        "shared_device_accounts",
+        "topups_1h",
+        "topup_amount_24h",
+        "high_value_transactions_24h",
+        "rapid_transactions_10m",
+        "event_count_total_prior"
+      ],
+      "contamination": 0.05,
+      "n_estimators": 200,
+      "random_state": 42,
+      "score_min_ref": -0.28409117208742696,
+      "score_max_ref": 0.1017927601477494,
+      "artifact_filename": "isolation-forest-v1.0.joblib",
+      "artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+      "status": "active",
+      "trained_by": "prompt06-evidence",
+      "trained_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model. It is NOT a probability of fraud."
+    },
+    "limitations": [
+      "Feature deviations are descriptive z-score context, not causal proof of why the tree ensemble isolated this point.",
+      "Anomaly score reflects statistical unusualness relative to the training population, NOT fraud probability."
+    ]
+  },
+  "CUST-1079": {
+    "result_id": 79,
+    "model_id": 1,
+    "model_version": "isolation-forest-v1.0",
+    "feature_version": "features-v1.0",
+    "customer_id": "CUST-1079",
+    "feature_snapshot_id": 1279,
+    "training_cutoff": "2026-10-31T23:59:59Z",
+    "as_of": "2026-10-31T23:59:59Z",
+    "raw_decision_score": 0.210959,
+    "anomaly_score": 18.95,
+    "anomaly_flag": false,
+    "anomaly_rank": 108,
+    "percentile": 62.85,
+    "feature_deviations": [
+      {
+        "feature": "event_count_total_prior",
+        "value": 12.0,
+        "z_score": -1.79
+      }
+    ],
+    "created_at": "2026-12-27T04:38:36Z",
+    "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud.",
+    "feature_snapshot": {
+      "failed_logins_24h": 0,
+      "failed_logins_7d": 0,
+      "new_devices_7d": 0,
+      "unique_devices_30d": 1,
+      "shared_device_accounts": 0,
+      "topups_1h": 0,
+      "topup_amount_24h": 0.0,
+      "high_value_transactions_24h": 0,
+      "rapid_transactions_10m": 0,
+      "failed_login_to_purchase": false,
+      "new_device_failed_login_high_value_seq": false,
+      "event_count_total_prior": 12
+    },
+    "model_metadata": {
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "feature_set_version": "if-features-v1.0",
+      "preprocessing_version": "standard-scaler-v1.0",
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "training_population_size": 288,
+      "feature_names": [
+        "failed_logins_24h",
+        "failed_logins_7d",
+        "new_devices_7d",
+        "unique_devices_30d",
+        "shared_device_accounts",
+        "topups_1h",
+        "topup_amount_24h",
+        "high_value_transactions_24h",
+        "rapid_transactions_10m",
+        "event_count_total_prior"
+      ],
+      "contamination": 0.05,
+      "n_estimators": 200,
+      "random_state": 42,
+      "score_min_ref": -0.28409117208742696,
+      "score_max_ref": 0.1017927601477494,
+      "artifact_filename": "isolation-forest-v1.0.joblib",
+      "artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+      "status": "active",
+      "trained_by": "prompt06-evidence",
+      "trained_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model. It is NOT a probability of fraud."
+    },
+    "limitations": [
+      "Feature deviations are descriptive z-score context, not causal proof of why the tree ensemble isolated this point.",
+      "Anomaly score reflects statistical unusualness relative to the training population, NOT fraud probability."
+    ]
+  }
+}

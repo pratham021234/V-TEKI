@@ -1,0 +1,46 @@
+{
+  "training_cutoff": "2026-10-31T23:59:59Z",
+  "score_min_ref_before": -0.28409117208742696,
+  "score_min_ref_after_label_flip": -0.28409117208742696,
+  "score_max_ref_before": 0.1017927601477494,
+  "score_max_ref_after_label_flip": 0.1017927601477494,
+  "reviewed_outcomes_excluded": true,
+  "label_flip_result": "PASS",
+  "future_event_db_challenge": {
+    "customer_id": "CUST-1079",
+    "historical_as_of": "2026-10-15T23:59:59Z",
+    "later_as_of": "2026-10-16T03:00:00Z",
+    "inserted_future_events": {
+      "failed_logins": 6,
+      "successful_top_ups": 4,
+      "top_up_amount_idr_each": 900000,
+      "future_reviewed_outcome": "confirmed_fraud (2026-11-20T00:00:00Z)"
+    },
+    "before_historical": {
+      "feature_snapshot_id": 79,
+      "anomaly_score": 1.05,
+      "raw_decision_score": 0.254427,
+      "anomaly_rank": 218,
+      "anomaly_flag": false
+    },
+    "recomputed_historical": {
+      "idempotent_reused": true,
+      "anomaly_score": 1.05,
+      "raw_decision_score": 0.254427,
+      "anomaly_rank": 218,
+      "anomaly_flag": false
+    },
+    "later_cutoff_result": {
+      "feature_snapshot_id": 301,
+      "anomaly_score": 94.49,
+      "raw_decision_score": -0.159539,
+      "anomaly_rank": 5,
+      "percentile": 98.61,
+      "anomaly_flag": true
+    },
+    "historical_unchanged": true,
+    "later_cutoff_reflected_new_events": true,
+    "result": "PASS"
+  },
+  "result": "PASS"
+}

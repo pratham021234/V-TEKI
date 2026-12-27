@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-10-31T23:59:59Z",
+  "rule_method_version": "risk-rules-v1.0-p05",
+  "anomaly_model_version": "isolation-forest-v1.0",
+  "eligible_customers": 288,
+  "metrics": {
+    "top_k": 20,
+    "rule_top_k_count": 20,
+    "anomaly_top_k_count": 20,
+    "intersection_count": 15,
+    "union_count": 25,
+    "overlap_percentage": 60.0,
+    "overlap_formula": "intersection_count / union_count * 100",
+    "spearman_rank_correlation": 0.6093,
+    "spearman_p_value": 0.0
+  },
+  "agreement_distribution": {
+    "agreement": 26,
+    "rule_only": 9,
+    "anomaly_only": 15,
+    "neither": 238
+  },
+  "retrospective_analysis": {
+    "total_reviewed_outcomes_matched": 40,
+    "by_outcome": [
+      {
+        "outcome": "confirmed_fraud",
+        "count": 10,
+        "avg_rule_score": 96.0,
+        "avg_anomaly_score": 85.55
+      },
+      {
+        "outcome": "confirmed_legitimate",
+        "count": 21,
+        "avg_rule_score": 6.43,
+        "avg_anomaly_score": 31.84
+      },
+      {
+        "outcome": "inconclusive",
+        "count": 9,
+        "avg_rule_score": 38.33,
+        "avg_anomaly_score": 76.23
+      }
+    ],
+    "limitation_warning": "RETROSPECTIVE ONLY: Reviewed outcomes occurred strictly after the event period and were NEVER used to train Isolation Forest or calibrate rules."
+  },
+  "guidance": "Isolation Forest identifies statistically unusual behavior relative to its training population. It does not estimate fraud probability or establish wrongdoing. Neither approach automatically overrides the other."
+}

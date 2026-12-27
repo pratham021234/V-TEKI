@@ -1,0 +1,32 @@
+{
+  "model_id": 1,
+  "model_version": "isolation-forest-v1.0",
+  "feature_version": "features-v1.0",
+  "feature_set_version": "if-features-v1.0",
+  "preprocessing_version": "standard-scaler-v1.0",
+  "training_cutoff": "2026-10-31T23:59:59Z",
+  "training_population_size": 288,
+  "feature_names": [
+    "failed_logins_24h",
+    "failed_logins_7d",
+    "new_devices_7d",
+    "unique_devices_30d",
+    "shared_device_accounts",
+    "topups_1h",
+    "topup_amount_24h",
+    "high_value_transactions_24h",
+    "rapid_transactions_10m",
+    "event_count_total_prior"
+  ],
+  "contamination": 0.05,
+  "n_estimators": 200,
+  "random_state": 42,
+  "score_min_ref": -0.28409117208742696,
+  "score_max_ref": 0.1017927601477494,
+  "artifact_filename": "isolation-forest-v1.0.joblib",
+  "artifact_sha256": "0b78f618e128bb766260568677d39c4466bf5e91169c58e63f3a90b72b2b3dae",
+  "status": "active",
+  "trained_by": "prompt06-evidence",
+  "trained_at": "2026-12-27T04:38:36Z",
+  "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model. It is NOT a probability of fraud."
+}

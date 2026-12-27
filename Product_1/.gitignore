@@ -18,6 +18,7 @@ data/*.db-wal
 data/*.db-shm
 data/processed/
 data/quarantine/
+data/models/
 
 # IDE & OS
 .vscode/

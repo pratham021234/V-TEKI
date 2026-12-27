@@ -1,0 +1,783 @@
+{
+  "model_version": "isolation-forest-v1.0",
+  "total": 288,
+  "offset": 0,
+  "limit": 20,
+  "items": [
+    {
+      "result_id": 2,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1002",
+      "feature_snapshot_id": 1202,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.101793,
+      "anomaly_score": 100.0,
+      "anomaly_flag": true,
+      "anomaly_rank": 1,
+      "percentile": 100.0,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 5.0,
+          "z_score": 5.09
+        },
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2363000.0,
+          "z_score": 4.3
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 1,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1001",
+      "feature_snapshot_id": 1201,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.07336,
+      "anomaly_score": 92.63,
+      "anomaly_flag": true,
+      "anomaly_rank": 2,
+      "percentile": 99.65,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 5.0,
+          "z_score": 5.09
+        },
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2024000.0,
+          "z_score": 3.63
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 13,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1013",
+      "feature_snapshot_id": 1213,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.069085,
+      "anomaly_score": 91.52,
+      "anomaly_flag": true,
+      "anomaly_rank": 3,
+      "percentile": 99.31,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 5.0,
+          "z_score": 5.09
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2505000.0,
+          "z_score": 4.58
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 31.0,
+          "z_score": 3.0
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 12,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1012",
+      "feature_snapshot_id": 1212,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.067652,
+      "anomaly_score": 91.15,
+      "anomaly_flag": true,
+      "anomaly_rank": 4,
+      "percentile": 98.96,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 6.0,
+          "z_score": 6.15
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2476000.0,
+          "z_score": 4.52
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 4.0,
+          "z_score": 3.71
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 4,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1004",
+      "feature_snapshot_id": 1204,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.066736,
+      "anomaly_score": 90.92,
+      "anomaly_flag": true,
+      "anomaly_rank": 5,
+      "percentile": 98.61,
+      "feature_deviations": [
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2328000.0,
+          "z_score": 4.23
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 10,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1010",
+      "feature_snapshot_id": 1210,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.055024,
+      "anomaly_score": 87.88,
+      "anomaly_flag": true,
+      "anomaly_rank": 6,
+      "percentile": 98.26,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 33.0,
+          "z_score": 3.5
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 8.0,
+          "z_score": 3.35
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 5,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1005",
+      "feature_snapshot_id": 1205,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.054597,
+      "anomaly_score": 87.77,
+      "anomaly_flag": true,
+      "anomaly_rank": 7,
+      "percentile": 97.92,
+      "feature_deviations": [
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2289000.0,
+          "z_score": 4.15
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 7,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1007",
+      "feature_snapshot_id": 1207,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.054091,
+      "anomaly_score": 87.64,
+      "anomaly_flag": true,
+      "anomaly_rank": 8,
+      "percentile": 97.57,
+      "feature_deviations": [
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2153000.0,
+          "z_score": 3.88
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 4.0,
+          "z_score": 3.71
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 6,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1006",
+      "feature_snapshot_id": 1206,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.036879,
+      "anomaly_score": 83.18,
+      "anomaly_flag": true,
+      "anomaly_rank": 9,
+      "percentile": 97.22,
+      "feature_deviations": [
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 3.0,
+          "z_score": 2.96
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 11,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1011",
+      "feature_snapshot_id": 1211,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.024229,
+      "anomaly_score": 79.9,
+      "anomaly_flag": true,
+      "anomaly_rank": 10,
+      "percentile": 96.88,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 8.0,
+          "z_score": 3.35
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1551000.0,
+          "z_score": 2.69
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 16,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1016",
+      "feature_snapshot_id": 1216,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.023536,
+      "anomaly_score": 79.72,
+      "anomaly_flag": true,
+      "anomaly_rank": 11,
+      "percentile": 96.53,
+      "feature_deviations": [
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 26.0,
+          "z_score": 1.74
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 2.0,
+          "z_score": 1.65
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 3,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1003",
+      "feature_snapshot_id": 1203,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.021344,
+      "anomaly_score": 79.15,
+      "anomaly_flag": true,
+      "anomaly_rank": 12,
+      "percentile": 96.18,
+      "feature_deviations": [
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 15,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1015",
+      "feature_snapshot_id": 1215,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.015537,
+      "anomaly_score": 77.65,
+      "anomaly_flag": true,
+      "anomaly_rank": 13,
+      "percentile": 95.83,
+      "feature_deviations": [
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 6.0,
+          "z_score": 2.4
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 2.0,
+          "z_score": 1.9
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 6.0,
+          "z_score": 1.66
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 8,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1008",
+      "feature_snapshot_id": 1208,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.002268,
+      "anomaly_score": 74.21,
+      "anomaly_flag": true,
+      "anomaly_rank": 14,
+      "percentile": 95.49,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1889000.0,
+          "z_score": 3.36
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 44,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1044",
+      "feature_snapshot_id": 1244,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": -0.000285,
+      "anomaly_score": 73.69,
+      "anomaly_flag": true,
+      "anomaly_rank": 15,
+      "percentile": 95.14,
+      "feature_deviations": [
+        {
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1351000.0,
+          "z_score": 2.3
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 13.0,
+          "z_score": -1.54
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 14,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1014",
+      "feature_snapshot_id": 1214,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": 0.000529,
+      "anomaly_score": 73.48,
+      "anomaly_flag": false,
+      "anomaly_rank": 16,
+      "percentile": 94.79,
+      "feature_deviations": [
+        {
+          "feature": "topup_amount_24h",
+          "value": 2368000.0,
+          "z_score": 4.31
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 9,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1009",
+      "feature_snapshot_id": 1209,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": 0.005652,
+      "anomaly_score": 72.16,
+      "anomaly_flag": false,
+      "anomaly_rank": 17,
+      "percentile": 94.44,
+      "feature_deviations": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1768000.0,
+          "z_score": 3.12
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 18,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1018",
+      "feature_snapshot_id": 1218,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": 0.02044,
+      "anomaly_score": 68.32,
+      "anomaly_flag": false,
+      "anomaly_rank": 18,
+      "percentile": 94.1,
+      "feature_deviations": [
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 2.0,
+          "z_score": 1.65
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 49,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1049",
+      "feature_snapshot_id": 1249,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": 0.021354,
+      "anomaly_score": 68.09,
+      "anomaly_flag": false,
+      "anomaly_rank": 19,
+      "percentile": 93.75,
+      "feature_deviations": [
+        {
+          "feature": "unique_devices_30d",
+          "value": 5.0,
+          "z_score": 4.41
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 12.0,
+          "z_score": 3.74
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 29.0,
+          "z_score": 2.5
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    },
+    {
+      "result_id": 50,
+      "model_id": 1,
+      "model_version": "isolation-forest-v1.0",
+      "feature_version": "features-v1.0",
+      "customer_id": "CUST-1050",
+      "feature_snapshot_id": 1250,
+      "training_cutoff": "2026-10-31T23:59:59Z",
+      "as_of": "2026-10-31T23:59:59Z",
+      "raw_decision_score": 0.021354,
+      "anomaly_score": 68.09,
+      "anomaly_flag": false,
+      "anomaly_rank": 20,
+      "percentile": 93.4,
+      "feature_deviations": [
+        {
+          "feature": "unique_devices_30d",
+          "value": 5.0,
+          "z_score": 4.41
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 12.0,
+          "z_score": 3.74
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "event_count_total_prior",
+          "value": 29.0,
+          "z_score": 2.5
+        }
+      ],
+      "created_at": "2026-12-27T04:38:36Z",
+      "disclaimer": "Anomaly score = relative statistical unusualness under the fitted model (0-100). It is NOT a probability of fraud."
+    }
+  ]
+}
