@@ -1,5 +1,6 @@
 {
   "dataset_name": "RiskRadar Synthetic Wallet Risk Dataset",
+  "dataset_version": "1.0.0",
   "generator": "scripts/generate_data.py",
   "seed": 42,
   "generated_at_utc": "2026-12-27T00:00:00Z",
@@ -23,7 +24,24 @@
   },
   "files": {
     "customers.csv": {
+      "dataset_name": "customers",
+      "file_path": "D:/Projects/V-TEKI/Product_1/data/raw/customers.csv",
+      "expected_record_count": 300,
+      "baseline_generated_count": 300,
+      "duplicates_injected": 0,
+      "invalid_injected": 2,
+      "actual_record_count": 302,
       "row_count": 302,
+      "primary_key": "customer_id",
+      "date_range": {
+        "start": "2026-08-01T00:00:00Z",
+        "end": "2026-10-31T23:59:59Z"
+      },
+      "injected_issues": [
+        "missing_customer_id",
+        "invalid_timestamp",
+        "inconsistent_casing_or_whitespace"
+      ],
       "sha256": "600995f6055e88925847be26d422b699059e99c37c7f80f17ec2e400f71b4188",
       "columns": [
         "customer_id",
@@ -38,8 +56,25 @@
       ]
     },
     "devices.csv": {
-      "row_count": 475,
-      "sha256": "7bd7844ffb9763ebf0c85aec1e1c12c7e2c1557bda270dd9bd966ec57629c273",
+      "dataset_name": "devices",
+      "file_path": "D:/Projects/V-TEKI/Product_1/data/raw/devices.csv",
+      "expected_record_count": 450,
+      "baseline_generated_count": 450,
+      "duplicates_injected": 0,
+      "invalid_injected": 6,
+      "actual_record_count": 456,
+      "row_count": 456,
+      "primary_key": "device_id",
+      "date_range": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-31T23:59:59Z"
+      },
+      "injected_issues": [
+        "missing_customer_id",
+        "unknown_customer_reference",
+        "shared_device_fingerprints"
+      ],
+      "sha256": "c1eabe308113bc71d11521452276f28a5a5457aef09fb4213e2266142acdbeeb",
       "columns": [
         "device_id",
         "customer_id",
@@ -51,8 +86,31 @@
       ]
     },
     "login_events.csv": {
-      "row_count": 3010,
-      "sha256": "5098df836949537f0c1e2d7b1490f2c15afa80d4ba738a4f4179be63c49d6d1f",
+      "dataset_name": "login_events",
+      "file_path": "D:/Projects/V-TEKI/Product_1/data/raw/login_events.csv",
+      "expected_record_count": 3000,
+      "baseline_generated_count": 3000,
+      "duplicates_injected": 45,
+      "invalid_injected": 56,
+      "actual_record_count": 3101,
+      "row_count": 3101,
+      "primary_key": "event_id",
+      "date_range": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-31T23:59:59Z"
+      },
+      "injected_issues": [
+        "duplicate_event_ids",
+        "inconsistent_casing_or_whitespace",
+        "mixed_valid_timestamps",
+        "missing_customer_id",
+        "unknown_customer_reference",
+        "missing_device_id",
+        "unknown_device_reference",
+        "invalid_timestamp",
+        "invalid_login_status"
+      ],
+      "sha256": "bc1e96db83f605096e6b0d763df523f5f747fcc9ae87618200f8090f213e245d",
       "columns": [
         "event_id",
         "customer_id",
@@ -65,8 +123,32 @@
       ]
     },
     "transactions.csv": {
-      "row_count": 2476,
-      "sha256": "77984deec448d0f263cb84a129ec326c65143690ceac17febe347e9709b0f8e8",
+      "dataset_name": "transactions",
+      "file_path": "D:/Projects/V-TEKI/Product_1/data/raw/transactions.csv",
+      "expected_record_count": 2500,
+      "baseline_generated_count": 2500,
+      "duplicates_injected": 40,
+      "invalid_injected": 65,
+      "actual_record_count": 2605,
+      "row_count": 2605,
+      "primary_key": "transaction_id",
+      "date_range": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-31T23:59:59Z"
+      },
+      "injected_issues": [
+        "duplicate_transaction_ids",
+        "inconsistent_casing_or_whitespace",
+        "mixed_valid_timestamps",
+        "missing_customer_id",
+        "unknown_customer_reference",
+        "unknown_device_reference",
+        "negative_or_zero_amount",
+        "non_numeric_amount",
+        "invalid_timestamp",
+        "unknown_transaction_type"
+      ],
+      "sha256": "aa48879ea7aed9365b8f7916420c2e7afe489013ccbf5e4f6c9bc3c5e4dfbfd2",
       "columns": [
         "transaction_id",
         "customer_id",
@@ -80,8 +162,24 @@
       ]
     },
     "reviewed_outcomes.csv": {
+      "dataset_name": "reviewed_outcomes",
+      "file_path": "D:/Projects/V-TEKI/Product_1/data/raw/reviewed_outcomes.csv",
+      "expected_record_count": 40,
+      "baseline_generated_count": 40,
+      "duplicates_injected": 0,
+      "invalid_injected": 2,
+      "actual_record_count": 42,
       "row_count": 42,
-      "sha256": "24988cd49730a4553151b32b96c48815782955317b0355567faae5b15dbf95dc",
+      "primary_key": "review_id",
+      "date_range": {
+        "start": "2026-11-01T00:00:00Z",
+        "end": "2026-11-20T17:00:00Z"
+      },
+      "injected_issues": [
+        "invalid_review_outcome",
+        "pre_period_review_date"
+      ],
+      "sha256": "369ac7de525cfa64676b29ba6628fe8dfea2fdcb1f7c97bf569372da67e01054",
       "columns": [
         "review_id",
         "customer_id",

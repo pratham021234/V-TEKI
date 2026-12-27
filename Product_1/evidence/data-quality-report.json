@@ -1,0 +1,123 @@
+{
+  "report_name": "RiskRadar Raw Dataset Quality Report",
+  "generated_at_utc": "2026-12-27T03:49:05Z",
+  "source_dir": "D:\\Projects\\V-TEKI\\Product_1\\data\\raw",
+  "quality_score_formula": "round(100.0 * (valid_clean + normalized) / total_received, 2)",
+  "summary": {
+    "total_received": 6506,
+    "valid_clean": 6144,
+    "normalized": 146,
+    "rejected_quarantined": 131,
+    "duplicates": 85,
+    "missing_identifier_count": 42,
+    "invalid_timestamp_count": 24,
+    "invalid_relationship_count": 31,
+    "overall_quality_score": 96.68
+  },
+  "datasets": {
+    "customers": {
+      "dataset_name": "customers",
+      "file_name": "customers.csv",
+      "missing_required_columns": [],
+      "total_received": 302,
+      "valid_clean": 294,
+      "normalized": 6,
+      "rejected_quarantined": 2,
+      "duplicates": 0,
+      "missing_identifier_count": 1,
+      "invalid_timestamp_count": 1,
+      "invalid_relationship_count": 0,
+      "rejection_reason_counts": {
+        "MISSING_CUSTOMER_ID": 1,
+        "INVALID_TIMESTAMP": 1
+      },
+      "quality_score": 99.34,
+      "strict_clean_pct": 97.35
+    },
+    "devices": {
+      "dataset_name": "devices",
+      "file_name": "devices.csv",
+      "missing_required_columns": [],
+      "total_received": 456,
+      "valid_clean": 450,
+      "normalized": 0,
+      "rejected_quarantined": 6,
+      "duplicates": 0,
+      "missing_identifier_count": 3,
+      "invalid_timestamp_count": 0,
+      "invalid_relationship_count": 3,
+      "rejection_reason_counts": {
+        "MISSING_CUSTOMER_ID": 3,
+        "UNKNOWN_CUSTOMER_REFERENCE": 3
+      },
+      "quality_score": 98.68,
+      "strict_clean_pct": 98.68
+    },
+    "login_events": {
+      "dataset_name": "login_events",
+      "file_name": "login_events.csv",
+      "missing_required_columns": [],
+      "total_received": 3101,
+      "valid_clean": 2930,
+      "normalized": 70,
+      "rejected_quarantined": 56,
+      "duplicates": 45,
+      "missing_identifier_count": 22,
+      "invalid_timestamp_count": 12,
+      "invalid_relationship_count": 14,
+      "rejection_reason_counts": {
+        "MISSING_CUSTOMER_ID": 18,
+        "INVALID_TIMESTAMP": 12,
+        "UNKNOWN_CUSTOMER_REFERENCE": 8,
+        "INVALID_LOGIN_STATUS": 8,
+        "UNKNOWN_DEVICE_REFERENCE": 6,
+        "MISSING_DEVICE_ID": 4
+      },
+      "quality_score": 96.74,
+      "strict_clean_pct": 94.49
+    },
+    "transactions": {
+      "dataset_name": "transactions",
+      "file_name": "transactions.csv",
+      "missing_required_columns": [],
+      "total_received": 2605,
+      "valid_clean": 2430,
+      "normalized": 70,
+      "rejected_quarantined": 65,
+      "duplicates": 40,
+      "missing_identifier_count": 16,
+      "invalid_timestamp_count": 10,
+      "invalid_relationship_count": 14,
+      "rejection_reason_counts": {
+        "MISSING_CUSTOMER_ID": 16,
+        "NEGATIVE_OR_ZERO_AMOUNT": 12,
+        "INVALID_TIMESTAMP": 10,
+        "UNKNOWN_TRANSACTION_TYPE": 8,
+        "UNKNOWN_CUSTOMER_REFERENCE": 7,
+        "UNKNOWN_DEVICE_REFERENCE": 7,
+        "INVALID_AMOUNT": 5
+      },
+      "quality_score": 95.97,
+      "strict_clean_pct": 93.28
+    },
+    "reviewed_outcomes": {
+      "dataset_name": "reviewed_outcomes",
+      "file_name": "reviewed_outcomes.csv",
+      "missing_required_columns": [],
+      "total_received": 42,
+      "valid_clean": 40,
+      "normalized": 0,
+      "rejected_quarantined": 2,
+      "duplicates": 0,
+      "missing_identifier_count": 0,
+      "invalid_timestamp_count": 1,
+      "invalid_relationship_count": 0,
+      "rejection_reason_counts": {
+        "INVALID_REVIEW_OUTCOME": 1,
+        "PRE_PERIOD_REVIEW_DATE": 1
+      },
+      "quality_score": 95.24,
+      "strict_clean_pct": 95.24
+    }
+  }
+}

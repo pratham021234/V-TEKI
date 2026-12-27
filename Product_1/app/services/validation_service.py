@@ -253,6 +253,15 @@ def validate_transaction_row(
             reason_description=f"Unsupported transaction status: {status!r}",
         )
 
+    raw_currency = normalize_text(raw.get("currency")).upper()
+    if raw_currency and (len(raw_currency) != 3 or not raw_currency.isalpha()):
+        return ValidationResult(
+            False,
+            reason_code="INVALID_CURRENCY",
+            reason_description=f"Currency must be a 3-letter ISO code; got {raw_currency!r}.",
+        )
+    currency = raw_currency or "IDR"
+
     return ValidationResult(
         True,
         normalized={
@@ -262,7 +271,7 @@ def validate_transaction_row(
             "transaction_timestamp": tx_timestamp,
             "transaction_type": tx_type,
             "amount": round(amount, 2),
-            "currency": normalize_text(raw.get("currency")).upper() or "IDR",
+            "currency": currency,
             "status": status,
             "merchant_id": normalize_id(raw.get("merchant_id")),
         },

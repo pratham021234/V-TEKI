@@ -234,13 +234,13 @@ def generate_dataset(seed: int = 42, out_dir: Path = DEFAULT_OUT_DIR) -> dict[st
                 first_seen=datetime(2026, 10, peak_day, 9, rng.randint(0, 50), tzinfo=timezone.utc),
                 is_emulator=(rng.random() < 0.4),
             )
-        elif cid in normal_ids[:95] or cid in moderate_ids[:20]:
+        elif cid in normal_ids[:76] or cid in moderate_ids[:20]:
             add_device(
                 cid,
                 first_seen=PERIOD_START + timedelta(days=rng.randint(5, 45), hours=rng.randint(6, 22)),
             )
 
-    # Ensure we hit ~450 clean devices
+    # Ensure exactly 450 valid baseline devices
     extra_idx = 0
     while len(devices) < 450:
         cid = normal_ids[extra_idx % len(normal_ids)]
@@ -249,6 +249,7 @@ def generate_dataset(seed: int = 42, out_dir: Path = DEFAULT_OUT_DIR) -> dict[st
             first_seen=PERIOD_START + timedelta(days=rng.randint(10, 50), hours=rng.randint(6, 22)),
         )
         extra_idx += 1
+    assert len(devices) == 450, f"Expected 450 baseline devices, got {len(devices)}"
 
     # Generate login events and transactions
     logins: list[dict[str, Any]] = []
@@ -461,6 +462,39 @@ def generate_dataset(seed: int = 42, out_dir: Path = DEFAULT_OUT_DIR) -> dict[st
             amt = rng.randint(25, 290) * 1000
             status = rng.choices(["successful", "failed", "pending"], weights=[93, 4, 3])[0]
             add_txn(cid, dev_id, ts, tx_type, amt, status)
+
+    # Deterministically top up normal baseline login events & transactions to exact blueprint targets
+    # Kept strictly inside Sep 1 - Oct 28 so baseline topping never triggers Oct 31 peak risk windows
+    topup_login_idx = 0
+    while len(logins) < 3000:
+        cid = normal_ids[topup_login_idx % len(normal_ids)]
+        dev_id = rng.choice(customer_devices[cid])["device_id"]
+        ts = PERIOD_START + timedelta(
+            days=rng.randint(0, 57),
+            hours=rng.randint(7, 22),
+            minutes=rng.randint(0, 59),
+        )
+        add_login(cid, dev_id, ts, "success")
+        topup_login_idx += 1
+    assert len(logins) == 3000, f"Expected 3000 baseline logins, got {len(logins)}"
+
+    topup_txn_idx = 0
+    while len(txns) < 2500:
+        cid = normal_ids[topup_txn_idx % len(normal_ids)]
+        dev_id = rng.choice(customer_devices[cid])["device_id"]
+        ts = PERIOD_START + timedelta(
+            days=rng.randint(0, 57),
+            hours=rng.randint(7, 22),
+            minutes=rng.randint(0, 59),
+        )
+        tx_type = rng.choices(
+            ["top_up", "wallet_purchase", "transfer", "withdrawal"],
+            weights=[30, 38, 22, 10],
+        )[0]
+        amt = rng.randint(25, 220) * 1000
+        add_txn(cid, dev_id, ts, tx_type, amt, "successful")
+        topup_txn_idx += 1
+    assert len(txns) == 2500, f"Expected 2500 baseline transactions, got {len(txns)}"
 
     # Inject valid normalization imperfections (casing, whitespace, mixed timestamps)
     for i in rng.sample(range(len(logins)), min(35, len(logins))):
@@ -793,18 +827,113 @@ def generate_dataset(seed: int = 42, out_dir: Path = DEFAULT_OUT_DIR) -> dict[st
         ),
     }
 
+    dataset_meta = {
+        "customers.csv": {
+            "expected_record_count": 300,
+            "baseline_generated_count": 300,
+            "duplicates_injected": 0,
+            "invalid_injected": 2,
+            "primary_key": "customer_id",
+            "date_range": {"start": "2026-08-01T00:00:00Z", "end": "2026-10-31T23:59:59Z"},
+            "injected_issues": ["missing_customer_id", "invalid_timestamp", "inconsistent_casing_or_whitespace"],
+        },
+        "devices.csv": {
+            "expected_record_count": 450,
+            "baseline_generated_count": 450,
+            "duplicates_injected": 0,
+            "invalid_injected": 6,
+            "primary_key": "device_id",
+            "date_range": {"start": fmt_iso_z(PERIOD_START), "end": "2026-10-31T23:59:59Z"},
+            "injected_issues": ["missing_customer_id", "unknown_customer_reference", "shared_device_fingerprints"],
+        },
+        "login_events.csv": {
+            "expected_record_count": 3000,
+            "baseline_generated_count": 3000,
+            "duplicates_injected": imperfections["duplicate_login_events"],
+            "invalid_injected": (
+                imperfections["missing_customer_id_logins"]
+                + imperfections["unknown_customer_id_logins"]
+                + imperfections["unknown_device_id_logins"]
+                + imperfections["invalid_timestamp_logins"]
+                + imperfections["invalid_login_status"]
+            ),
+            "primary_key": "event_id",
+            "date_range": {"start": fmt_iso_z(PERIOD_START), "end": "2026-10-31T23:59:59Z"},
+            "injected_issues": [
+                "duplicate_event_ids",
+                "inconsistent_casing_or_whitespace",
+                "mixed_valid_timestamps",
+                "missing_customer_id",
+                "unknown_customer_reference",
+                "missing_device_id",
+                "unknown_device_reference",
+                "invalid_timestamp",
+                "invalid_login_status",
+            ],
+        },
+        "transactions.csv": {
+            "expected_record_count": 2500,
+            "baseline_generated_count": 2500,
+            "duplicates_injected": imperfections["duplicate_transactions"],
+            "invalid_injected": (
+                imperfections["missing_customer_id_transactions"]
+                + imperfections["unknown_customer_id_transactions"]
+                + imperfections["unknown_device_id_transactions"]
+                + imperfections["negative_or_zero_amount_transactions"]
+                + imperfections["non_numeric_amount_transactions"]
+                + imperfections["invalid_timestamp_transactions"]
+                + imperfections["unknown_transaction_type"]
+            ),
+            "primary_key": "transaction_id",
+            "date_range": {"start": fmt_iso_z(PERIOD_START), "end": "2026-10-31T23:59:59Z"},
+            "injected_issues": [
+                "duplicate_transaction_ids",
+                "inconsistent_casing_or_whitespace",
+                "mixed_valid_timestamps",
+                "missing_customer_id",
+                "unknown_customer_reference",
+                "unknown_device_reference",
+                "negative_or_zero_amount",
+                "non_numeric_amount",
+                "invalid_timestamp",
+                "unknown_transaction_type",
+            ],
+        },
+        "reviewed_outcomes.csv": {
+            "expected_record_count": 40,
+            "baseline_generated_count": 40,
+            "duplicates_injected": 0,
+            "invalid_injected": imperfections["invalid_reviewed_outcomes"],
+            "primary_key": "review_id",
+            "date_range": {"start": "2026-11-01T00:00:00Z", "end": fmt_iso_z(REVIEW_END)},
+            "injected_issues": ["invalid_review_outcome", "pre_period_review_date"],
+        },
+    }
+
     file_stats: dict[str, Any] = {}
     for fname, (headers, rows) in files.items():
         path = out_dir / fname
         write_csv(path, headers, rows)
+        meta = dataset_meta[fname]
         file_stats[fname] = {
+            "dataset_name": fname.replace(".csv", ""),
+            "file_path": path.as_posix(),
+            "expected_record_count": meta["expected_record_count"],
+            "baseline_generated_count": meta["baseline_generated_count"],
+            "duplicates_injected": meta["duplicates_injected"],
+            "invalid_injected": meta["invalid_injected"],
+            "actual_record_count": len(rows),
             "row_count": len(rows),
+            "primary_key": meta["primary_key"],
+            "date_range": meta["date_range"],
+            "injected_issues": meta["injected_issues"],
             "sha256": sha256_file(path),
             "columns": headers,
         }
 
     manifest = {
         "dataset_name": "RiskRadar Synthetic Wallet Risk Dataset",
+        "dataset_version": "1.0.0",
         "generator": "scripts/generate_data.py",
         "seed": seed,
         "generated_at_utc": "2026-12-27T00:00:00Z",
@@ -844,7 +973,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate reproducible synthetic datasets for RiskRadar.")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for deterministic generation.")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for raw CSV files.")
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Explicitly allow overwriting existing CSV datasets in output-dir.",
+    )
     args = parser.parse_args()
+
+    expected_files = [
+        "customers.csv",
+        "devices.csv",
+        "login_events.csv",
+        "transactions.csv",
+        "reviewed_outcomes.csv",
+    ]
+    existing = [f for f in expected_files if (args.output_dir / f).exists()]
+    if existing and not args.overwrite:
+        print(
+            f"Refusing to overwrite existing dataset files in {args.output_dir}: {', '.join(existing)}.\n"
+            "Re-run with --overwrite to regenerate safely."
+        )
+        raise SystemExit(1)
 
     manifest = generate_dataset(seed=args.seed, out_dir=args.output_dir)
     print(f"Generated RiskRadar synthetic dataset (seed={manifest['seed']}) in {args.output_dir}")
