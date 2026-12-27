@@ -26,9 +26,9 @@
               "LOGIN-00010"
             ],
             "transaction_ids": [
+              "TXN-00009",
               "TXN-00010",
-              "TXN-00011",
-              "TXN-00012"
+              "TXN-00011"
             ]
           }
         },
@@ -58,14 +58,13 @@
           "severity": "medium",
           "points": 15.0,
           "evidence": {
-            "topup_amount_24h": 2329000.0,
+            "topup_amount_24h": 2024000.0,
             "threshold": 1000000.0,
             "transaction_ids": [
               "TXN-00005",
               "TXN-00006",
               "TXN-00007",
-              "TXN-00008",
-              "TXN-00009"
+              "TXN-00008"
             ]
           }
         },
@@ -76,14 +75,13 @@
           "severity": "medium",
           "points": 15.0,
           "evidence": {
-            "topups_1h": 5,
+            "topups_1h": 4,
             "threshold": 3,
             "transaction_ids": [
               "TXN-00005",
               "TXN-00006",
               "TXN-00007",
-              "TXN-00008",
-              "TXN-00009"
+              "TXN-00008"
             ]
           }
         },
@@ -94,19 +92,20 @@
           "severity": "high",
           "points": 15.0,
           "evidence": {
-            "rapid_transactions_10m": 4,
-            "high_value_transactions_24h": 3,
+            "rapid_transactions_10m": 3,
+            "high_value_transactions_24h": 5,
             "high_value_threshold": 500000.0,
             "rapid_tx_ids": [
               "TXN-00009",
               "TXN-00010",
-              "TXN-00011",
-              "TXN-00012"
+              "TXN-00011"
             ],
             "high_value_tx_ids": [
+              "TXN-00005",
+              "TXN-00006",
+              "TXN-00009",
               "TXN-00010",
-              "TXN-00011",
-              "TXN-00012"
+              "TXN-00011"
             ]
           }
         },
@@ -154,17 +153,17 @@
         "new_devices_7d": 1,
         "unique_devices_30d": 2,
         "shared_device_accounts": 2,
-        "topups_1h": 5,
-        "topup_amount_24h": 2329000.0,
-        "high_value_transactions_24h": 3,
-        "rapid_transactions_10m": 4,
+        "topups_1h": 4,
+        "topup_amount_24h": 2024000.0,
+        "high_value_transactions_24h": 5,
+        "rapid_transactions_10m": 3,
         "failed_login_to_purchase": false,
         "new_device_failed_login_high_value_seq": true,
-        "event_count_total_prior": 33
+        "event_count_total_prior": 32
       },
       "requires_human_review": true,
       "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
-      "computed_at": "2026-12-27T03:28:10Z"
+      "computed_at": "2026-12-27T03:54:15Z"
     },
     "history": [
       {
@@ -186,7 +185,7 @@
       {
         "snapshot_id": 601,
         "as_of": "2026-10-15T23:59:59Z",
-        "score": 60.0,
+        "score": 75.0,
         "category": "high",
         "method_version": "risk-rules-v1.0",
         "observation_status": "sufficient"
@@ -238,7 +237,7 @@
       },
       "requires_human_review": true,
       "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
-      "computed_at": "2026-12-27T03:28:10Z"
+      "computed_at": "2026-12-27T03:54:15Z"
     },
     "history": [
       {
@@ -312,7 +311,7 @@
       },
       "requires_human_review": true,
       "disclaimer": "Risk score represents operational investigation priority, NOT a fraud probability.",
-      "computed_at": "2026-12-27T03:28:10Z"
+      "computed_at": "2026-12-27T03:54:15Z"
     },
     "history": [
       {

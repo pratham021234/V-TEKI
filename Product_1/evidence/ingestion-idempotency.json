@@ -1,0 +1,21 @@
+{
+  "first_run_id": "ING-001",
+  "first_run_inserted": 6290,
+  "first_run_duplicates_skipped": 85,
+  "first_run_quarantined_new": 131,
+  "second_run_id": "ING-002",
+  "second_run_inserted": 0,
+  "second_run_duplicates_skipped": 6375,
+  "second_run_quarantined_new": 0,
+  "second_run_conflicts": 0,
+  "database_counts_unchanged": {
+    "customers": 300,
+    "devices": 450,
+    "login_events": 3000,
+    "transactions": 2500,
+    "reviewed_outcomes": 40,
+    "quarantine_records": 131,
+    "ingestion_runs": 2
+  },
+  "idempotent": true
+}

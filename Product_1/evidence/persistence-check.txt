@@ -1,19 +1,11 @@
 RISKRADAR PERSISTENCE VERIFICATION
 ==================================
-Database file: D:\Projects\V-TEKI\Product_1\data\riskradar.db
-Verified by disposing SQLAlchemy engine and reopening a fresh engine connection.
-
   customers: 300
-  devices: 469
-  login_events: 2909
-  transactions: 2371
+  devices: 450
+  login_events: 3000
+  transactions: 2500
   reviewed_outcomes: 40
-  ingestion_runs: 2
   quarantine_records: 131
   risk_snapshots: 1500
   audit_logs: 8
-
-Idempotency verification:
-  Run 1 (ING-001): inserted=6089, duplicates_skipped=85, quarantined_new=131
-  Run 2 (ING-002): inserted=0, duplicates_skipped=6174, quarantined_new=0
-  Result: PASS (zero double-counting on repeated ingestion)
+Idempotency: PASS (Run 2 inserted=0, quarantined_new=0)

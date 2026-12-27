@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from typing import Any, Optional
 
 from app.core.constants import (
@@ -231,14 +232,14 @@ def validate_transaction_row(
 
     raw_amount = normalize_text(raw.get("amount"))
     try:
-        amount = float(raw_amount)
-    except ValueError:
+        amount = Decimal(raw_amount).quantize(Decimal("0.01"))
+    except (InvalidOperation, ValueError):
         return ValidationResult(
             False,
             reason_code="INVALID_AMOUNT",
             reason_description=f"Non-numeric transaction amount: {raw_amount!r}",
         )
-    if amount <= 0:
+    if amount <= Decimal("0.00"):
         return ValidationResult(
             False,
             reason_code="NEGATIVE_OR_ZERO_AMOUNT",
@@ -270,7 +271,7 @@ def validate_transaction_row(
             "device_id": did,
             "transaction_timestamp": tx_timestamp,
             "transaction_type": tx_type,
-            "amount": round(amount, 2),
+            "amount": amount,
             "currency": currency,
             "status": status,
             "merchant_id": normalize_id(raw.get("merchant_id")),

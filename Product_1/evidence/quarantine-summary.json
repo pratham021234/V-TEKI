@@ -1,0 +1,23 @@
+{
+  "total_quarantined_records": 131,
+  "by_reason_code": {
+    "MISSING_CUSTOMER_ID": 38,
+    "INVALID_TIMESTAMP": 23,
+    "UNKNOWN_CUSTOMER_REFERENCE": 18,
+    "UNKNOWN_DEVICE_REFERENCE": 13,
+    "NEGATIVE_OR_ZERO_AMOUNT": 12,
+    "UNKNOWN_TRANSACTION_TYPE": 8,
+    "INVALID_LOGIN_STATUS": 8,
+    "INVALID_AMOUNT": 5,
+    "MISSING_DEVICE_ID": 4,
+    "PRE_PERIOD_REVIEW_DATE": 1,
+    "INVALID_REVIEW_OUTCOME": 1
+  },
+  "by_source_file": {
+    "customers.csv": 2,
+    "devices.csv": 6,
+    "login_events.csv": 56,
+    "reviewed_outcomes.csv": 2,
+    "transactions.csv": 65
+  }
+}

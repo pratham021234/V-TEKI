@@ -29,7 +29,7 @@
     "top_k_overlap_count": 15,
     "top_k_overlap_pct": 75.0,
     "top_k_jaccard": 0.6,
-    "spearman_rank_correlation": 0.6307,
+    "spearman_rank_correlation": 0.6404,
     "spearman_p_value": 0.0
   },
   "top_k_overlap_customers": [
@@ -51,27 +51,27 @@
   ],
   "rules_only_top_k": [
     "CUST-1021",
+    "CUST-1024",
     "CUST-1027",
     "CUST-1030",
-    "CUST-1033",
-    "CUST-1036"
+    "CUST-1033"
   ],
   "anomaly_only_top_k": [
     "CUST-1016",
-    "CUST-1023",
-    "CUST-1053",
-    "CUST-1056",
-    "CUST-1248"
+    "CUST-1044",
+    "CUST-1049",
+    "CUST-1118",
+    "CUST-1249"
   ],
   "agreement_distribution": {
-    "both_flagged": 25,
-    "rules_only": 9,
-    "anomaly_only": 19,
-    "neither": 235
+    "both_flagged": 27,
+    "rules_only": 8,
+    "anomaly_only": 16,
+    "neither": 237
   },
   "rule_category_distribution": {
-    "low": 254,
-    "medium": 19,
+    "low": 253,
+    "medium": 20,
     "critical": 10,
     "high": 5
   },
@@ -80,7 +80,106 @@
       "customer_id": "CUST-1001",
       "rule_score": 100.0,
       "rule_category": "critical",
+      "anomaly_score": 90.01,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (high_value_transactions_24h (z=+5.1), shared_device_accounts (z=+5.0)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS",
+        "SHARED_DEVICE_WITH_SIGNALS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 5.0,
+          "z_score": 5.09
+        },
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1002",
+      "rule_score": 100.0,
+      "rule_category": "critical",
       "anomaly_score": 100.0,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (high_value_transactions_24h (z=+5.1), shared_device_accounts (z=+5.0)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS",
+        "SHARED_DEVICE_WITH_SIGNALS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 5.0,
+          "z_score": 5.09
+        },
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1003",
+      "rule_score": 100.0,
+      "rule_category": "critical",
+      "anomaly_score": 78.81,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), high_value_transactions_24h (z=+4.0)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS",
+        "SHARED_DEVICE_WITH_SIGNALS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "shared_device_accounts",
+          "value": 2.0,
+          "z_score": 5.04
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1004",
+      "rule_score": 100.0,
+      "rule_category": "critical",
+      "anomaly_score": 85.92,
       "agreement_group": "both_flagged",
       "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), topups_1h (z=+4.7)).",
       "reason_codes": [
@@ -100,111 +199,12 @@
         {
           "feature": "topups_1h",
           "value": 5.0,
-          "z_score": 4.65
+          "z_score": 4.72
         },
         {
           "feature": "topup_amount_24h",
-          "value": 2329000.0,
-          "z_score": 4.26
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1002",
-      "rule_score": 100.0,
-      "rule_category": "critical",
-      "anomaly_score": 90.29,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (high_value_transactions_24h (z=+5.9), shared_device_accounts (z=+5.0)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS",
-        "SHARED_DEVICE_WITH_SIGNALS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 6.0,
-          "z_score": 5.87
-        },
-        {
-          "feature": "shared_device_accounts",
-          "value": 2.0,
-          "z_score": 5.04
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 2122000.0,
-          "z_score": 3.85
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1003",
-      "rule_score": 100.0,
-      "rule_category": "critical",
-      "anomaly_score": 94.13,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), high_value_transactions_24h (z=+3.8)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS",
-        "SHARED_DEVICE_WITH_SIGNALS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "shared_device_accounts",
-          "value": 2.0,
-          "z_score": 5.04
-        },
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 4.0,
-          "z_score": 3.84
-        },
-        {
-          "feature": "topups_1h",
-          "value": 4.0,
-          "z_score": 3.65
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1004",
-      "rule_score": 100.0,
-      "rule_category": "critical",
-      "anomaly_score": 91.65,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), high_value_transactions_24h (z=+3.8)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS",
-        "SHARED_DEVICE_WITH_SIGNALS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "shared_device_accounts",
-          "value": 2.0,
-          "z_score": 5.04
-        },
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 4.0,
-          "z_score": 3.84
-        },
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
+          "value": 2328000.0,
+          "z_score": 4.23
         }
       ]
     },
@@ -212,9 +212,9 @@
       "customer_id": "CUST-1005",
       "rule_score": 100.0,
       "rule_category": "critical",
-      "anomaly_score": 91.18,
+      "anomaly_score": 82.64,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), high_value_transactions_24h (z=+4.9)).",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), topups_1h (z=+4.7)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
         "RAPID_TOPUPS",
@@ -230,14 +230,14 @@
           "z_score": 5.04
         },
         {
-          "feature": "high_value_transactions_24h",
-          "value": 5.0,
-          "z_score": 4.86
-        },
-        {
           "feature": "topups_1h",
           "value": 5.0,
-          "z_score": 4.65
+          "z_score": 4.72
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 2289000.0,
+          "z_score": 4.15
         }
       ]
     },
@@ -245,9 +245,9 @@
       "customer_id": "CUST-1006",
       "rule_score": 100.0,
       "rule_category": "critical",
-      "anomaly_score": 93.49,
+      "anomaly_score": 84.59,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (high_value_transactions_24h (z=+5.9), shared_device_accounts (z=+5.0)).",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS, SHARED_DEVICE_WITH_SIGNALS) and feature profile is unusual (shared_device_accounts (z=+5.0), new_devices_7d (z=+3.0)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
         "RAPID_TOPUPS",
@@ -258,40 +258,142 @@
       ],
       "top_feature_drivers": [
         {
-          "feature": "high_value_transactions_24h",
-          "value": 6.0,
-          "z_score": 5.87
-        },
-        {
           "feature": "shared_device_accounts",
           "value": 2.0,
           "z_score": 5.04
         },
         {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 3.0,
+          "z_score": 2.96
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1007",
+      "rule_score": 90.0,
+      "rule_category": "critical",
+      "anomaly_score": 82.39,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (topups_1h (z=+4.7), high_value_transactions_24h (z=+4.0)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
+          "value": 5.0,
+          "z_score": 4.72
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
           "feature": "topup_amount_24h",
-          "value": 2551000.0,
-          "z_score": 4.7
+          "value": 2153000.0,
+          "z_score": 3.88
         }
       ]
     },
     {
-      "customer_id": "CUST-1053",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 92.48,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
-      "reason_codes": [],
+      "customer_id": "CUST-1008",
+      "rule_score": 90.0,
+      "rule_category": "critical",
+      "anomaly_score": 76.09,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+4.0), topups_1h (z=+3.7)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
       "top_feature_drivers": [
         {
-          "feature": "unique_devices_30d",
-          "value": 5.0,
-          "z_score": 4.3
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
         },
         {
-          "feature": "failed_logins_7d",
-          "value": 12.0,
-          "z_score": 3.79
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1889000.0,
+          "z_score": 3.36
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1009",
+      "rule_score": 90.0,
+      "rule_category": "critical",
+      "anomaly_score": 73.08,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+4.0), topups_1h (z=+3.7)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "topups_1h",
+          "value": 4.0,
+          "z_score": 3.7
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1768000.0,
+          "z_score": 3.12
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1010",
+      "rule_score": 90.0,
+      "rule_category": "critical",
+      "anomaly_score": 84.52,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+4.0), failed_logins_24h (z=+3.4)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TOPUPS",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 8.0,
+          "z_score": 3.35
         },
         {
           "feature": "new_devices_7d",
@@ -301,36 +403,41 @@
       ]
     },
     {
-      "customer_id": "CUST-1056",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 92.48,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
-      "reason_codes": [],
+      "customer_id": "CUST-1012",
+      "rule_score": 75.0,
+      "rule_category": "high",
+      "anomaly_score": 89.93,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+6.2), topup_amount_24h (z=+4.5)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
+        "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
       "top_feature_drivers": [
         {
-          "feature": "unique_devices_30d",
-          "value": 5.0,
-          "z_score": 4.3
+          "feature": "high_value_transactions_24h",
+          "value": 6.0,
+          "z_score": 6.15
         },
         {
-          "feature": "failed_logins_7d",
-          "value": 12.0,
-          "z_score": 3.79
+          "feature": "topup_amount_24h",
+          "value": 2476000.0,
+          "z_score": 4.52
         },
         {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
+          "feature": "rapid_transactions_10m",
+          "value": 4.0,
+          "z_score": 3.71
         }
       ]
     },
     {
-      "customer_id": "CUST-1248",
+      "customer_id": "CUST-1249",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 90.35,
+      "anomaly_score": 88.23,
       "agreement_group": "anomaly_only",
       "interpretation": "Unusual feature combination (failed_login_to_purchase (z=+16.9)) without crossing hard rule thresholds.",
       "reason_codes": [],
@@ -343,15 +450,14 @@
       ]
     },
     {
-      "customer_id": "CUST-1008",
-      "rule_score": 90.0,
-      "rule_category": "critical",
-      "anomaly_score": 90.03,
+      "customer_id": "CUST-1013",
+      "rule_score": 75.0,
+      "rule_category": "high",
+      "anomaly_score": 85.61,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+4.9), topups_1h (z=+4.7)).",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+5.1), topup_amount_24h (z=+4.6)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
         "SUSPICIOUS_DEVICE_SEQUENCE",
         "HIGH_TOPUP_AMOUNT",
         "RAPID_TRANSACTIONS"
@@ -360,113 +466,17 @@
         {
           "feature": "high_value_transactions_24h",
           "value": 5.0,
-          "z_score": 4.86
-        },
-        {
-          "feature": "topups_1h",
-          "value": 5.0,
-          "z_score": 4.65
+          "z_score": 5.09
         },
         {
           "feature": "topup_amount_24h",
-          "value": 2411000.0,
-          "z_score": 4.42
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1007",
-      "rule_score": 90.0,
-      "rule_category": "critical",
-      "anomaly_score": 85.62,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (topups_1h (z=+3.6), new_devices_7d (z=+3.0)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 4.0,
-          "z_score": 3.65
+          "value": 2505000.0,
+          "z_score": 4.58
         },
         {
           "feature": "new_devices_7d",
           "value": 1.0,
           "z_score": 3.05
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 7.0,
-          "z_score": 2.95
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1009",
-      "rule_score": 90.0,
-      "rule_category": "critical",
-      "anomaly_score": 86.77,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (topups_1h (z=+3.6), failed_logins_24h (z=+3.4)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 4.0,
-          "z_score": 3.65
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 8.0,
-          "z_score": 3.43
-        },
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1010",
-      "rule_score": 90.0,
-      "rule_category": "critical",
-      "anomaly_score": 86.38,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TOPUPS, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+5.9), topup_amount_24h (z=+3.8)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TOPUPS",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 6.0,
-          "z_score": 5.87
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 2079000.0,
-          "z_score": 3.76
-        },
-        {
-          "feature": "topups_1h",
-          "value": 4.0,
-          "z_score": 3.65
         }
       ]
     },
@@ -474,40 +484,9 @@
       "customer_id": "CUST-1011",
       "rule_score": 75.0,
       "rule_category": "high",
-      "anomaly_score": 89.76,
+      "anomaly_score": 79.92,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+5.9), topup_amount_24h (z=+4.7)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 6.0,
-          "z_score": 5.87
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 2533000.0,
-          "z_score": 4.66
-        },
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 4.0,
-          "z_score": 3.81
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1013",
-      "rule_score": 75.0,
-      "rule_category": "high",
-      "anomaly_score": 87.17,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+3.8), topup_amount_24h (z=+3.6)).",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+4.0), failed_logins_24h (z=+3.4)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
         "SUSPICIOUS_DEVICE_SEQUENCE",
@@ -518,12 +497,12 @@
         {
           "feature": "high_value_transactions_24h",
           "value": 4.0,
-          "z_score": 3.84
+          "z_score": 4.02
         },
         {
-          "feature": "topup_amount_24h",
-          "value": 2018000.0,
-          "z_score": 3.64
+          "feature": "failed_logins_24h",
+          "value": 8.0,
+          "z_score": 3.35
         },
         {
           "feature": "new_devices_7d",
@@ -533,12 +512,12 @@
       ]
     },
     {
-      "customer_id": "CUST-1023",
+      "customer_id": "CUST-1044",
       "rule_score": 30.0,
       "rule_category": "medium",
-      "anomaly_score": 82.31,
+      "anomaly_score": 76.29,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+1.8)).",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.3)).",
       "reason_codes": [
         "RAPID_TOPUPS",
         "HIGH_TOPUP_AMOUNT"
@@ -547,43 +526,12 @@
         {
           "feature": "topups_1h",
           "value": 3.0,
-          "z_score": 2.65
+          "z_score": 2.69
         },
         {
           "feature": "topup_amount_24h",
-          "value": 1096000.0,
-          "z_score": 1.81
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1012",
-      "rule_score": 75.0,
-      "rule_category": "high",
-      "anomaly_score": 71.45,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (high_value_transactions_24h (z=+3.8), new_devices_7d (z=+3.0)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "HIGH_TOPUP_AMOUNT",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 4.0,
-          "z_score": 3.84
-        },
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
-        },
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 3.0,
-          "z_score": 2.76
+          "value": 1351000.0,
+          "z_score": 2.3
         }
       ]
     },
@@ -591,13 +539,43 @@
       "customer_id": "CUST-1014",
       "rule_score": 75.0,
       "rule_category": "high",
-      "anomaly_score": 73.29,
+      "anomaly_score": 70.02,
       "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (new_devices_7d (z=+3.0), topup_amount_24h (z=+2.0)).",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, HIGH_TOPUP_AMOUNT, RAPID_TRANSACTIONS) and feature profile is unusual (topup_amount_24h (z=+4.3), high_value_transactions_24h (z=+4.0)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
         "SUSPICIOUS_DEVICE_SEQUENCE",
         "HIGH_TOPUP_AMOUNT",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topup_amount_24h",
+          "value": 2368000.0,
+          "z_score": 4.31
+        },
+        {
+          "feature": "high_value_transactions_24h",
+          "value": 4.0,
+          "z_score": 4.02
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1015",
+      "rule_score": 60.0,
+      "rule_category": "high",
+      "anomaly_score": 74.58,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, RAPID_TRANSACTIONS) and feature profile is unusual (new_devices_7d (z=+3.0), failed_logins_24h (z=+2.4)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "SUSPICIOUS_DEVICE_SEQUENCE",
         "RAPID_TRANSACTIONS"
       ],
       "top_feature_drivers": [
@@ -607,14 +585,14 @@
           "z_score": 3.05
         },
         {
-          "feature": "topup_amount_24h",
-          "value": 1209000.0,
-          "z_score": 2.03
+          "feature": "failed_logins_24h",
+          "value": 6.0,
+          "z_score": 2.4
         },
         {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
+          "feature": "high_value_transactions_24h",
+          "value": 2.0,
+          "z_score": 1.9
         }
       ]
     },
@@ -622,9 +600,9 @@
       "customer_id": "CUST-1016",
       "rule_score": 20.0,
       "rule_category": "low",
-      "anomaly_score": 74.38,
+      "anomaly_score": 74.22,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+2.0)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+1.9)) without crossing hard rule thresholds.",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE"
       ],
@@ -637,87 +615,43 @@
         {
           "feature": "failed_logins_24h",
           "value": 5.0,
-          "z_score": 1.98
+          "z_score": 1.93
         },
         {
           "feature": "rapid_transactions_10m",
           "value": 2.0,
-          "z_score": 1.7
+          "z_score": 1.65
         }
       ]
     },
     {
-      "customer_id": "CUST-1015",
-      "rule_score": 60.0,
-      "rule_category": "high",
-      "anomaly_score": 73.2,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, SUSPICIOUS_DEVICE_SEQUENCE, RAPID_TRANSACTIONS) and feature profile is unusual (new_devices_7d (z=+3.0), failed_logins_24h (z=+2.5)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "SUSPICIOUS_DEVICE_SEQUENCE",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 6.0,
-          "z_score": 2.46
-        },
-        {
-          "feature": "high_value_transactions_24h",
-          "value": 2.0,
-          "z_score": 1.81
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1041",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 70.58,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.0)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1173000.0,
-          "z_score": 1.96
-        }
-      ]
+      "customer_id": "CUST-1118",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 69.37,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (no strong feature outliers) without crossing hard rule thresholds.",
+      "reason_codes": [],
+      "top_feature_drivers": []
     },
     {
       "customer_id": "CUST-1049",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -730,20 +664,20 @@
       "customer_id": "CUST-1050",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -756,20 +690,20 @@
       "customer_id": "CUST-1051",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -782,20 +716,46 @@
       "customer_id": "CUST-1052",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1053",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 69.35,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
+      "reason_codes": [],
+      "top_feature_drivers": [
+        {
+          "feature": "unique_devices_30d",
+          "value": 5.0,
+          "z_score": 4.41
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 12.0,
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -808,20 +768,20 @@
       "customer_id": "CUST-1054",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -834,20 +794,46 @@
       "customer_id": "CUST-1055",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
+        },
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1056",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 69.35,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
+      "reason_codes": [],
+      "top_feature_drivers": [
+        {
+          "feature": "unique_devices_30d",
+          "value": 5.0,
+          "z_score": 4.41
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 12.0,
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -860,20 +846,20 @@
       "customer_id": "CUST-1057",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
@@ -886,427 +872,25 @@
       "customer_id": "CUST-1058",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 68.26,
+      "anomaly_score": 69.35,
       "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.3), failed_logins_7d (z=+3.8)) without crossing hard rule thresholds.",
+      "interpretation": "Unusual feature combination (unique_devices_30d (z=+4.4), failed_logins_7d (z=+3.7)) without crossing hard rule thresholds.",
       "reason_codes": [],
       "top_feature_drivers": [
         {
           "feature": "unique_devices_30d",
           "value": 5.0,
-          "z_score": 4.3
+          "z_score": 4.41
         },
         {
           "feature": "failed_logins_7d",
           "value": 12.0,
-          "z_score": 3.79
+          "z_score": 3.74
         },
         {
           "feature": "new_devices_7d",
           "value": 1.0,
           "z_score": 3.05
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1029",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 67.81,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.2)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1299000.0,
-          "z_score": 2.21
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1032",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 67.81,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.2)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1299000.0,
-          "z_score": 2.21
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1018",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 65.86,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+2.5)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 6.0,
-          "z_score": 2.46
-        },
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 2.0,
-          "z_score": 1.7
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1025",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 65.43,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (failed_logins_24h (z=+3.0), failed_logins_7d (z=+2.0)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 7.0,
-          "z_score": 2.95
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 7.0,
-          "z_score": 2.04
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1037",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 65.43,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (failed_logins_24h (z=+3.0), failed_logins_7d (z=+2.0)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 7.0,
-          "z_score": 2.95
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 7.0,
-          "z_score": 2.04
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1043",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 65.43,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (failed_logins_24h (z=+3.0), failed_logins_7d (z=+2.0)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 7.0,
-          "z_score": 2.95
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 7.0,
-          "z_score": 2.04
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1046",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 65.43,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (failed_logins_24h (z=+3.0), failed_logins_7d (z=+2.0)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 7.0,
-          "z_score": 2.95
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 7.0,
-          "z_score": 2.04
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1038",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 65.23,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.0)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1205000.0,
-          "z_score": 2.03
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1047",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 62.18,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.2)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1271000.0,
-          "z_score": 2.16
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1017",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 62.06,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+2.0)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "new_devices_7d",
-          "value": 1.0,
-          "z_score": 3.05
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 2.0,
-          "z_score": 1.7
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1024",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 60.76,
-      "agreement_group": "anomaly_only",
-      "interpretation": "Unusual feature combination (failed_logins_24h (z=+2.0), rapid_transactions_10m (z=+1.7)) without crossing hard rule thresholds.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 2.0,
-          "z_score": 1.7
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1044",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 57.26,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.1)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1233000.0,
-          "z_score": 2.08
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1026",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 55.76,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.6), topup_amount_24h (z=+2.1)).",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1240000.0,
-          "z_score": 2.1
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1033",
-      "rule_score": 35.0,
-      "rule_category": "medium",
-      "anomaly_score": 55.49,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS) and feature profile is unusual (rapid_transactions_10m (z=+2.8), failed_logins_24h (z=+2.0)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 3.0,
-          "z_score": 2.76
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1021",
-      "rule_score": 35.0,
-      "rule_category": "medium",
-      "anomaly_score": 55.12,
-      "agreement_group": "both_flagged",
-      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS) and feature profile is unusual (rapid_transactions_10m (z=+2.8), failed_logins_24h (z=+2.0)).",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 3.0,
-          "z_score": 2.76
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1020",
-      "rule_score": 30.0,
-      "rule_category": "medium",
-      "anomaly_score": 53.46,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT), but multi-feature profile is less isolated globally.",
-      "reason_codes": [
-        "RAPID_TOPUPS",
-        "HIGH_TOPUP_AMOUNT"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "topups_1h",
-          "value": 3.0,
-          "z_score": 2.65
-        },
-        {
-          "feature": "topup_amount_24h",
-          "value": 1253000.0,
-          "z_score": 2.12
         }
       ]
     },
@@ -1314,9 +898,9 @@
       "customer_id": "CUST-1035",
       "rule_score": 30.0,
       "rule_category": "medium",
-      "anomaly_score": 52.73,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT), but multi-feature profile is less isolated globally.",
+      "anomaly_score": 67.26,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.0)).",
       "reason_codes": [
         "RAPID_TOPUPS",
         "HIGH_TOPUP_AMOUNT"
@@ -1325,41 +909,84 @@
         {
           "feature": "topups_1h",
           "value": 3.0,
-          "z_score": 2.65
+          "z_score": 2.69
         },
         {
           "feature": "topup_amount_24h",
-          "value": 1251000.0,
-          "z_score": 2.12
+          "value": 1216000.0,
+          "z_score": 2.03
         }
       ]
     },
     {
-      "customer_id": "CUST-1042",
-      "rule_score": 35.0,
+      "customer_id": "CUST-1032",
+      "rule_score": 30.0,
       "rule_category": "medium",
-      "anomaly_score": 48.41,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "anomaly_score": 66.19,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.2)).",
       "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
       ],
       "top_feature_drivers": [
         {
-          "feature": "rapid_transactions_10m",
+          "feature": "topups_1h",
           "value": 3.0,
-          "z_score": 2.76
+          "z_score": 2.69
         },
         {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
+          "feature": "topup_amount_24h",
+          "value": 1324000.0,
+          "z_score": 2.25
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1047",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 63.03,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.0)).",
+      "reason_codes": [
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
         },
         {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
+          "feature": "topup_amount_24h",
+          "value": 1221000.0,
+          "z_score": 2.04
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1041",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 62.1,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.0)).",
+      "reason_codes": [
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1220000.0,
+          "z_score": 2.04
         }
       ]
     },
@@ -1367,9 +994,9 @@
       "customer_id": "CUST-1036",
       "rule_score": 35.0,
       "rule_category": "medium",
-      "anomaly_score": 46.39,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "anomaly_score": 61.46,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS) and feature profile is unusual (rapid_transactions_10m (z=+2.7), failed_logins_24h (z=+1.9)).",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE",
         "RAPID_TRANSACTIONS"
@@ -1378,184 +1005,216 @@
         {
           "feature": "rapid_transactions_10m",
           "value": 3.0,
-          "z_score": 2.76
+          "z_score": 2.68
         },
         {
           "feature": "failed_logins_24h",
           "value": 5.0,
-          "z_score": 1.98
+          "z_score": 1.93
         },
         {
           "feature": "failed_logins_7d",
           "value": 5.0,
-          "z_score": 1.33
+          "z_score": 1.31
         }
       ]
     },
     {
-      "customer_id": "CUST-1039",
-      "rule_score": 35.0,
+      "customer_id": "CUST-1026",
+      "rule_score": 30.0,
       "rule_category": "medium",
-      "anomaly_score": 46.39,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "anomaly_score": 60.86,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.2)).",
       "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
       ],
       "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1309000.0,
+          "z_score": 2.22
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1018",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 60.34,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+1.9)) without crossing hard rule thresholds.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
         {
           "feature": "rapid_transactions_10m",
+          "value": 2.0,
+          "z_score": 1.65
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1017",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 58.93,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (new_devices_7d (z=+3.0), failed_logins_24h (z=+1.9)) without crossing hard rule thresholds.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "new_devices_7d",
+          "value": 1.0,
+          "z_score": 3.05
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 2.0,
+          "z_score": 1.65
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1029",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 58.59,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.2)).",
+      "reason_codes": [
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
           "value": 3.0,
-          "z_score": 2.76
+          "z_score": 2.69
         },
         {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
+          "feature": "topup_amount_24h",
+          "value": 1295000.0,
+          "z_score": 2.19
         }
       ]
     },
     {
-      "customer_id": "CUST-1019",
+      "customer_id": "CUST-1020",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 58.45,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.2)).",
+      "reason_codes": [
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
+        },
+        {
+          "feature": "topup_amount_24h",
+          "value": 1281000.0,
+          "z_score": 2.16
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1037",
       "rule_score": 20.0,
       "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "anomaly_score": 58.34,
+      "agreement_group": "anomaly_only",
+      "interpretation": "Unusual feature combination (failed_logins_24h (z=+2.4), failed_logins_7d (z=+1.7)) without crossing hard rule thresholds.",
       "reason_codes": [
         "FAILED_LOGIN_SPIKE"
       ],
       "top_feature_drivers": [
         {
           "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
+          "value": 6.0,
+          "z_score": 2.4
         },
         {
           "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
+          "value": 6.0,
+          "z_score": 1.66
         }
       ]
     },
     {
-      "customer_id": "CUST-1022",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "customer_id": "CUST-1023",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 57.31,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.1)).",
       "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
       ],
       "top_feature_drivers": [
         {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
         },
         {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
+          "feature": "topup_amount_24h",
+          "value": 1266000.0,
+          "z_score": 2.13
         }
       ]
     },
     {
-      "customer_id": "CUST-1028",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "customer_id": "CUST-1038",
+      "rule_score": 30.0,
+      "rule_category": "medium",
+      "anomaly_score": 57.31,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (RAPID_TOPUPS, HIGH_TOPUP_AMOUNT) and feature profile is unusual (topups_1h (z=+2.7), topup_amount_24h (z=+2.1)).",
       "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
+        "RAPID_TOPUPS",
+        "HIGH_TOPUP_AMOUNT"
       ],
       "top_feature_drivers": [
         {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
+          "feature": "topups_1h",
+          "value": 3.0,
+          "z_score": 2.69
         },
         {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1031",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1034",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1040",
-      "rule_score": 20.0,
-      "rule_category": "low",
-      "anomaly_score": 45.5,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
+          "feature": "topup_amount_24h",
+          "value": 1266000.0,
+          "z_score": 2.13
         }
       ]
     },
@@ -1563,7 +1222,151 @@
       "customer_id": "CUST-1045",
       "rule_score": 35.0,
       "rule_category": "medium",
-      "anomaly_score": 45.4,
+      "anomaly_score": 56.08,
+      "agreement_group": "both_flagged",
+      "interpretation": "Both methods agree: rules triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS) and feature profile is unusual (rapid_transactions_10m (z=+2.7), failed_logins_24h (z=+1.9)).",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1022",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 53.49,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 7.0,
+          "z_score": 2.01
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1025",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 53.49,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 7.0,
+          "z_score": 2.01
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1028",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 53.49,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 7.0,
+          "z_score": 2.01
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1031",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 53.49,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 7.0,
+          "z_score": 2.01
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1046",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 53.49,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 7.0,
+          "z_score": 2.88
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 7.0,
+          "z_score": 2.01
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1033",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 53.4,
       "agreement_group": "rules_only",
       "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
       "reason_codes": [
@@ -1574,17 +1377,225 @@
         {
           "feature": "rapid_transactions_10m",
           "value": 3.0,
-          "z_score": 2.76
+          "z_score": 2.68
         },
         {
           "feature": "failed_logins_24h",
           "value": 5.0,
-          "z_score": 1.98
+          "z_score": 1.93
         },
         {
           "feature": "failed_logins_7d",
           "value": 5.0,
-          "z_score": 1.33
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1024",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 52.41,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1039",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 50.66,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1019",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 50.15,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1034",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 50.15,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1040",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 50.15,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1043",
+      "rule_score": 20.0,
+      "rule_category": "low",
+      "anomaly_score": 50.15,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1042",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 48.1,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1048",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 46.3,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
         }
       ]
     },
@@ -1592,7 +1603,7 @@
       "customer_id": "CUST-1027",
       "rule_score": 35.0,
       "rule_category": "medium",
-      "anomaly_score": 44.1,
+      "anomaly_score": 43.29,
       "agreement_group": "rules_only",
       "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
       "reason_codes": [
@@ -1603,17 +1614,75 @@
         {
           "feature": "rapid_transactions_10m",
           "value": 3.0,
-          "z_score": 2.76
+          "z_score": 2.68
         },
         {
           "feature": "failed_logins_24h",
           "value": 5.0,
-          "z_score": 1.98
+          "z_score": 1.93
         },
         {
           "feature": "failed_logins_7d",
           "value": 5.0,
-          "z_score": 1.33
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1030",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 42.68,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
+        }
+      ]
+    },
+    {
+      "customer_id": "CUST-1021",
+      "rule_score": 35.0,
+      "rule_category": "medium",
+      "anomaly_score": 42.58,
+      "agreement_group": "rules_only",
+      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
+      "reason_codes": [
+        "FAILED_LOGIN_SPIKE",
+        "RAPID_TRANSACTIONS"
+      ],
+      "top_feature_drivers": [
+        {
+          "feature": "rapid_transactions_10m",
+          "value": 3.0,
+          "z_score": 2.68
+        },
+        {
+          "feature": "failed_logins_24h",
+          "value": 5.0,
+          "z_score": 1.93
+        },
+        {
+          "feature": "failed_logins_7d",
+          "value": 5.0,
+          "z_score": 1.31
         }
       ]
     },
@@ -1621,7 +1690,7 @@
       "customer_id": "CUST-1059",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1637,7 +1706,7 @@
       "customer_id": "CUST-1060",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1653,7 +1722,7 @@
       "customer_id": "CUST-1061",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1669,7 +1738,7 @@
       "customer_id": "CUST-1062",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1685,7 +1754,7 @@
       "customer_id": "CUST-1063",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1701,7 +1770,7 @@
       "customer_id": "CUST-1064",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1717,7 +1786,7 @@
       "customer_id": "CUST-1065",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1733,7 +1802,7 @@
       "customer_id": "CUST-1066",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1749,7 +1818,7 @@
       "customer_id": "CUST-1067",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1765,7 +1834,7 @@
       "customer_id": "CUST-1068",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1781,7 +1850,7 @@
       "customer_id": "CUST-1069",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1797,7 +1866,7 @@
       "customer_id": "CUST-1070",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1813,7 +1882,7 @@
       "customer_id": "CUST-1071",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1829,7 +1898,7 @@
       "customer_id": "CUST-1072",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1845,7 +1914,7 @@
       "customer_id": "CUST-1073",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1861,7 +1930,7 @@
       "customer_id": "CUST-1074",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1877,7 +1946,7 @@
       "customer_id": "CUST-1075",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1893,7 +1962,7 @@
       "customer_id": "CUST-1076",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1909,7 +1978,7 @@
       "customer_id": "CUST-1077",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1925,7 +1994,7 @@
       "customer_id": "CUST-1078",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 43.65,
+      "anomaly_score": 41.29,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -1938,108 +2007,50 @@
       ]
     },
     {
-      "customer_id": "CUST-1048",
-      "rule_score": 35.0,
-      "rule_category": "medium",
-      "anomaly_score": 43.38,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 3.0,
-          "z_score": 2.76
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1030",
-      "rule_score": 35.0,
-      "rule_category": "medium",
-      "anomaly_score": 42.4,
-      "agreement_group": "rules_only",
-      "interpretation": "Explicit rule(s) triggered (FAILED_LOGIN_SPIKE, RAPID_TRANSACTIONS), but multi-feature profile is less isolated globally.",
-      "reason_codes": [
-        "FAILED_LOGIN_SPIKE",
-        "RAPID_TRANSACTIONS"
-      ],
-      "top_feature_drivers": [
-        {
-          "feature": "rapid_transactions_10m",
-          "value": 3.0,
-          "z_score": 2.76
-        },
-        {
-          "feature": "failed_logins_24h",
-          "value": 5.0,
-          "z_score": 1.98
-        },
-        {
-          "feature": "failed_logins_7d",
-          "value": 5.0,
-          "z_score": 1.33
-        }
-      ]
-    },
-    {
-      "customer_id": "CUST-1202",
+      "customer_id": "CUST-1203",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 41.57,
+      "anomaly_score": 38.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1217",
+      "customer_id": "CUST-1218",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 41.57,
+      "anomaly_score": 38.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1237",
+      "customer_id": "CUST-1238",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 41.57,
+      "anomaly_score": 38.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1246",
+      "customer_id": "CUST-1247",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 41.57,
+      "anomaly_score": 38.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1295",
+      "customer_id": "CUST-1296",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 41.57,
+      "anomaly_score": 38.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2049,7 +2060,7 @@
       "customer_id": "CUST-1106",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2059,7 +2070,7 @@
       "customer_id": "CUST-1107",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2069,7 +2080,7 @@
       "customer_id": "CUST-1108",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2079,7 +2090,7 @@
       "customer_id": "CUST-1109",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2089,7 +2100,7 @@
       "customer_id": "CUST-1110",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2099,7 +2110,7 @@
       "customer_id": "CUST-1111",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2109,7 +2120,7 @@
       "customer_id": "CUST-1112",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2119,7 +2130,7 @@
       "customer_id": "CUST-1113",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2129,7 +2140,7 @@
       "customer_id": "CUST-1114",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2139,7 +2150,7 @@
       "customer_id": "CUST-1115",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2149,7 +2160,7 @@
       "customer_id": "CUST-1116",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2159,17 +2170,7 @@
       "customer_id": "CUST-1117",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1118",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2179,17 +2180,7 @@
       "customer_id": "CUST-1119",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1120",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2199,7 +2190,7 @@
       "customer_id": "CUST-1121",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2209,7 +2200,7 @@
       "customer_id": "CUST-1122",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2219,7 +2210,7 @@
       "customer_id": "CUST-1123",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2229,7 +2220,7 @@
       "customer_id": "CUST-1124",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2239,7 +2230,7 @@
       "customer_id": "CUST-1125",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2249,7 +2240,7 @@
       "customer_id": "CUST-1126",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2259,7 +2250,7 @@
       "customer_id": "CUST-1127",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2269,7 +2260,7 @@
       "customer_id": "CUST-1128",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2279,7 +2270,7 @@
       "customer_id": "CUST-1129",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2289,7 +2280,7 @@
       "customer_id": "CUST-1130",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2299,7 +2290,7 @@
       "customer_id": "CUST-1131",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2309,7 +2300,7 @@
       "customer_id": "CUST-1132",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2319,7 +2310,7 @@
       "customer_id": "CUST-1133",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2329,7 +2320,7 @@
       "customer_id": "CUST-1134",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2339,7 +2330,7 @@
       "customer_id": "CUST-1135",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2349,7 +2340,7 @@
       "customer_id": "CUST-1136",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2359,7 +2350,7 @@
       "customer_id": "CUST-1137",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2369,7 +2360,7 @@
       "customer_id": "CUST-1138",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2379,7 +2370,7 @@
       "customer_id": "CUST-1139",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2389,7 +2380,7 @@
       "customer_id": "CUST-1140",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2399,7 +2390,7 @@
       "customer_id": "CUST-1141",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2409,7 +2400,7 @@
       "customer_id": "CUST-1142",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2419,7 +2410,7 @@
       "customer_id": "CUST-1143",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2429,7 +2420,7 @@
       "customer_id": "CUST-1144",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2439,7 +2430,7 @@
       "customer_id": "CUST-1145",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2449,7 +2440,7 @@
       "customer_id": "CUST-1146",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2459,7 +2450,7 @@
       "customer_id": "CUST-1147",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2469,7 +2460,7 @@
       "customer_id": "CUST-1148",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2479,7 +2470,7 @@
       "customer_id": "CUST-1149",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2489,7 +2480,7 @@
       "customer_id": "CUST-1150",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2499,7 +2490,7 @@
       "customer_id": "CUST-1151",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2509,7 +2500,7 @@
       "customer_id": "CUST-1152",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2519,7 +2510,7 @@
       "customer_id": "CUST-1153",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2529,7 +2520,7 @@
       "customer_id": "CUST-1154",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2539,7 +2530,7 @@
       "customer_id": "CUST-1155",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2549,7 +2540,7 @@
       "customer_id": "CUST-1156",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2559,7 +2550,7 @@
       "customer_id": "CUST-1157",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2569,7 +2560,7 @@
       "customer_id": "CUST-1158",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2579,7 +2570,7 @@
       "customer_id": "CUST-1159",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2589,7 +2580,7 @@
       "customer_id": "CUST-1160",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2599,7 +2590,7 @@
       "customer_id": "CUST-1161",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2609,7 +2600,7 @@
       "customer_id": "CUST-1162",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2619,7 +2610,7 @@
       "customer_id": "CUST-1163",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2629,7 +2620,7 @@
       "customer_id": "CUST-1164",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2639,7 +2630,7 @@
       "customer_id": "CUST-1165",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2649,7 +2640,7 @@
       "customer_id": "CUST-1166",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2659,7 +2650,7 @@
       "customer_id": "CUST-1167",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2669,7 +2660,7 @@
       "customer_id": "CUST-1168",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2679,7 +2670,7 @@
       "customer_id": "CUST-1169",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2689,7 +2680,7 @@
       "customer_id": "CUST-1170",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2699,7 +2690,7 @@
       "customer_id": "CUST-1171",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2709,7 +2700,7 @@
       "customer_id": "CUST-1172",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2719,7 +2710,7 @@
       "customer_id": "CUST-1173",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2729,7 +2720,7 @@
       "customer_id": "CUST-1174",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2739,7 +2730,7 @@
       "customer_id": "CUST-1175",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2749,7 +2740,7 @@
       "customer_id": "CUST-1176",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2759,7 +2750,7 @@
       "customer_id": "CUST-1177",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2769,7 +2760,7 @@
       "customer_id": "CUST-1178",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2779,7 +2770,7 @@
       "customer_id": "CUST-1179",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2789,7 +2780,7 @@
       "customer_id": "CUST-1180",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -2799,197 +2790,7 @@
       "customer_id": "CUST-1181",
       "rule_score": 0.0,
       "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1182",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1183",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1184",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1185",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1186",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1187",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1188",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1189",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1190",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1191",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1192",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1193",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1194",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1195",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1196",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1197",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1198",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1199",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
-      "agreement_group": "neither",
-      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
-      "reason_codes": [],
-      "top_feature_drivers": []
-    },
-    {
-      "customer_id": "CUST-1200",
-      "rule_score": 0.0,
-      "rule_category": "low",
-      "anomaly_score": 14.55,
+      "anomaly_score": 14.92,
       "agreement_group": "neither",
       "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
       "reason_codes": [],
@@ -3146,6 +2947,206 @@
       "top_feature_drivers": []
     },
     {
+      "customer_id": "CUST-1120",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1182",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1183",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1184",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1185",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1186",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1187",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1188",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1189",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1190",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1191",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1192",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1193",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1194",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1195",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1196",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1197",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1198",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1199",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
+      "customer_id": "CUST-1200",
+      "rule_score": 0.0,
+      "rule_category": "low",
+      "anomaly_score": 0.0,
+      "agreement_group": "neither",
+      "interpretation": "Low relative priority across both rule thresholds and global anomaly profile.",
+      "reason_codes": [],
+      "top_feature_drivers": []
+    },
+    {
       "customer_id": "CUST-1201",
       "rule_score": 0.0,
       "rule_category": "low",
@@ -3156,7 +3157,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1203",
+      "customer_id": "CUST-1202",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -3296,7 +3297,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1218",
+      "customer_id": "CUST-1217",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -3486,7 +3487,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1238",
+      "customer_id": "CUST-1237",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -3566,7 +3567,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1247",
+      "customer_id": "CUST-1246",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -3576,7 +3577,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1249",
+      "customer_id": "CUST-1248",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -4036,7 +4037,7 @@
       "top_feature_drivers": []
     },
     {
-      "customer_id": "CUST-1296",
+      "customer_id": "CUST-1295",
       "rule_score": 0.0,
       "rule_category": "low",
       "anomaly_score": 0.0,
@@ -4093,19 +4094,19 @@
         "outcome": "confirmed_fraud",
         "count": 10,
         "avg_rule_score": 96.0,
-        "avg_anomaly_score": 90.95
+        "avg_anomaly_score": 83.81
       },
       {
         "outcome": "confirmed_legitimate",
         "count": 21,
         "avg_rule_score": 6.43,
-        "avg_anomaly_score": 27.28
+        "avg_anomaly_score": 25.69
       },
       {
         "outcome": "inconclusive",
         "count": 9,
         "avg_rule_score": 40.0,
-        "avg_anomaly_score": 74.21
+        "avg_anomaly_score": 75.27
       }
     ],
     "limitation_warning": "RETROSPECTIVE ONLY: Reviewed outcomes occurred strictly AFTER the event period and represent a small, sparse, non-representative sample (not suitable for claiming certified fraud precision, recall, or accuracy). They were NEVER used as model features."

@@ -100,8 +100,17 @@ class RiskRadarClient:
     def ingestion_runs(self, limit: int = 50) -> dict[str, Any]:
         return self._request("GET", "/ingestion/runs", params={"limit": limit})
 
-    def trigger_ingestion(self) -> dict[str, Any]:
-        return self._request("POST", "/ingestion/run", json_body={}, timeout=60.0)
+    def trigger_ingestion(self, dataset_name: Optional[str] = None) -> dict[str, Any]:
+        body: dict[str, Any] = {}
+        if dataset_name:
+            body["dataset_name"] = dataset_name
+        return self._request("POST", "/ingestion/run", json_body=body, timeout=60.0)
+
+    def ingestion_quality(self) -> dict[str, Any]:
+        return self._request("GET", "/ingestion/quality")
+
+    def quarantine_detail(self, record_id: int) -> dict[str, Any]:
+        return self._request("GET", f"/ingestion/quarantine/{record_id}")
 
     def quarantine(
         self,

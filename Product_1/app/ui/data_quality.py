@@ -20,30 +20,75 @@ def render(client: RiskRadarClient) -> None:
     is_admin = user.get("role") == "admin"
 
     # Trigger ingestion & batch scoring controls
-    act1, act2, act3 = st.columns([1.4, 1.4, 2.2])
+    act1, act2, act3, act4 = st.columns([1.3, 1.3, 1.3, 1.9])
     with act1:
+        selected_ds = st.selectbox(
+            "Dataset Scope",
+            options=["", "customers", "devices", "login_events", "transactions", "reviewed_outcomes"],
+            format_func=lambda x: "All Datasets (Ordered)" if x == "" else x,
+            label_visibility="collapsed",
+        )
+    with act2:
         if st.button("▶ Run Idempotent Ingestion", type="primary", use_container_width=True):
             try:
-                res = client.trigger_ingestion()
+                res = client.trigger_ingestion(dataset_name=selected_ds or None)
                 st.success(
-                    f"Run `{res['run_id']}` completed: inserted **{res['total_inserted']}**, "
+                    f"Run `{res['run_id']}` ({res.get('dataset_scope', 'all')}) completed: "
+                    f"inserted **{res['total_inserted']}**, "
+                    f"normalized **{res.get('total_normalized', 0)}**, "
                     f"duplicates skipped **{res['duplicates_skipped']}**, "
+                    f"conflicts **{res.get('conflicts_quarantined', 0)}**, "
                     f"quarantined **{res['quarantined_records']}** (new: {res['quarantined_new']})."
                 )
             except ApiError as exc:
                 st.error(f"Ingestion blocked (HTTP {exc.status_code}): {exc.message}")
-    with act2:
+    with act3:
         if st.button("↻ Run Full Batch Scoring", use_container_width=True):
             try:
                 res = client.score_batch("2026-10-31T23:59:59Z", include_default_history=True)
                 st.success(f"Scored **{res['customers_scored']}** customers across historical cutoffs.")
             except ApiError as exc:
                 st.error(f"Batch scoring blocked (HTTP {exc.status_code}): {exc.message}")
-    with act3:
+    with act4:
         if not is_admin:
             st.caption("Signed in as **Analyst**. Admin-only ingestion and quarantine actions are enforced by the backend (HTTP 403).")
         else:
             st.caption("Signed in as **Administrator**. All ingestion runs and quarantine inspections are logged to the audit trail.")
+
+    # Live Data Quality Scorecard from /api/v1/ingestion/quality
+    try:
+        qual = client.ingestion_quality()
+        qsum = qual.get("summary", {})
+        db_cnt = qual.get("database_counts", {})
+        st.markdown("#### Dataset Quality & Database Health")
+        qc1, qc2, qc3, qc4, qc5 = st.columns(5)
+        with qc1:
+            kpi_card("Overall Quality", f"{qsum.get('overall_quality_score', 0):.2f}%", f"{qsum.get('valid_clean', 0) + qsum.get('normalized', 0)} / {qsum.get('total_received', 0)} usable")
+        with qc2:
+            kpi_card("Normalized", qsum.get("normalized", 0), "Cleaned valid rows")
+        with qc3:
+            kpi_card("Duplicates", qsum.get("duplicates", 0), "Skipped idempotently")
+        with qc4:
+            kpi_card("Quarantined (Raw)", qsum.get("rejected_quarantined", 0), f"DB rows: {db_cnt.get('quarantine_records', 0)}", accent="#D97706")
+        with qc5:
+            kpi_card("DB Source Rows", sum(db_cnt.get(k, 0) for k in ("customers", "devices", "login_events", "transactions", "reviewed_outcomes")), "Clean persisted total")
+
+        ds_qual_rows = [
+            {
+                "Dataset": name,
+                "Raw Received": d["total_received"],
+                "Valid Clean": d["valid_clean"],
+                "Normalized": d["normalized"],
+                "Duplicates": d["duplicates"],
+                "Rejected": d["rejected_quarantined"],
+                "Quality Score %": d["quality_score"],
+                "Persisted DB Rows": db_cnt.get(name, 0),
+            }
+            for name, d in qual.get("datasets", {}).items()
+        ]
+        st.dataframe(pd.DataFrame(ds_qual_rows), use_container_width=True, hide_index=True)
+    except ApiError as exc:
+        st.warning(f"Live quality scorecard unavailable: {exc.message}")
 
     # Dataset manifest summary
     try:
@@ -86,7 +131,9 @@ def render(client: RiskRadarClient) -> None:
                         "Triggered By": r["triggered_by"],
                         "Rows Processed": r["summary"].get("total_rows_processed", 0),
                         "Inserted": r["summary"].get("total_inserted", 0),
+                        "Normalized": r["summary"].get("total_normalized", 0),
                         "Duplicates Skipped": r["summary"].get("duplicates_skipped", 0),
+                        "Conflicts": r["summary"].get("conflicts_quarantined", 0),
                         "Quarantined": r["summary"].get("quarantined_records", 0),
                         "New Quarantined": r["summary"].get("quarantined_new", 0),
                         "Started At": r["started_at"],

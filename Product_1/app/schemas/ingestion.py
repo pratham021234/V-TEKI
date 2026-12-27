@@ -10,6 +10,10 @@ class IngestionRunRequest(BaseModel):
         default=None,
         description="Optional override directory; defaults to configured RAW_DATA_DIR.",
     )
+    dataset_name: Optional[str] = Field(
+        default=None,
+        description="Optional single dataset to ingest (customers, devices, login_events, transactions, reviewed_outcomes). Omit for full ordered ingestion.",
+    )
 
 
 class IngestionRunSummary(BaseModel):

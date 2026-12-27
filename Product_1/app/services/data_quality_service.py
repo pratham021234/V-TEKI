@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 from collections import Counter
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -52,11 +53,11 @@ def _was_normalized(raw: dict[str, Any], normalized: dict[str, Any]) -> bool:
         raw_val = raw.get(key)
         if isinstance(norm_val, bool):
             continue
-        if isinstance(norm_val, float):
+        if isinstance(norm_val, (float, Decimal)):
             try:
-                if abs(float(str(raw_val).strip()) - norm_val) > 1e-9:
+                if abs(Decimal(str(raw_val).strip()) - Decimal(str(norm_val))) > Decimal("0.0001"):
                     return True
-            except ValueError:
+            except Exception:
                 return True
             continue
         if str(raw_val) != str(norm_val):
