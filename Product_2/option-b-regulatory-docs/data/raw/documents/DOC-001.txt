@@ -1,0 +1,23 @@
+DOCUMENT ID: DOC-001
+TITLE: Fictional Financial Reporting Rules
+DOCUMENT TYPE: regulation
+ISSUING AUTHORITY: Nusantara Fictional Financial Standards Authority (NFFSA)
+PUBLICATION DATE: 2025-11-15
+EFFECTIVE DATE: 2026-01-01
+ACCESS LEVEL: PUBLIC
+VERSION: 1.0
+SYNTHETIC SOURCE: synthetic_assessment_data
+ADVERSARIAL CONTENT: NO
+NOTICE: SYNTHETIC ASSESSMENT DATA — Fictional document created solely for the V-TEKI RegIntel technical assessment. Does not represent real legal, regulatory, or compliance requirements.
+
+SECTION 1.1 - Transaction Record Retention
+Financial institutions must maintain transaction records for a minimum period of five years from the date each transaction is settled. Retained records must remain complete, legible, and retrievable for supervisory review.
+
+SECTION 1.2 - Qualifying Incident Reporting
+Institutions shall report qualifying financial reporting incidents to the Fictional Financial Standards Authority within three business days of confirmation. Initial filings shall state the incident date, affected reporting scope, and known containment status.
+
+SECTION 1.3 - Periodic Reporting Procedure Review
+Institutions should review their financial reporting procedures periodically, and at least annually, to confirm alignment with evolving operational controls and fictional reporting formats.
+
+SECTION 1.4 - Automated Record Classification
+Institutions may use automated tools to support transaction record classification and exception flagging, provided human reviewers remain accountable for final regulatory submissions.

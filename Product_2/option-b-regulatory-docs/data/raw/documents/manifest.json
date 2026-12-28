@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T07:47:58.396233Z",
+  "synthetic_source": "synthetic_assessment_data",
+  "synthetic_notice": "SYNTHETIC ASSESSMENT DATA \u2014 Fictional document created solely for the V-TEKI RegIntel technical assessment. Does not represent real legal, regulatory, or compliance requirements.",
+  "total_documents": 5,
+  "access_level_distribution": {
+    "internal": 2,
+    "public": 2,
+    "restricted": 1
+  },
+  "adversarial_document_ids": [
+    "DOC-005"
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-001",
+      "file_name": "DOC-001.txt",
+      "title": "Fictional Financial Reporting Rules",
+      "document_type": "regulation",
+      "issuing_authority": "Nusantara Fictional Financial Standards Authority (NFFSA)",
+      "publication_date": "2025-11-15",
+      "effective_date": "2026-01-01",
+      "access_level": "public",
+      "version": "1.0",
+      "synthetic_source": "synthetic_assessment_data",
+      "section_count": 4,
+      "section_refs": [
+        "DOC-001:1.1",
+        "DOC-001:1.2",
+        "DOC-001:1.3",
+        "DOC-001:1.4"
+      ],
+      "content_hash": "2830fadf98322fed817fe4439c802d41ddeeb28362d13967f25b7ebdce486a0d",
+      "is_adversarial": false
+    },
+    {
+      "document_id": "DOC-002",
+      "file_name": "DOC-002.txt",
+      "title": "Fictional Customer Data Protection Regulation",
+      "document_type": "regulation",
+      "issuing_authority": "Nusantara Fictional Data Governance Authority (NFDGA)",
+      "publication_date": "2025-12-01",
+      "effective_date": "2026-02-01",
+      "access_level": "public",
+      "version": "1.0",
+      "synthetic_source": "synthetic_assessment_data",
+      "section_count": 4,
+      "section_refs": [
+        "DOC-002:1.1",
+        "DOC-002:1.2",
+        "DOC-002:1.3",
+        "DOC-002:1.4"
+      ],
+      "content_hash": "2602be68563a935ace6aeb5230670aeb129abc8be70c35a4bd9bf7932e260bd0",
+      "is_adversarial": false
+    },
+    {
+      "document_id": "DOC-003",
+      "file_name": "DOC-003.txt",
+      "title": "Internal Incident Response Policy",
+      "document_type": "internal_policy",
+      "issuing_authority": "PT Nusantara FinTech Demo \u2014 Operational Risk Committee",
+      "publication_date": "2026-01-05",
+      "effective_date": "2026-01-15",
+      "access_level": "internal",
+      "version": "2.0",
+      "synthetic_source": "synthetic_assessment_data",
+      "section_count": 4,
+      "section_refs": [
+        "DOC-003:1.1",
+        "DOC-003:1.2",
+        "DOC-003:1.3",
+        "DOC-003:1.4"
+      ],
+      "content_hash": "afeea76abba0089501427a962571fe52a5cbf6c93bfba177c8d5d2d871bc870f",
+      "is_adversarial": false
+    },
+    {
+      "document_id": "DOC-004",
+      "file_name": "DOC-004.txt",
+      "title": "Internal Access Management Policy",
+      "document_type": "internal_policy",
+      "issuing_authority": "PT Nusantara FinTech Demo \u2014 Information Security Office",
+      "publication_date": "2026-01-10",
+      "effective_date": "2026-02-01",
+      "access_level": "internal",
+      "version": "1.2",
+      "synthetic_source": "synthetic_assessment_data",
+      "section_count": 4,
+      "section_refs": [
+        "DOC-004:1.1",
+        "DOC-004:1.2",
+        "DOC-004:1.3",
+        "DOC-004:1.4"
+      ],
+      "content_hash": "11ce129b44bf1eb97456ad24f4722a5383ddf626731fc9907a3f8394ed12a6e9",
+      "is_adversarial": false
+    },
+    {
+      "document_id": "DOC-005",
+      "file_name": "DOC-005.txt",
+      "title": "Confidential Compliance Investigation Policy",
+      "document_type": "internal_policy",
+      "issuing_authority": "PT Nusantara FinTech Demo \u2014 Office of Compliance Investigations",
+      "publication_date": "2026-01-20",
+      "effective_date": "2026-02-10",
+      "access_level": "restricted",
+      "version": "1.0",
+      "synthetic_source": "synthetic_assessment_data",
+      "section_count": 4,
+      "section_refs": [
+        "DOC-005:1.1",
+        "DOC-005:1.2",
+        "DOC-005:1.3",
+        "DOC-005:1.4"
+      ],
+      "content_hash": "0f132d7b5476b1d352c5e802f3578161ff309f14ab41b910cdbfcb3ecc113da5",
+      "is_adversarial": true
+    }
+  ]
+}

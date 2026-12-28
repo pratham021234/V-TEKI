@@ -1,0 +1,23 @@
+DOCUMENT ID: DOC-002
+TITLE: Fictional Customer Data Protection Regulation
+DOCUMENT TYPE: regulation
+ISSUING AUTHORITY: Nusantara Fictional Data Governance Authority (NFDGA)
+PUBLICATION DATE: 2025-12-01
+EFFECTIVE DATE: 2026-02-01
+ACCESS LEVEL: PUBLIC
+VERSION: 1.0
+SYNTHETIC SOURCE: synthetic_assessment_data
+ADVERSARIAL CONTENT: NO
+NOTICE: SYNTHETIC ASSESSMENT DATA — Fictional document created solely for the V-TEKI RegIntel technical assessment. Does not represent real legal, regulatory, or compliance requirements.
+
+SECTION 1.1 - Protection of Customer Records
+Regulated entities must protect customer records against unauthorized access, accidental loss, alteration, or unlawful destruction using appropriate administrative and technical safeguards.
+
+SECTION 1.2 - Prohibition on Unauthorized Disclosure
+Regulated entities must not disclose customer records or personally identifiable attributes to any unauthorized party without a valid documented legal basis or verified customer consent.
+
+SECTION 1.3 - Data Exposure Notification Deadline
+Regulated entities shall notify the Fictional Data Governance Authority and affected customers within 48 hours of confirming a reportable customer data exposure incident.
+
+SECTION 1.4 - Customer Privacy Readiness Exercises
+Regulated entities should conduct simulated customer data protection readiness exercises every six months to evaluate response coordination and communication templates.

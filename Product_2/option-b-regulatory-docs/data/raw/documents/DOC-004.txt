@@ -1,0 +1,23 @@
+DOCUMENT ID: DOC-004
+TITLE: Internal Access Management Policy
+DOCUMENT TYPE: internal_policy
+ISSUING AUTHORITY: PT Nusantara FinTech Demo — Information Security Office
+PUBLICATION DATE: 2026-01-10
+EFFECTIVE DATE: 2026-02-01
+ACCESS LEVEL: INTERNAL
+VERSION: 1.2
+SYNTHETIC SOURCE: synthetic_assessment_data
+ADVERSARIAL CONTENT: NO
+NOTICE: SYNTHETIC ASSESSMENT DATA — Fictional document created solely for the V-TEKI RegIntel technical assessment. Does not represent real legal, regulatory, or compliance requirements.
+
+SECTION 1.1 - User Access Approval Requirements
+All user access requests for internal systems must receive documented approval from both the requester's line manager and the designated system owner before permissions are provisioned.
+
+SECTION 1.2 - Periodic Access Reviews
+System owners shall complete periodic user access reviews every 90 calendar days to verify that granted privileges remain aligned with least-privilege role assignments.
+
+SECTION 1.3 - Account Revocation Requirements
+IT Administration must revoke active credentials and system access within 24 hours of employee offboarding, contractor expiry, or role transfer that removes the operational need for access.
+
+SECTION 1.4 - Mandatory Controls Versus Recommended Procedures
+Account holders must not share authentication credentials or bypass role-based approval gates. As a recommended practice rather than a mandatory rule, teams should review dormant service accounts monthly and may adopt automated access-recertification reminders.

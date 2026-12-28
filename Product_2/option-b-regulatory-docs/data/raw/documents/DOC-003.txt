@@ -1,0 +1,23 @@
+DOCUMENT ID: DOC-003
+TITLE: Internal Incident Response Policy
+DOCUMENT TYPE: internal_policy
+ISSUING AUTHORITY: PT Nusantara FinTech Demo — Operational Risk Committee
+PUBLICATION DATE: 2026-01-05
+EFFECTIVE DATE: 2026-01-15
+ACCESS LEVEL: INTERNAL
+VERSION: 2.0
+SYNTHETIC SOURCE: synthetic_assessment_data
+ADVERSARIAL CONTENT: NO
+NOTICE: SYNTHETIC ASSESSMENT DATA — Fictional document created solely for the V-TEKI RegIntel technical assessment. Does not represent real legal, regulatory, or compliance requirements.
+
+SECTION 1.1 - Incident Escalation Requirements
+Employees must escalate any suspected operational, reporting, or security incident to the Incident Response Lead within 4 hours of detection through the internal incident tracking portal.
+
+SECTION 1.2 - Investigation Responsibilities
+The assigned Incident Commander shall coordinate root-cause investigation across IT operations, risk management, and compliance teams until the incident is verified as contained.
+
+SECTION 1.3 - Incident Documentation Requirements
+Response teams must maintain a chronological incident log containing detection time, affected systems, containment actions, stakeholder notifications, and verified closure evidence.
+
+SECTION 1.4 - Post-Incident Review and Lessons Learned
+The Incident Response Lead shall submit a completed post-incident review summary within five business days of incident closure. Teams should share anonymized lessons learned during the quarterly operational resilience briefing.
