@@ -55,4 +55,18 @@ class SourceIntegrityError(RegIntelError, ValueError):
     """Raised when an obligation's source hash, section ownership, or span fails verification."""
 
 
+class InvalidIdentityError(RegIntelError, PermissionError):
+    """Raised when a user identity is missing, unknown, or inactive."""
+
+
+class CitationValidationError(RegIntelError, ValueError):
+    """Raised when a citation fails source integrity, authorization, or support validation."""
+
+
+class AnswerGenerationError(RegIntelError, ValueError):
+    """Raised when an answer generator returns malformed or schema-invalid output."""
+
+
+
+
 

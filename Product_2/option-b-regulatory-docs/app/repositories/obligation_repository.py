@@ -33,6 +33,27 @@ def get_by_statement_id(session: Session, statement_id: str) -> Obligation | Non
     return session.scalar(select(Obligation).where(Obligation.statement_id == statement_id))
 
 
+def get_authorized_obligation(
+    session: Session,
+    obligation_id: str,
+    allowed_levels: tuple[str, ...],
+) -> tuple[Obligation, str] | None:
+    """Fetch an obligation only when its parent document is authorized in SQL."""
+    if not allowed_levels:
+        return None
+    row = session.execute(
+        select(Obligation, Document.access_level)
+        .join(Document, Document.document_id == Obligation.document_id)
+        .where(
+            Obligation.obligation_id == obligation_id,
+            Document.access_level.in_(list(allowed_levels)),
+        )
+    ).first()
+    if row is None:
+        return None
+    return row[0], row[1]
+
+
 def list_all_obligations(session: Session) -> list[Obligation]:
     """Return all persisted obligations ordered deterministically by obligation_id."""
     return list(session.scalars(select(Obligation).order_by(Obligation.obligation_id)).all())

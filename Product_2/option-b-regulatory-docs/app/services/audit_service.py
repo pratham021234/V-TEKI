@@ -23,6 +23,13 @@ _FORBIDDEN_DETAIL_KEYS: frozenset[str] = frozenset(
         "body_text",
         "quoted_text",
         "content",
+        "snippet",
+        "matched_snippet",
+        "raw_snippet",
+        "review_note",
+        "section_text",
+        "query_text",
+        "text",
     }
 )
 
@@ -110,3 +117,101 @@ def list_audit_events(
         if resource is not None:
             stmt = stmt.where(AuditLog.resource == resource)
         return list(session.scalars(stmt).all())
+
+
+def _is_audit_entry_visible(
+    entry: AuditLog,
+    *,
+    user_id: str,
+    role: str,
+    authorized_doc_ids: set[str],
+) -> bool:
+    """Restrict non-Compliance-Officer roles to their own authorized-resource audit events."""
+    if role == Role.COMPLIANCE_OFFICER.value:
+        return True
+    if entry.user_id != user_id:
+        return False
+    # Exclude events whose details reference a document outside the caller's access level.
+    if entry.details_json:
+        try:
+            details = json.loads(entry.details_json)
+            doc_id = details.get("document_id")
+            if doc_id is not None and doc_id not in authorized_doc_ids:
+                return False
+        except (ValueError, TypeError):
+            return False
+    return True
+
+
+def list_authorized_audit_events(
+    session: Session,
+    *,
+    user_id: str,
+    role: str,
+    allowed_levels: tuple[str, ...],
+    action: str | None = None,
+    status: str | None = None,
+    limit: int = 50,
+    offset: int = 0,
+) -> tuple[list[AuditLog], int]:
+    """Return audit events visible to the resolved identity with deterministic pagination."""
+    from app.models.document import Document
+
+    stmt = select(AuditLog).order_by(AuditLog.id.desc())
+    if role != Role.COMPLIANCE_OFFICER.value:
+        stmt = stmt.where(AuditLog.user_id == user_id)
+    if action is not None:
+        stmt = stmt.where(AuditLog.action == action)
+    if status is not None:
+        stmt = stmt.where(AuditLog.status == status)
+
+    authorized_doc_ids = set(
+        session.scalars(
+            select(Document.document_id).where(Document.access_level.in_(list(allowed_levels)))
+        ).all()
+    )
+
+    visible = [
+        evt
+        for evt in session.scalars(stmt).all()
+        if _is_audit_entry_visible(
+            evt,
+            user_id=user_id,
+            role=role,
+            authorized_doc_ids=authorized_doc_ids,
+        )
+    ]
+    total = len(visible)
+    return visible[offset : offset + limit], total
+
+
+def get_authorized_audit_event(
+    session: Session,
+    event_id: str,
+    *,
+    user_id: str,
+    role: str,
+    allowed_levels: tuple[str, ...],
+) -> AuditLog | None:
+    """Fetch a single audit event only if visible to the resolved identity."""
+    from app.models.document import Document
+
+    stmt = select(AuditLog).where(AuditLog.event_id == event_id)
+    if role != Role.COMPLIANCE_OFFICER.value:
+        stmt = stmt.where(AuditLog.user_id == user_id)
+    entry = session.scalar(stmt)
+    if entry is None:
+        return None
+    authorized_doc_ids = set(
+        session.scalars(
+            select(Document.document_id).where(Document.access_level.in_(list(allowed_levels)))
+        ).all()
+    )
+    if not _is_audit_entry_visible(
+        entry,
+        user_id=user_id,
+        role=role,
+        authorized_doc_ids=authorized_doc_ids,
+    ):
+        return None
+    return entry

@@ -58,3 +58,90 @@ def list_ingestion_runs(
     if document_id is not None:
         stmt = stmt.where(IngestionRun.document_id == document_id)
     return list(session.scalars(stmt).all())
+
+
+# --- Authorized SQL-level queries (Phase 5 security boundary) ---
+
+
+def list_authorized_documents(
+    session: Session,
+    allowed_levels: tuple[str, ...],
+    *,
+    document_type: str | None = None,
+    access_level: str | None = None,
+    limit: int = 50,
+    offset: int = 0,
+) -> tuple[list[Document], int]:
+    """Return documents constrained by SQL-level `access_level IN (...)`."""
+    if not allowed_levels:
+        return [], 0
+
+    stmt = select(Document).where(Document.access_level.in_(list(allowed_levels)))
+    if document_type is not None:
+        stmt = stmt.where(Document.document_type == document_type)
+    if access_level is not None:
+        # Intersect strictly with backend-derived allowed_levels (never expands access).
+        stmt = stmt.where(Document.access_level == access_level)
+
+    ordered = list(session.scalars(stmt.order_by(Document.document_id)).all())
+    return ordered[offset : offset + limit], len(ordered)
+
+
+def get_authorized_document(
+    session: Session,
+    document_id: str,
+    allowed_levels: tuple[str, ...],
+) -> Document | None:
+    """Return a single document only if its access_level is authorized in SQL."""
+    if not allowed_levels:
+        return None
+    return session.scalar(
+        select(Document).where(
+            Document.document_id == document_id,
+            Document.access_level.in_(list(allowed_levels)),
+        )
+    )
+
+
+def list_authorized_sections(
+    session: Session,
+    document_id: str,
+    allowed_levels: tuple[str, ...],
+) -> list[DocumentSection]:
+    """Return ordered sections only when the parent document is authorized in SQL."""
+    if not allowed_levels:
+        return []
+    return list(
+        session.scalars(
+            select(DocumentSection)
+            .join(Document, Document.document_id == DocumentSection.document_id)
+            .where(
+                DocumentSection.document_id == document_id,
+                Document.access_level.in_(list(allowed_levels)),
+            )
+            .order_by(DocumentSection.sequence_order, DocumentSection.section_ref)
+        ).all()
+    )
+
+
+def get_authorized_section(
+    session: Session,
+    document_id: str,
+    section_ref: str,
+    allowed_levels: tuple[str, ...],
+) -> tuple[DocumentSection, Document] | None:
+    """Fetch a section only if it belongs to `document_id` AND that document is authorized."""
+    if not allowed_levels:
+        return None
+    row = session.execute(
+        select(DocumentSection, Document)
+        .join(Document, Document.document_id == DocumentSection.document_id)
+        .where(
+            DocumentSection.document_id == document_id,
+            DocumentSection.section_ref == section_ref,
+            Document.access_level.in_(list(allowed_levels)),
+        )
+    ).first()
+    if row is None:
+        return None
+    return row[0], row[1]

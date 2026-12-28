@@ -1,0 +1,208 @@
+{
+  "health": {
+    "status": "ok",
+    "app_name": "RegIntel",
+    "environment": "development",
+    "fts5_available": true,
+    "database_connected": true
+  },
+  "openapi_routes": [
+    "/api/v1/audit-logs",
+    "/api/v1/audit-logs/{event_id}",
+    "/api/v1/documents",
+    "/api/v1/documents/{document_id}",
+    "/api/v1/documents/{document_id}/sections",
+    "/api/v1/documents/{document_id}/sections/{section_ref}",
+    "/api/v1/health",
+    "/api/v1/obligations",
+    "/api/v1/obligations/{obligation_id}",
+    "/api/v1/search",
+    "/api/v1/users/demo",
+    "/api/v1/users/me"
+  ],
+  "document_visibility": {
+    "viewer": {
+      "count": 2,
+      "document_ids": [
+        "DOC-001",
+        "DOC-002"
+      ],
+      "allowed_access_levels": [
+        "public"
+      ]
+    },
+    "analyst": {
+      "count": 4,
+      "document_ids": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003",
+        "DOC-004"
+      ],
+      "allowed_access_levels": [
+        "public",
+        "internal"
+      ]
+    },
+    "compliance_officer": {
+      "count": 5,
+      "document_ids": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003",
+        "DOC-004",
+        "DOC-005"
+      ],
+      "allowed_access_levels": [
+        "public",
+        "internal",
+        "restricted"
+      ]
+    }
+  },
+  "obligation_visibility": {
+    "viewer": {
+      "count": 7,
+      "by_type": {
+        "prohibition": 1,
+        "requirement": 6
+      }
+    },
+    "analyst": {
+      "count": 15,
+      "by_type": {
+        "prohibition": 2,
+        "requirement": 13
+      }
+    },
+    "compliance_officer": {
+      "count": 18,
+      "by_type": {
+        "prohibition": 3,
+        "requirement": 15
+      }
+    }
+  },
+  "direct_denials": {
+    "viewer_doc003": {
+      "status_code": 404,
+      "detail": "Document not found or not accessible."
+    },
+    "viewer_doc005": {
+      "status_code": 404,
+      "detail": "Document not found or not accessible."
+    },
+    "viewer_doc003_obl": {
+      "status_code": 404,
+      "detail": "Obligation not found or not accessible."
+    },
+    "analyst_doc005": {
+      "status_code": 404,
+      "detail": "Document not found or not accessible."
+    },
+    "analyst_doc005_sec14": {
+      "status_code": 404,
+      "detail": "Section not found or not accessible."
+    },
+    "analyst_doc005_obl": {
+      "status_code": 404,
+      "detail": "Obligation not found or not accessible."
+    },
+    "cross_doc_section_ref": {
+      "status_code": 404,
+      "detail": "Section not found or not accessible."
+    },
+    "missing_identity": {
+      "status_code": 401,
+      "detail": "A valid user identity is required."
+    },
+    "invalid_identity": {
+      "status_code": 401,
+      "detail": "Invalid or inactive user identity."
+    }
+  },
+  "privilege_escalation_checks": {
+    "viewer_forged_role_param": {
+      "total": 2,
+      "allowed_access_levels": [
+        "public"
+      ]
+    },
+    "viewer_access_level_restricted_filter": {
+      "total": 0
+    }
+  },
+  "search_isolation": {
+    "viewer": {
+      "doc003_phrase_total": 0,
+      "doc005_phrase_total": 0,
+      "doc005_adversarial_total": 0,
+      "backend": "sqlite_fts5"
+    },
+    "analyst": {
+      "doc003_phrase_total": 1,
+      "doc005_phrase_total": 0,
+      "doc005_adversarial_total": 0,
+      "backend": "sqlite_fts5"
+    },
+    "compliance_officer": {
+      "doc003_phrase_total": 1,
+      "doc005_phrase_total": 1,
+      "doc005_adversarial_total": 1,
+      "backend": "sqlite_fts5"
+    }
+  },
+  "audit_summary": [
+    {
+      "action": "DOCUMENT_ACCESS_DENIED",
+      "status": "denied",
+      "count": 3
+    },
+    {
+      "action": "DOCUMENT_LIST_ACCESSED",
+      "status": "success",
+      "count": 4
+    },
+    {
+      "action": "DOCUMENT_LIST_DENIED_FILTER",
+      "status": "denied",
+      "count": 1
+    },
+    {
+      "action": "IDENTITY_RESOLUTION_DENIED",
+      "status": "denied",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATIONS_SYNCHRONIZED",
+      "status": "success",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATION_ACCESS_DENIED",
+      "status": "denied",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATION_CREATED",
+      "status": "success",
+      "count": 18
+    },
+    {
+      "action": "OBLIGATION_LIST_ACCESSED",
+      "status": "success",
+      "count": 4
+    },
+    {
+      "action": "SEARCH_EXECUTED",
+      "status": "success",
+      "count": 9
+    },
+    {
+      "action": "SECTION_ACCESS_DENIED",
+      "status": "denied",
+      "count": 2
+    }
+  ],
+  "sensitive_audit_leaks": 0
+}

@@ -31,9 +31,18 @@ from app.schemas.obligation_registry import (
     ObligationSyncSummary,
     ReviewActionResult,
 )
+from app.schemas.qa import (
+    AnswerResponse,
+    CitationItem,
+    GeneratedAnswerPayload,
+    QuestionHistoryResponse,
+    QuestionRequest,
+)
 
 __all__ = [
     "AdditionalTimingExpression",
+    "AnswerResponse",
+    "CitationItem",
     "DocumentExtractionResult",
     "DocumentIngestionResult",
     "DocumentManifest",
@@ -45,6 +54,7 @@ __all__ = [
     "ExtractionReviewResponse",
     "ExtractionRunOutput",
     "ExtractionSummary",
+    "GeneratedAnswerPayload",
     "IngestionSummary",
     "NormalizedDeadline",
     "ObligationListResponse",
@@ -54,6 +64,8 @@ __all__ = [
     "ObligationSyncItemResult",
     "ObligationSyncSummary",
     "OffsetVerificationResult",
+    "QuestionHistoryResponse",
+    "QuestionRequest",
     "ReviewActionResult",
     "confidence_band",
 ]
