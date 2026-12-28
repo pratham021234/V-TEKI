@@ -38,3 +38,8 @@ class SectionExtractionError(RegIntelError, ValueError):
 class SourceContentChangedError(RegIntelError, ValueError):
     """Raised when an already-ingested document ID has a different source content hash."""
 
+
+class ObligationExtractionError(RegIntelError, ValueError):
+    """Raised when obligation extraction or structured output validation fails."""
+
+

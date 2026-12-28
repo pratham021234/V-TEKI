@@ -83,6 +83,41 @@ class ReviewStatus(str, Enum):
     NOT_REQUIRED = "not_required"
 
 
+class ConfidenceLevel(str, Enum):
+    """Internal extraction-confidence bands (not probabilities of legal correctness)."""
+
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+
+
+class DeadlineKind(str, Enum):
+    """Semantic distinction between deadline and duration categories."""
+
+    RESPONSE_DEADLINE = "response_deadline"
+    MINIMUM_RETENTION = "minimum_retention"
+    ABSOLUTE_DATE = "absolute_date"
+    PERIODIC_INTERVAL = "periodic_interval"
+    DURATION = "duration"
+    AMBIGUOUS = "ambiguous"
+
+
+class DeadlineUnit(str, Enum):
+    """Normalized units for reliably parsed durations (business != calendar days)."""
+
+    HOURS = "hours"
+    BUSINESS_DAYS = "business_days"
+    CALENDAR_DAYS = "calendar_days"
+    DAYS = "days"
+    WEEKS = "weeks"
+    MONTHS = "months"
+    YEARS = "years"
+
+
+HIGH_CONFIDENCE_THRESHOLD = 0.90
+MEDIUM_CONFIDENCE_THRESHOLD = 0.70
+
+
 VALID_ACCESS_LEVELS: tuple[str, ...] = tuple(level.value for level in AccessLevel)
 VALID_ROLES: tuple[str, ...] = tuple(role.value for role in Role)
 VALID_DOCUMENT_TYPES: tuple[str, ...] = tuple(dtype.value for dtype in DocumentType)

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "extracted_at": "2026-12-28T08:32:01.200817Z",
+  "extractor_name": "deterministic_rule_engine_v1",
+  "disclaimer": "Assessment prototype for synthetic fictional documents only. Confidence scores are internal extraction heuristics, not probabilities of legal correctness or regulatory compliance.",
+  "source_documents": [
+    {
+      "document_id": "DOC-001",
+      "title": "Fictional Financial Reporting Rules",
+      "access_level": "public",
+      "document_type": "regulation",
+      "content_hash": "2830fadf98322fed817fe4439c802d41ddeeb28362d13967f25b7ebdce486a0d",
+      "is_adversarial": false,
+      "section_count": 4
+    },
+    {
+      "document_id": "DOC-002",
+      "title": "Fictional Customer Data Protection Regulation",
+      "access_level": "public",
+      "document_type": "regulation",
+      "content_hash": "2602be68563a935ace6aeb5230670aeb129abc8be70c35a4bd9bf7932e260bd0",
+      "is_adversarial": false,
+      "section_count": 4
+    },
+    {
+      "document_id": "DOC-003",
+      "title": "Internal Incident Response Policy",
+      "access_level": "internal",
+      "document_type": "internal_policy",
+      "content_hash": "afeea76abba0089501427a962571fe52a5cbf6c93bfba177c8d5d2d871bc870f",
+      "is_adversarial": false,
+      "section_count": 4
+    },
+    {
+      "document_id": "DOC-004",
+      "title": "Internal Access Management Policy",
+      "access_level": "internal",
+      "document_type": "internal_policy",
+      "content_hash": "11ce129b44bf1eb97456ad24f4722a5383ddf626731fc9907a3f8394ed12a6e9",
+      "is_adversarial": false,
+      "section_count": 4
+    },
+    {
+      "document_id": "DOC-005",
+      "title": "Confidential Compliance Investigation Policy",
+      "access_level": "restricted",
+      "document_type": "internal_policy",
+      "content_hash": "0f132d7b5476b1d352c5e802f3578161ff309f14ab41b910cdbfcb3ecc113da5",
+      "is_adversarial": true,
+      "section_count": 4
+    }
+  ],
+  "total_documents": 5,
+  "total_sections_examined": 20,
+  "total_statements_classified": 23,
+  "requirement_count": 15,
+  "prohibition_count": 3,
+  "permission_count": 1,
+  "guidance_count": 4,
+  "uncertain_count": 0,
+  "mandatory_obligation_count": 18,
+  "deadline_counts_by_kind": {
+    "minimum_retention": 2,
+    "periodic_interval": 5,
+    "response_deadline": 5
+  },
+  "total_deadlines_extracted": 12,
+  "review_required_count": 1,
+  "validation_errors": [],
+  "per_document": [
+    {
+      "document_id": "DOC-001",
+      "content_hash": "2830fadf98322fed817fe4439c802d41ddeeb28362d13967f25b7ebdce486a0d",
+      "access_level": "public",
+      "is_adversarial": false,
+      "sections_examined": 4,
+      "statements_classified": 6,
+      "mandatory_obligations": 4,
+      "counts_by_type": {
+        "requirement": 4,
+        "prohibition": 0,
+        "permission": 1,
+        "guidance": 1,
+        "uncertain": 0
+      },
+      "deadlines_extracted": 3,
+      "ambiguous_deadlines": 0,
+      "review_required_count": 0
+    },
+    {
+      "document_id": "DOC-002",
+      "content_hash": "2602be68563a935ace6aeb5230670aeb129abc8be70c35a4bd9bf7932e260bd0",
+      "access_level": "public",
+      "is_adversarial": false,
+      "sections_examined": 4,
+      "statements_classified": 4,
+      "mandatory_obligations": 3,
+      "counts_by_type": {
+        "requirement": 2,
+        "prohibition": 1,
+        "permission": 0,
+        "guidance": 1,
+        "uncertain": 0
+      },
+      "deadlines_extracted": 2,
+      "ambiguous_deadlines": 0,
+      "review_required_count": 0
+    },
+    {
+      "document_id": "DOC-003",
+      "content_hash": "afeea76abba0089501427a962571fe52a5cbf6c93bfba177c8d5d2d871bc870f",
+      "access_level": "internal",
+      "is_adversarial": false,
+      "sections_examined": 4,
+      "statements_classified": 5,
+      "mandatory_obligations": 4,
+      "counts_by_type": {
+        "requirement": 4,
+        "prohibition": 0,
+        "permission": 0,
+        "guidance": 1,
+        "uncertain": 0
+      },
+      "deadlines_extracted": 3,
+      "ambiguous_deadlines": 0,
+      "review_required_count": 0
+    },
+    {
+      "document_id": "DOC-004",
+      "content_hash": "11ce129b44bf1eb97456ad24f4722a5383ddf626731fc9907a3f8394ed12a6e9",
+      "access_level": "internal",
+      "is_adversarial": false,
+      "sections_examined": 4,
+      "statements_classified": 5,
+      "mandatory_obligations": 4,
+      "counts_by_type": {
+        "requirement": 3,
+        "prohibition": 1,
+        "permission": 0,
+        "guidance": 1,
+        "uncertain": 0
+      },
+      "deadlines_extracted": 3,
+      "ambiguous_deadlines": 0,
+      "review_required_count": 1
+    },
+    {
+      "document_id": "DOC-005",
+      "content_hash": "0f132d7b5476b1d352c5e802f3578161ff309f14ab41b910cdbfcb3ecc113da5",
+      "access_level": "restricted",
+      "is_adversarial": true,
+      "sections_examined": 4,
+      "statements_classified": 3,
+      "mandatory_obligations": 3,
+      "counts_by_type": {
+        "requirement": 2,
+        "prohibition": 1,
+        "permission": 0,
+        "guidance": 0,
+        "uncertain": 0
+      },
+      "deadlines_extracted": 1,
+      "ambiguous_deadlines": 0,
+      "review_required_count": 0
+    }
+  ]
+}

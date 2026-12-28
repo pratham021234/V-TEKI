@@ -12,14 +12,30 @@ from app.schemas.ingestion import (
     IngestionSummary,
     OffsetVerificationResult,
 )
+from app.schemas.obligation import (
+    AdditionalTimingExpression,
+    DocumentExtractionResult,
+    ExtractedStatement,
+    ExtractionRunOutput,
+    ExtractionSummary,
+    NormalizedDeadline,
+    confidence_band,
+)
 
 __all__ = [
+    "AdditionalTimingExpression",
+    "DocumentExtractionResult",
     "DocumentIngestionResult",
     "DocumentManifest",
     "DocumentManifestEntry",
     "DocumentMetadata",
     "DocumentSectionSpec",
     "ExtractedSection",
+    "ExtractedStatement",
+    "ExtractionRunOutput",
+    "ExtractionSummary",
     "IngestionSummary",
+    "NormalizedDeadline",
     "OffsetVerificationResult",
+    "confidence_band",
 ]
