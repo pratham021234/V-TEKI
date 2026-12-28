@@ -80,7 +80,20 @@ class ReviewStatus(str, Enum):
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"
+    NEEDS_CLARIFICATION = "needs_clarification"
     NOT_REQUIRED = "not_required"
+
+
+class RegistrySyncOutcome(str, Enum):
+    """Per-statement outcome emitted when syncing Phase 3 output into the register."""
+
+    INSERTED = "inserted"
+    UNCHANGED = "unchanged"
+    EXCLUDED_NON_MANDATORY = "excluded_non_mandatory"
+    EXCLUDED_UNCERTAIN = "excluded_uncertain"
+    EXCLUDED_LOW_CONFIDENCE = "excluded_low_confidence"
+    REVISION_CONFLICT = "revision_conflict"
+    FAILED = "failed"
 
 
 class ConfidenceLevel(str, Enum):
@@ -122,11 +135,21 @@ VALID_ACCESS_LEVELS: tuple[str, ...] = tuple(level.value for level in AccessLeve
 VALID_ROLES: tuple[str, ...] = tuple(role.value for role in Role)
 VALID_DOCUMENT_TYPES: tuple[str, ...] = tuple(dtype.value for dtype in DocumentType)
 VALID_OBLIGATION_TYPES: tuple[str, ...] = tuple(otype.value for otype in ObligationType)
+MANDATORY_OBLIGATION_TYPES: tuple[str, ...] = (
+    ObligationType.REQUIREMENT.value,
+    ObligationType.PROHIBITION.value,
+)
 VALID_INGESTION_STATUSES: tuple[str, ...] = tuple(status.value for status in IngestionStatus)
 VALID_ANSWER_STATUSES: tuple[str, ...] = tuple(status.value for status in AnswerStatus)
 VALID_AUDIT_STATUSES: tuple[str, ...] = tuple(status.value for status in AuditStatus)
 VALID_INGESTION_OUTCOMES: tuple[str, ...] = tuple(outcome.value for outcome in IngestionOutcome)
 VALID_REVIEW_STATUSES: tuple[str, ...] = tuple(status.value for status in ReviewStatus)
+WORKFLOW_REVIEW_STATUSES: tuple[str, ...] = (
+    ReviewStatus.PENDING.value,
+    ReviewStatus.APPROVED.value,
+    ReviewStatus.REJECTED.value,
+    ReviewStatus.NEEDS_CLARIFICATION.value,
+)
 
 INTRO_SECTION_NUMBER = "INTRO"
 

@@ -1,0 +1,255 @@
+{
+  "sync_summary": {
+    "source_artifact": "D:/Projects/V-TEKI/Product_2/option-b-regulatory-docs/data/processed/obligation_extraction.json",
+    "statements_examined": 23,
+    "inserted": 18,
+    "unchanged": 0,
+    "requirements_persisted": 15,
+    "prohibitions_persisted": 3,
+    "permissions_excluded": 1,
+    "guidance_excluded": 4,
+    "uncertain_excluded": 0,
+    "low_confidence_excluded": 0,
+    "revision_conflicts": 0,
+    "failed": 0,
+    "rolled_back": false,
+    "started_at": "2026-12-28T09:02:16.990724Z",
+    "completed_at": "2026-12-28T09:02:19.562130Z",
+    "errors": [],
+    "results": [
+      {
+        "statement_id": "STMT-DOC-001-1.1-01-dd6c0e6d",
+        "obligation_id": "OBL-DOC-001-1.1-01-dd6c0e6d",
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-001-1.1-02-486eac76",
+        "obligation_id": "OBL-DOC-001-1.1-02-486eac76",
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-001-1.2-01-c1efc4df",
+        "obligation_id": "OBL-DOC-001-1.2-01-c1efc4df",
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.2",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-001-1.2-02-169f0276",
+        "obligation_id": "OBL-DOC-001-1.2-02-169f0276",
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.2",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-001-1.3-01-893fc113",
+        "obligation_id": null,
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.3",
+        "obligation_type": "guidance",
+        "outcome": "excluded_non_mandatory",
+        "reason": "'guidance' statements are excluded from the mandatory register."
+      },
+      {
+        "statement_id": "STMT-DOC-001-1.4-01-8f63ac7a",
+        "obligation_id": null,
+        "document_id": "DOC-001",
+        "section_ref": "DOC-001:1.4",
+        "obligation_type": "permission",
+        "outcome": "excluded_non_mandatory",
+        "reason": "'permission' statements are excluded from the mandatory register."
+      },
+      {
+        "statement_id": "STMT-DOC-002-1.1-01-96a7be75",
+        "obligation_id": "OBL-DOC-002-1.1-01-96a7be75",
+        "document_id": "DOC-002",
+        "section_ref": "DOC-002:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-002-1.2-01-83afe783",
+        "obligation_id": "OBL-DOC-002-1.2-01-83afe783",
+        "document_id": "DOC-002",
+        "section_ref": "DOC-002:1.2",
+        "obligation_type": "prohibition",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-002-1.3-01-0ce86fae",
+        "obligation_id": "OBL-DOC-002-1.3-01-0ce86fae",
+        "document_id": "DOC-002",
+        "section_ref": "DOC-002:1.3",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-002-1.4-01-fbc68020",
+        "obligation_id": null,
+        "document_id": "DOC-002",
+        "section_ref": "DOC-002:1.4",
+        "obligation_type": "guidance",
+        "outcome": "excluded_non_mandatory",
+        "reason": "'guidance' statements are excluded from the mandatory register."
+      },
+      {
+        "statement_id": "STMT-DOC-003-1.1-01-ad4be8c9",
+        "obligation_id": "OBL-DOC-003-1.1-01-ad4be8c9",
+        "document_id": "DOC-003",
+        "section_ref": "DOC-003:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-003-1.2-01-94224625",
+        "obligation_id": "OBL-DOC-003-1.2-01-94224625",
+        "document_id": "DOC-003",
+        "section_ref": "DOC-003:1.2",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-003-1.3-01-6dffe9fb",
+        "obligation_id": "OBL-DOC-003-1.3-01-6dffe9fb",
+        "document_id": "DOC-003",
+        "section_ref": "DOC-003:1.3",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-003-1.4-01-1c7be04f",
+        "obligation_id": "OBL-DOC-003-1.4-01-1c7be04f",
+        "document_id": "DOC-003",
+        "section_ref": "DOC-003:1.4",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-003-1.4-02-62430548",
+        "obligation_id": null,
+        "document_id": "DOC-003",
+        "section_ref": "DOC-003:1.4",
+        "obligation_type": "guidance",
+        "outcome": "excluded_non_mandatory",
+        "reason": "'guidance' statements are excluded from the mandatory register."
+      },
+      {
+        "statement_id": "STMT-DOC-004-1.1-01-193f9658",
+        "obligation_id": "OBL-DOC-004-1.1-01-193f9658",
+        "document_id": "DOC-004",
+        "section_ref": "DOC-004:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-004-1.2-01-be8bd182",
+        "obligation_id": "OBL-DOC-004-1.2-01-be8bd182",
+        "document_id": "DOC-004",
+        "section_ref": "DOC-004:1.2",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-004-1.3-01-659f2d84",
+        "obligation_id": "OBL-DOC-004-1.3-01-659f2d84",
+        "document_id": "DOC-004",
+        "section_ref": "DOC-004:1.3",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-004-1.4-01-a7f9fac7",
+        "obligation_id": "OBL-DOC-004-1.4-01-a7f9fac7",
+        "document_id": "DOC-004",
+        "section_ref": "DOC-004:1.4",
+        "obligation_type": "prohibition",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-004-1.4-02-70f28418",
+        "obligation_id": null,
+        "document_id": "DOC-004",
+        "section_ref": "DOC-004:1.4",
+        "obligation_type": "guidance",
+        "outcome": "excluded_non_mandatory",
+        "reason": "'guidance' statements are excluded from the mandatory register."
+      },
+      {
+        "statement_id": "STMT-DOC-005-1.1-01-bec6b05e",
+        "obligation_id": "OBL-DOC-005-1.1-01-bec6b05e",
+        "document_id": "DOC-005",
+        "section_ref": "DOC-005:1.1",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-005-1.2-01-6eba3e0e",
+        "obligation_id": "OBL-DOC-005-1.2-01-6eba3e0e",
+        "document_id": "DOC-005",
+        "section_ref": "DOC-005:1.2",
+        "obligation_type": "requirement",
+        "outcome": "inserted",
+        "reason": null
+      },
+      {
+        "statement_id": "STMT-DOC-005-1.3-01-e0dc2bd3",
+        "obligation_id": "OBL-DOC-005-1.3-01-e0dc2bd3",
+        "document_id": "DOC-005",
+        "section_ref": "DOC-005:1.3",
+        "obligation_type": "prohibition",
+        "outcome": "inserted",
+        "reason": null
+      }
+    ]
+  },
+  "integrity_check": {
+    "checked": 18,
+    "error_count": 0,
+    "errors": []
+  },
+  "register_counts": {
+    "total": 18,
+    "by_type": {
+      "prohibition": 3,
+      "requirement": 15
+    },
+    "by_review_status": {
+      "pending": 18
+    },
+    "by_deadline_type": {
+      "minimum_retention": 2,
+      "periodic_interval": 1,
+      "response_deadline": 5
+    },
+    "by_confidence_level": {
+      "high": 16,
+      "medium": 2
+    },
+    "review_required_count": 0,
+    "with_deadline_count": 8
+  }
+}

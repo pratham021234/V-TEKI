@@ -38,6 +38,39 @@ def _apply_additive_column_migrations(engine: Engine) -> None:
                 )
 
 
+def _upgrade_empty_obligations_table_if_legacy(engine: Engine) -> None:
+    """Upgrade an empty legacy Phase-1 obligations table to enforce Phase-4 constraints.
+
+    Never drops or modifies tables that already contain rows, and never touches
+    users, documents, document_sections, ingestion_runs, or audit_logs.
+    """
+    from app.models.obligation import Obligation
+
+    inspector = inspect(engine)
+    if "obligations" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("obligations")}
+    with engine.begin() as conn:
+        ddl_row = conn.execute(
+            text("SELECT sql FROM sqlite_master WHERE type='table' AND name='obligations';")
+        ).fetchone()
+        ddl_sql = ddl_row[0] if ddl_row and ddl_row[0] else ""
+        has_phase4_schema = (
+            "statement_id" in cols
+            and "needs_clarification" in ddl_sql
+            and "revision_review_required" in cols
+            and "'permission'" not in ddl_sql
+        )
+        if has_phase4_schema:
+            return
+
+        row_count = conn.execute(text("SELECT COUNT(*) FROM obligations;")).scalar_one()
+        if row_count == 0:
+            conn.execute(text("DROP TABLE obligations;"))
+            Obligation.__table__.create(bind=conn, checkfirst=True)
+
+
 def init_db(engine: Engine | None = None) -> list[str]:
     """Create all registered SQLAlchemy tables, apply safe additive migrations, and return names."""
     # Import models package to guarantee all tables are registered on Base.metadata.
@@ -46,6 +79,8 @@ def init_db(engine: Engine | None = None) -> list[str]:
     target = engine or get_engine()
     Base.metadata.create_all(bind=target, checkfirst=True)
     _apply_additive_column_migrations(target)
+    if target.dialect.name == "sqlite":
+        _upgrade_empty_obligations_table_if_legacy(target)
     return sorted(inspect(target).get_table_names())
 
 

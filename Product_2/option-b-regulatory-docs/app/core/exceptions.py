@@ -43,3 +43,16 @@ class ObligationExtractionError(RegIntelError, ValueError):
     """Raised when obligation extraction or structured output validation fails."""
 
 
+class ObligationNotFoundError(RegIntelError, LookupError):
+    """Raised when an obligation ID cannot be found in the persistent register."""
+
+
+class InvalidReviewActionError(RegIntelError, ValueError):
+    """Raised when a review action uses an invalid status, reviewer, or missing rationale."""
+
+
+class SourceIntegrityError(RegIntelError, ValueError):
+    """Raised when an obligation's source hash, section ownership, or span fails verification."""
+
+
+
