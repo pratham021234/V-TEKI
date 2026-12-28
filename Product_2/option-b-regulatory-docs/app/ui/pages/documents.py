@@ -1,4 +1,8 @@
-"""Authorized Document Library page."""
+"""View 2 — CODEX: Folio Shelf + Split Traceability Reader.
+
+Unifies document browsing and exact-offset source reading into one editorial
+workspace without dropping any existing functionality.
+"""
 
 from __future__ import annotations
 
@@ -10,107 +14,147 @@ import streamlit as st
 from app.ui.api_client import RegIntelAPIClient, RegIntelAPIError
 from app.ui.components.header import render_api_error, render_page_header
 from app.ui.components.status import badge_html, format_label
-from app.ui.components.tables import documents_to_dataframe
-from app.ui.state import navigate_to
+from app.ui.pages.document_reader import render_split_reader
 
 
-def render_documents(
+def render_codex(
     client: RegIntelAPIClient,
     identity: dict[str, Any],
 ) -> None:
     render_page_header(
-        "Document Library",
-        "Authorized regulatory and internal policy sources retrieved via backend SQL filtering.",
+        "Codex",
+        "Archival folio shelf and immutable source-offset reader backed strictly by authorized API queries.",
         identity,
+        kicker="VIEW 02 · CODEX & TRACEABILITY READER",
     )
 
-    allowed_levels: list[str] = list(identity.get("allowed_access_levels", []))
-
-    with st.container():
-        f1, f2, f3 = st.columns([2.2, 1.2, 1.2])
-        with f1:
-            search_text = st.text_input(
-                "Filter by ID, title, or issuing authority",
-                value=st.session_state.get("doc_search_query", ""),
-                placeholder="e.g. Reporting, DOC-001, Access...",
-                key="doc_search_input",
-            )
-            st.session_state["doc_search_query"] = search_text
-        with f2:
-            doc_type_choice = st.selectbox(
-                "Document Type",
-                options=["All", "regulation", "internal_policy"],
-                format_func=lambda v: "All Types" if v == "All" else format_label(v),
-                key="doc_type_filter",
-            )
-        with f3:
-            level_options = ["All"] + allowed_levels
-            level_choice = st.selectbox(
-                "Access Level",
-                options=level_options,
-                format_func=lambda v: "All Authorized" if v == "All" else v.upper(),
-                key="doc_level_filter",
-            )
-
     try:
-        resp = client.list_documents(
-            document_type=None if doc_type_choice == "All" else doc_type_choice,
-            access_level=None if level_choice == "All" else level_choice,
-            limit=50,
-            offset=0,
-        )
+        docs_resp = client.list_documents(limit=50, offset=0)
+        obls_resp = client.list_obligations(limit=200, offset=0)
     except RegIntelAPIError as exc:
         render_api_error(exc.message, status_code=exc.status_code)
         return
 
-    items: list[dict[str, Any]] = resp.get("items", [])
-    if search_text.strip():
-        needle = search_text.strip().lower()
-        items = [
+    docs: list[dict[str, Any]] = docs_resp.get("items", [])
+    if not docs:
+        st.info("No documents are authorized for your current identity.")
+        return
+
+    # Aggregate real mandatory obligation counts per authorized doc
+    obl_counts_by_doc: dict[str, int] = {}
+    for o in obls_resp.get("items", []):
+        did = str(o.get("document_id", ""))
+        obl_counts_by_doc[did] = obl_counts_by_doc.get(did, 0) + 1
+
+    # Compact filter bar
+    f1, f2, f3 = st.columns([2.2, 1.1, 1.1])
+    with f1:
+        query = st.text_input(
+            "Filter folios",
+            value=st.session_state.get("doc_search_query", ""),
+            placeholder="Filter by ID, title, or issuing authority...",
+            label_visibility="collapsed",
+            key="codex_filter_input",
+        )
+        st.session_state["doc_search_query"] = query
+    with f2:
+        type_filter = st.selectbox(
+            "Type",
+            options=["All", "regulation", "internal_policy"],
+            format_func=lambda v: "All Types" if v == "All" else format_label(v),
+            label_visibility="collapsed",
+            key="codex_type_filter",
+        )
+    with f3:
+        allowed_levels = list(identity.get("allowed_access_levels", []))
+        lvl_filter = st.selectbox(
+            "Access",
+            options=["All"] + allowed_levels,
+            format_func=lambda v: "All Authorized" if v == "All" else v.upper(),
+            label_visibility="collapsed",
+            key="codex_level_filter",
+        )
+
+    filtered_docs = docs
+    if type_filter != "All":
+        filtered_docs = [d for d in filtered_docs if d.get("document_type") == type_filter]
+    if lvl_filter != "All":
+        filtered_docs = [d for d in filtered_docs if d.get("access_level") == lvl_filter]
+    if query.strip():
+        needle = query.strip().lower()
+        filtered_docs = [
             d
-            for d in items
+            for d in filtered_docs
             if needle in str(d.get("document_id", "")).lower()
             or needle in str(d.get("title", "")).lower()
             or needle in str(d.get("issuing_authority", "")).lower()
         ]
 
-    st.caption(
-        f"Showing **{len(items)}** authorized document(s) · "
-        f"Scope: {', '.join(lvl.upper() for lvl in resp.get('allowed_access_levels', []))}"
-    )
-
-    if not items:
-        st.info("No authorized documents match the current filters.")
+    if not filtered_docs:
+        st.info("No authorized folios match the current filter criteria.")
         return
 
-    st.dataframe(documents_to_dataframe(items), use_container_width=True, hide_index=True)
+    # Ensure valid active document selection
+    filtered_ids = [str(d["document_id"]) for d in filtered_docs]
+    selected_doc_id = st.session_state.get("selected_document_id")
+    if selected_doc_id not in filtered_ids:
+        selected_doc_id = filtered_ids[0]
+        st.session_state["selected_document_id"] = selected_doc_id
+        st.session_state.pop("selected_section_ref", None)
+        st.session_state.pop("highlight_obligation_id", None)
 
-    st.markdown('<div class="ri-section-heading">Open Source Document</div>', unsafe_allow_html=True)
-    for doc in items:
-        doc_id = doc["document_id"]
-        row_l, row_r = st.columns([4.5, 1.2])
-        with row_l:
-            adv_badge = (
-                ' <span class="ri-badge ri-badge-clarify">Adversarial Fixture</span>'
-                if doc.get("is_adversarial")
-                else ""
-            )
+    # ================= FOLIO SHELF =================
+    st.markdown(
+        f'<div class="ci-section-label">Folio Shelf — {len(filtered_docs)} Authorized Document(s)</div>',
+        unsafe_allow_html=True,
+    )
+
+    shelf_cols = st.columns(len(filtered_docs))
+    for col, doc in zip(shelf_cols, filtered_docs):
+        did = str(doc["document_id"])
+        lvl = str(doc.get("access_level", "public")).lower()
+        is_active = did == selected_doc_id
+        active_cls = "ci-folio-card-active" if is_active else ""
+        adv_badge = (
+            ' <span class="ri-badge ri-badge-adv">Untrusted Fixture</span>'
+            if doc.get("is_adversarial")
+            else ""
+        )
+        eff = html.escape(str(doc.get("effective_date", "—")))
+        auth = html.escape(str(doc.get("issuing_authority", "")))
+        ocount = obl_counts_by_doc.get(did, 0)
+        with col:
             st.markdown(
-                f"<strong>{html.escape(doc_id)}</strong> — {html.escape(doc['title'])} "
-                f"{badge_html(doc.get('access_level'))}{adv_badge}<br>"
-                f"<span style='font-size:0.78rem;color:#64748B;'>"
-                f"{html.escape(doc['issuing_authority'])} · Version {html.escape(doc['version'])} · "
-                f"Effective {html.escape(doc['effective_date'])}"
-                f"</span>",
+                f'<div class="ci-folio-card ci-folio-card-{html.escape(lvl)} {active_cls}">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center;gap:0.25rem;flex-wrap:wrap;">'
+                f'<span class="ci-mono-xs" style="font-weight:700;color:#0F172A;">{html.escape(did)}</span>'
+                f'{badge_html(lvl)}'
+                f'</div>'
+                f'<div class="ci-folio-title">{html.escape(str(doc.get("title", "")))}</div>'
+                f'<div class="ci-folio-meta">'
+                f'Eff. {eff} · {ocount} obl(s){adv_badge}'
+                f'</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
-        with row_r:
-            if st.button("Open Reader", key=f"open_doc_{doc_id}", use_container_width=True):
-                navigate_to(
-                    st.session_state,
-                    "Document Reader",
-                    document_id=doc_id,
-                    section_ref=None,
-                )
+            if st.button(
+                "ACTIVE FOLIO" if is_active else "OPEN FOLIO",
+                type="primary" if is_active else "secondary",
+                key=f"folio_btn_{did}",
+                use_container_width=True,
+                help=f"{did} — {auth}",
+            ):
+                st.session_state["selected_document_id"] = did
+                st.session_state.pop("selected_section_ref", None)
+                st.session_state.pop("highlight_obligation_id", None)
                 st.rerun()
-        st.markdown("<hr style='margin:0.45rem 0;border-color:#E2E8F0;'/>", unsafe_allow_html=True)
+
+    st.markdown("<hr />", unsafe_allow_html=True)
+
+    # ================= SPLIT READER (58% / 42%) =================
+    render_split_reader(client, identity, selected_doc_id)
+
+
+def render_documents(client: RegIntelAPIClient, identity: dict[str, Any]) -> None:
+    """Backward-compatible alias."""
+    render_codex(client, identity)

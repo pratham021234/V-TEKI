@@ -1,17 +1,20 @@
-"""High-contrast, HTML-escaped status pill badges."""
+"""Semantic, HTML-escaped editorial status indicators for Chancery & Ink."""
 
 from __future__ import annotations
 
 import html
 
 _CLASS_MAP: dict[str, str] = {
-    # Access levels
+    # Access classifications
     "public": "ri-badge-public",
     "internal": "ri-badge-internal",
     "restricted": "ri-badge-restricted",
-    # Obligation types
+    # Obligation classifications
     "requirement": "ri-badge-req",
     "prohibition": "ri-badge-pro",
+    "permission": "ri-badge-excluded",
+    "guidance": "ri-badge-excluded",
+    "uncertain": "ri-badge-clarify",
     # Review statuses
     "approved": "ri-badge-approved",
     "rejected": "ri-badge-rejected",
@@ -21,8 +24,14 @@ _CLASS_MAP: dict[str, str] = {
     "high": "ri-badge-high",
     "medium": "ri-badge-medium",
     "low": "ri-badge-low",
-    "answered": "ri-badge-approved",
+    "answered": "ri-badge-cobalt",
     "insufficient_evidence": "ri-badge-clarify",
+    # Deadline kinds
+    "response_deadline": "ri-badge-cobalt",
+    "minimum_retention": "ri-badge-req",
+    "periodic_interval": "ri-badge-neutral",
+    "absolute_date": "ri-badge-internal",
+    "ambiguous": "ri-badge-clarify",
     # Audit statuses
     "success": "ri-badge-approved",
     "denied": "ri-badge-rejected",
@@ -38,6 +47,7 @@ _LABEL_MAP: dict[str, str] = {
     "minimum_retention": "Minimum Retention",
     "periodic_interval": "Periodic Interval",
     "absolute_date": "Absolute Date",
+    "ambiguous": "Ambiguous",
 }
 
 
