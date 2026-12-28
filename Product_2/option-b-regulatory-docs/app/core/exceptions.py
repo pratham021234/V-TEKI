@@ -25,3 +25,16 @@ class DocumentValidationError(RegIntelError, ValueError):
 
 class DuplicateDocumentError(RegIntelError, ValueError):
     """Raised when attempting to persist a document with an already registered document_id."""
+
+
+class ManifestValidationError(RegIntelError, ValueError):
+    """Raised when a document manifest file or entry fails validation."""
+
+
+class SectionExtractionError(RegIntelError, ValueError):
+    """Raised when section headings or body boundaries cannot be parsed reliably."""
+
+
+class SourceContentChangedError(RegIntelError, ValueError):
+    """Raised when an already-ingested document ID has a different source content hash."""
+

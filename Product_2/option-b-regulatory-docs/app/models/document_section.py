@@ -51,6 +51,10 @@ class DocumentSection(Base):
     start_offset: Mapped[int] = mapped_column(Integer, nullable=False)
     end_offset: Mapped[int] = mapped_column(Integer, nullable=False)
     source_text: Mapped[str] = mapped_column(Text, nullable=False)
+    # Optional body-only span inside [start_offset, end_offset) for clause-level extraction.
+    body_start_offset: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    body_end_offset: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    body_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
 
     document: Mapped[Document] = relationship(back_populates="sections")

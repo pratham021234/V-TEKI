@@ -65,6 +65,15 @@ class AuditStatus(str, Enum):
     FAILURE = "failure"
 
 
+class IngestionOutcome(str, Enum):
+    """Granular per-document outcomes emitted by the ingestion pipeline."""
+
+    INGESTED = "ingested"
+    UNCHANGED = "unchanged"
+    SOURCE_CHANGED = "source_changed"
+    FAILED = "failed"
+
+
 class ReviewStatus(str, Enum):
     """Human review lifecycle for extracted obligations."""
 
@@ -81,7 +90,10 @@ VALID_OBLIGATION_TYPES: tuple[str, ...] = tuple(otype.value for otype in Obligat
 VALID_INGESTION_STATUSES: tuple[str, ...] = tuple(status.value for status in IngestionStatus)
 VALID_ANSWER_STATUSES: tuple[str, ...] = tuple(status.value for status in AnswerStatus)
 VALID_AUDIT_STATUSES: tuple[str, ...] = tuple(status.value for status in AuditStatus)
+VALID_INGESTION_OUTCOMES: tuple[str, ...] = tuple(outcome.value for outcome in IngestionOutcome)
 VALID_REVIEW_STATUSES: tuple[str, ...] = tuple(status.value for status in ReviewStatus)
+
+INTRO_SECTION_NUMBER = "INTRO"
 
 SYNTHETIC_SOURCE_DESIGNATION = "synthetic_assessment_data"
 SYNTHETIC_SOURCE_NOTICE = (

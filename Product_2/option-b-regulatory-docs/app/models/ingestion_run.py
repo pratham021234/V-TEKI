@@ -38,6 +38,7 @@ class IngestionRun(Base):
     source_path: Mapped[str] = mapped_column(String(500), nullable=False)
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, index=True)
+    outcome: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     sections_extracted: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     obligations_extracted: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)

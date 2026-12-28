@@ -6,10 +6,20 @@ from app.schemas.document import (
     DocumentMetadata,
     DocumentSectionSpec,
 )
+from app.schemas.ingestion import (
+    DocumentIngestionResult,
+    ExtractedSection,
+    IngestionSummary,
+    OffsetVerificationResult,
+)
 
 __all__ = [
+    "DocumentIngestionResult",
     "DocumentManifest",
     "DocumentManifestEntry",
     "DocumentMetadata",
     "DocumentSectionSpec",
+    "ExtractedSection",
+    "IngestionSummary",
+    "OffsetVerificationResult",
 ]
