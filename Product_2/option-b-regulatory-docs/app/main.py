@@ -14,14 +14,17 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.dependencies import get_db_session
 from app.api.routes import audit, documents, health, obligations, questions, search, sections, users
 from app.config import get_settings
-from app.core.constants import DEMO_AUTH_NOTICE
+from app.core.constants import DEMO_AUTH_NOTICE, AuditStatus, Role
 from app.database.connection import get_engine
 from app.database.init_db import init_db
 from app.repositories.retrieval_repository import ensure_fts5_index
+from app.services.audit_service import record_audit_event_isolated
 
 
 def create_app() -> FastAPI:
@@ -36,11 +39,11 @@ def create_app() -> FastAPI:
 
     application = FastAPI(
         title=f"{settings.app_name} API",
-        version="0.5.0",
+        version="0.7.0",
         description=(
             "Regulatory Obligation Intelligence & Grounded Question Answering Platform "
-            "(Product 02 — V-TEKI). Phase 5 provides centralized backend role-based "
-            "authorization and SQL-filtered secure retrieval. "
+            "(Product 02 — V-TEKI). Phase 7 hardens the untrusted-document boundary, "
+            "authorization, input validation, FTS5 safety, and sanitized error handling. "
             f"\n\n**Security Notice:** {DEMO_AUTH_NOTICE}"
         ),
         lifespan=lifespan,
@@ -55,6 +58,41 @@ def create_app() -> FastAPI:
     application.include_router(questions.router, prefix=api_prefix)
     application.include_router(search.router, prefix=api_prefix)
     application.include_router(audit.router, prefix=api_prefix)
+
+    @application.exception_handler(RequestValidationError)
+    async def sanitized_validation_exception_handler(
+        request: Request,
+        exc: RequestValidationError,
+    ) -> JSONResponse:
+        # Never echo raw hostile/oversized input values, paths, or stack traces back to clients.
+        sanitized_errors = [
+            {
+                "loc": [str(part) for part in err.get("loc", ())],
+                "msg": str(err.get("msg", "Invalid input.")),
+                "type": str(err.get("type", "validation_error")),
+            }
+            for err in exc.errors()
+        ]
+        target_engine = getattr(request.app.state, "audit_engine", None)
+        if target_engine is None and get_db_session not in request.app.dependency_overrides:
+            target_engine = get_engine()
+        if target_engine is not None:
+            record_audit_event_isolated(
+                target_engine,
+                action="REQUEST_VALIDATION_FAILED",
+                resource=f"endpoint:{request.url.path[:100]}",
+                status=AuditStatus.DENIED,
+                role=Role.VIEWER.value,
+                user_id=None,
+                details={
+                    "error_count": len(sanitized_errors),
+                    "error_types": sorted({e["type"] for e in sanitized_errors}),
+                },
+            )
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            content={"detail": sanitized_errors},
+        )
 
     @application.exception_handler(Exception)
     async def sanitized_unhandled_exception_handler(

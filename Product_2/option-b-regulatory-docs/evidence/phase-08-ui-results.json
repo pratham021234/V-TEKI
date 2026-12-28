@@ -1,0 +1,27 @@
+{
+  "app_url": "http://127.0.0.1:8510",
+  "api_url": "http://127.0.0.1:8010",
+  "screenshots_captured": 10,
+  "screenshots": [
+    "01-overview.png",
+    "02-documents.png",
+    "03-document-reader.png",
+    "04-obligation-register.png",
+    "05-obligation-detail-review.png",
+    "06-assistant-answered.png",
+    "07-assistant-insufficient-evidence.png",
+    "08-security-and-access.png",
+    "09-audit-trail.png",
+    "10-methodology.png"
+  ],
+  "role_switch_verification": {
+    "officer_documents_visible": 5,
+    "officer_opened_doc005_reader": true,
+    "switch_officer_to_analyst_purged_and_redirected": true,
+    "analyst_documents_visible": 4,
+    "analyst_doc005_absent": true,
+    "viewer_documents_visible": 2,
+    "viewer_doc003_and_doc005_absent": true
+  },
+  "all_passed": true
+}

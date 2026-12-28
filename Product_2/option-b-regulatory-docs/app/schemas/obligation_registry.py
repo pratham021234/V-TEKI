@@ -153,6 +153,15 @@ class ObligationListResponse(BaseModel):
     summary_counts: ObligationSummaryCounts
 
 
+class ReviewActionRequest(BaseModel):
+    """Client review decision payload (reviewer identity comes strictly from backend auth)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["approved", "rejected", "needs_clarification"]
+    note: str | None = Field(default=None, max_length=1000)
+
+
 class ReviewActionResult(BaseModel):
     """Result returned by approve / reject / needs_clarification actions."""
 

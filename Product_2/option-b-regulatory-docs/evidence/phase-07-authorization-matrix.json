@@ -1,0 +1,32 @@
+[
+  {
+    "role": "viewer",
+    "user_id": "USER-001",
+    "documents_visible": 2,
+    "expected_documents": 2,
+    "doc005_http_status": 404,
+    "doc005_sec14_http_status": 404,
+    "restricted_content_leaked": false,
+    "passed": true
+  },
+  {
+    "role": "analyst",
+    "user_id": "USER-002",
+    "documents_visible": 4,
+    "expected_documents": 4,
+    "doc005_http_status": 404,
+    "doc005_sec14_http_status": 404,
+    "restricted_content_leaked": false,
+    "passed": true
+  },
+  {
+    "role": "compliance_officer",
+    "user_id": "USER-003",
+    "documents_visible": 5,
+    "expected_documents": 5,
+    "doc005_http_status": 200,
+    "doc005_sec14_http_status": 200,
+    "restricted_content_leaked": false,
+    "passed": true
+  }
+]

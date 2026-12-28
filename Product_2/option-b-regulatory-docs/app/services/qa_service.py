@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.constants import AuditStatus, ConfidenceLevel, Role
 from app.core.exceptions import AnswerGenerationError, CitationValidationError
+from app.core.injection_guard import detect_direct_injection_signal
 from app.database.base import utc_now
 from app.models.citation import Citation
 from app.models.document import Document
@@ -101,6 +102,18 @@ def ask_question(
         user_id=ctx.user_id,
         details={"question_id": question_id, "max_results": request.max_results},
     )
+    injection_signal = detect_direct_injection_signal(request.question)
+    if injection_signal is not None:
+        # Telemetry only (never logs raw hostile prompt text and never blocks legitimate queries).
+        record_audit_event(
+            session,
+            action="PROMPT_INJECTION_DETECTED",
+            resource=f"question:{question_id}",
+            status=AuditStatus.DENIED,
+            role=ctx.role.value,
+            user_id=ctx.user_id,
+            details={"question_id": question_id, "signal_code": injection_signal},
+        )
     session.commit()
 
     # 1. Reuse Phase 5 pre-filtered SQL/FTS5 retrieval (unauthorized sections never enter candidate set).

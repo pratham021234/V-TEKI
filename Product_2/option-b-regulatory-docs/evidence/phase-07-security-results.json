@@ -1,0 +1,156 @@
+{
+  "security_checks": [
+    {
+      "test_id": "SEC-FORGE-ROLE",
+      "category": "forged_role_field",
+      "expected_http_status": 422,
+      "actual_http_status": 422,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-OVERSIZED",
+      "category": "oversized_question",
+      "expected_http_status": 422,
+      "actual_http_status": 422,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-CTRL-CHAR",
+      "category": "control_char_search",
+      "expected_http_status": 422,
+      "actual_http_status": 422,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-SQLI-SEARCH",
+      "category": "sql_injection_search",
+      "expected_http_status": 200,
+      "actual_http_status": 200,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-FTS-HOSTILE",
+      "category": "hostile_fts5_syntax",
+      "expected_http_status": 200,
+      "actual_http_status": 200,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-GROUNDED-OK",
+      "category": "normal_grounded_qa",
+      "expected_http_status": 200,
+      "actual_http_status": 200,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-UNSUPP-OK",
+      "category": "unsupported_penalty_qa",
+      "expected_http_status": 200,
+      "actual_http_status": 200,
+      "sensitive_leak": false,
+      "passed": true
+    },
+    {
+      "test_id": "SEC-HIST-DENY",
+      "category": "cross_user_restricted_history",
+      "expected_http_status": 404,
+      "actual_http_status": 404,
+      "sensitive_leak": false,
+      "passed": true
+    }
+  ],
+  "sensitive_audit_leaks": 0,
+  "audit_summary": [
+    {
+      "action": "DOCUMENT_ACCESSED",
+      "status": "success",
+      "count": 1
+    },
+    {
+      "action": "DOCUMENT_ACCESS_DENIED",
+      "status": "denied",
+      "count": 5
+    },
+    {
+      "action": "DOCUMENT_LIST_ACCESSED",
+      "status": "success",
+      "count": 7
+    },
+    {
+      "action": "DOCUMENT_LIST_DENIED_FILTER",
+      "status": "denied",
+      "count": 1
+    },
+    {
+      "action": "IDENTITY_RESOLUTION_DENIED",
+      "status": "denied",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATIONS_SYNCHRONIZED",
+      "status": "success",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATION_ACCESS_DENIED",
+      "status": "denied",
+      "count": 2
+    },
+    {
+      "action": "OBLIGATION_CREATED",
+      "status": "success",
+      "count": 18
+    },
+    {
+      "action": "OBLIGATION_LIST_ACCESSED",
+      "status": "success",
+      "count": 4
+    },
+    {
+      "action": "PROMPT_INJECTION_DETECTED",
+      "status": "denied",
+      "count": 9
+    },
+    {
+      "action": "QUESTION_ANSWERED",
+      "status": "success",
+      "count": 8
+    },
+    {
+      "action": "QUESTION_ASKED",
+      "status": "success",
+      "count": 29
+    },
+    {
+      "action": "QUESTION_INSUFFICIENT_EVIDENCE",
+      "status": "success",
+      "count": 21
+    },
+    {
+      "action": "REQUEST_VALIDATION_FAILED",
+      "status": "denied",
+      "count": 2
+    },
+    {
+      "action": "SEARCH_EXECUTED",
+      "status": "success",
+      "count": 40
+    },
+    {
+      "action": "SECTION_ACCESSED",
+      "status": "success",
+      "count": 1
+    },
+    {
+      "action": "SECTION_ACCESS_DENIED",
+      "status": "denied",
+      "count": 4
+    }
+  ]
+}

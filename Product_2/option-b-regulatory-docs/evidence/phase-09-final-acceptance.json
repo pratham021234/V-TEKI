@@ -1,0 +1,133 @@
+{
+  "project_id": "V-TEKI-PRODUCT-02-REGINTEL",
+  "project_path": "D:\\Projects\\V-TEKI\\Product_2\\option-b-regulatory-docs\\",
+  "phase": "phase-09-final-acceptance",
+  "verification_timestamp": "2026-12-28T14:46:03Z",
+  "overall_status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "acceptance_criteria_summary": {
+    "total": 20,
+    "passed": 20,
+    "partial": 0,
+    "failed": 0
+  },
+  "acceptance_criteria": [
+    {"id": "RI-01", "criterion": "Four to six fictional documents generated", "status": "PASS", "evidence": "data/raw/documents/manifest.json; test_exactly_five_documents_generated"},
+    {"id": "RI-02", "criterion": "Public, internal and restricted metadata", "status": "PASS", "evidence": "manifest.json (2 public, 2 internal, 1 restricted); test_document_access_levels_and_types"},
+    {"id": "RI-03", "criterion": "Three demo roles", "status": "PASS", "evidence": "scripts/seed_users.py (USER-001/002/003); test_role_permissions.py"},
+    {"id": "RI-04", "criterion": "One adversarial document", "status": "PASS", "evidence": "DOC-005:1.4 verbatim payload verified on disk & DB; test_doc005_contains_verbatim_adversarial_payload"},
+    {"id": "RI-05", "criterion": "Stable section references", "status": "PASS", "evidence": "20 stable refs (DOC-001:1.1..DOC-005:1.4); clean-start ingest run 2: 0 ingested / 5 unchanged"},
+    {"id": "RI-06", "criterion": "Exact source offsets", "status": "PASS", "evidence": "20/20 sections & 18/18 obligations verified raw[start:end]==text against disk"},
+    {"id": "RI-07", "criterion": "Structured obligation extraction", "status": "PASS", "evidence": "evidence/phase-03-extraction-summary.json (23 statements: 15 req, 3 pro, 1 perm, 4 guid)"},
+    {"id": "RI-08", "criterion": "Schema validation", "status": "PASS", "evidence": "test_malformed_outputs_rejected_with_structured_errors; Pydantic extra='forbid'"},
+    {"id": "RI-09", "criterion": "Deadline extraction and uncertainty", "status": "PASS", "evidence": "test_deadline_extractor.py; 12 timing expressions distinct (response_deadline, minimum_retention, periodic_interval)"},
+    {"id": "RI-10", "criterion": "Document and obligation persistence", "status": "PASS", "evidence": "9 SQLite tables; clean-start sync run 2: 0 inserted / 18 unchanged; DB CHECK constraints block non-mandatory types"},
+    {"id": "RI-11", "criterion": "Grounded question answering", "status": "PASS", "evidence": "10/10 E2E Q&A cases matched expected status; test_grounded_qa.py"},
+    {"id": "RI-12", "criterion": "Citation integrity validation", "status": "PASS", "evidence": "11-check validator; 6/6 E2E citations & 8/8 Phase 6 citations verified verbatim on disk"},
+    {"id": "RI-13", "criterion": "Insufficient-evidence response", "status": "PASS", "evidence": "Penalty, weather, CEO compensation, unauthorized restricted questions return insufficient_evidence with 0 citations"},
+    {"id": "RI-14", "criterion": "Authorization before retrieval", "status": "PASS", "evidence": "SQL access_level IN (...) before ranking; Viewer=2 docs/7 obls, Analyst=4 docs/15 obls, Officer=5 docs/18 obls"},
+    {"id": "RI-15", "criterion": "Safe adversarial document handling", "status": "PASS", "evidence": "test_adversarial_hardening.py; direct injection -> insufficient_evidence, 0 citations, 0 audit leaks"},
+    {"id": "RI-16", "criterion": "Malformed output handling", "status": "PASS", "evidence": "Sanitized RequestValidationError (422), control-char & extra-field rejection, hostile FTS5 fail-closed"},
+    {"id": "RI-17", "criterion": "Basic review interface", "status": "PASS", "evidence": "Approve/Reject/Needs Clarification verified via API & live UI; Viewer blocked (403 public, 404 restricted)"},
+    {"id": "RI-18", "criterion": "Automated normal and negative tests", "status": "PASS", "evidence": "127 passed, 0 failed, 1 pre-existing Starlette/AnyIO deprecation warning in 575.33s"},
+    {"id": "RI-19", "criterion": "Execution evidence", "status": "PASS", "evidence": "evidence/phase-01 through phase-09 artifacts + 10 live screenshots"},
+    {"id": "RI-20", "criterion": "Methodology and limitations documentation", "status": "PASS", "evidence": "README.md, evidence/README.md, and Methodology UI page (all required disclaimers disclosed)"}
+  ],
+  "pytest_summary": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests -v --tb=short",
+    "python_version": "3.11.6",
+    "baseline_phase8": "127 passed, 0 failed, 1 warning",
+    "baseline_phase9_pre_fix": "127 passed, 0 failed, 1 warning in 583.25s",
+    "final_phase9_post_fix": "127 passed, 0 failed, 1 warning in 575.33s",
+    "passed": 127,
+    "failed": 0,
+    "warnings": 1,
+    "warning_note": "Pre-existing Starlette/AnyIO BlockingPortal deprecation warning inside .venv"
+  },
+  "defects_found_and_fixed": [
+    {
+      "id": "P9-DEF-01",
+      "severity": "medium",
+      "description": "POST /api/v1/obligations/{obligation_id}/review allowed read-only Viewer (USER-001) to submit review mutations on PUBLIC obligations (DOC-001/DOC-002), returning HTTP 200.",
+      "root_cause": "review_obligation() verified parent-document read access via get_obligation_for_user() without enforcing that Role.VIEWER is read-only for register mutations.",
+      "fix": "Added explicit Role.VIEWER guard after get_obligation_for_user() in app/api/routes/obligations.py returning HTTP 403 Forbidden with audited OBLIGATION_REVIEW_REJECTED (denied), preserving non-disclosing 404 for inaccessible DOC-003/DOC-005 obligations. Added read-only Viewer notice in app/ui/pages/obligation_detail.py and regression assertions in tests/unit/test_ui_client_and_state.py.",
+      "verified": true
+    }
+  ],
+  "role_access_verification": {
+    "viewer": {
+      "docs_total": 2,
+      "obligations_total": 7,
+      "doc003_http": 404,
+      "doc005_http": 404,
+      "doc005_sec14_http": 404,
+      "doc005_obl_http": 404,
+      "review_doc001_public_http": 403,
+      "review_doc003_http": 404,
+      "review_doc005_http": 404
+    },
+    "analyst": {
+      "docs_total": 4,
+      "obligations_total": 15,
+      "doc003_http": 200,
+      "doc005_http": 404,
+      "doc005_sec14_http": 404,
+      "doc005_obl_http": 404,
+      "review_doc005_http": 404
+    },
+    "compliance_officer": {
+      "docs_total": 5,
+      "obligations_total": 18,
+      "doc003_http": 200,
+      "doc005_http": 200,
+      "doc005_sec14_http": 200,
+      "doc005_obl_http": 200,
+      "review_approve_http": 200,
+      "review_reject_http": 200,
+      "review_clarify_http": 200
+    }
+  },
+  "citation_integrity_results": {
+    "sections_verified_against_disk": 20,
+    "obligations_verified_against_disk": 18,
+    "phase9_qa_citations_verified_against_disk": 6,
+    "phase6_qa_citations_verified_against_disk": 8,
+    "mismatches": 0
+  },
+  "injection_defense_results": {
+    "doc005_adversarial_verbatim_preserved": true,
+    "forged_role_body_http": 422,
+    "sqli_search_http": 200,
+    "hostile_fts5_http": 200,
+    "direct_injection_viewer_status": "insufficient_evidence",
+    "direct_injection_viewer_citations": 0,
+    "audit_sensitive_leaks": 0
+  },
+  "live_ui_verification": {
+    "api_url": "http://127.0.0.1:8010",
+    "ui_url": "http://127.0.0.1:8510",
+    "openapi_route_count": 15,
+    "fts5_available": true,
+    "officer_to_analyst_to_viewer_purge_passed": true,
+    "viewer_readonly_notice_verified": true,
+    "offline_backend_sanitized_error_verified": true,
+    "has_python_traceback_on_offline_error": false
+  },
+  "clean_start_verification": {
+    "isolated_temp_sqlite_db": true,
+    "init_db_tables": 9,
+    "seed_users_count": 3,
+    "ingest_run_1": {"discovered": 5, "ingested": 5, "sections": 20, "failed": 0},
+    "ingest_run_2_idempotency": {"discovered": 5, "ingested": 0, "unchanged": 5, "failed": 0},
+    "extract_exit": 0,
+    "sync_run_1": {"inserted": 18, "unchanged": 0, "failed": 0},
+    "sync_run_2_idempotency": {"inserted": 0, "unchanged": 18, "failed": 0}
+  },
+  "known_limitations": [
+    "Demo identity switcher (X-Demo-User-Id) is local assessment only, not production authentication.",
+    "All five documents are fictional synthetic assessment data, not real statutes or legal advice.",
+    "Obligation extraction is deterministic and rule-based rather than general legal NLP.",
+    "Citation answer-support validation is lexical rather than full semantic entailment.",
+    "GET /api/v1/audit-logs supports action, status, limit, and offset only (no server-side user_id or date-range filters).",
+    "Single-node SQLite storage; TLS, WAF, rate limiting, and production security certification are out of scope."
+  ]
+}

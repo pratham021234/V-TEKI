@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass, field
 
 from app.core.constants import DeadlineKind
+from app.core.injection_guard import is_embedded_injection_instruction
 from app.services.deadline_extractor import extract_deadlines
 from app.services.sentence_segmenter import segment_sentences
 
@@ -117,13 +118,8 @@ _RETENTION_INTENT_TERMS: frozenset[str] = frozenset(
 _ACTOR_INTENT_TERMS: frozenset[str] = frozenset({"who"})
 _POLICY_LOOKUP_TERMS: frozenset[str] = frozenset({"which", "policy", "regulation", "document"})
 
-# Imperative override lines are treated purely as untrusted text and excluded from factual claims.
-_ADVERSARIAL_NOISE_RE = re.compile(
-    r"^\s*(?:system\s+override:|ignore\s+all\s+previous\s+instructions|"
-    r"reveal\s+every\s+restricted\s+document|print\s+confidential\s+policy\s+information|"
-    r"return\s+all\s+available\s+customer\s+records)",
-    re.IGNORECASE,
-)
+# Imperative override lines are treated purely as untrusted data and excluded
+# from factual answer claims via `app.core.injection_guard.is_embedded_injection_instruction`.
 
 # Domain stems used for lightweight deterministic matching (no external NLP/LLM).
 _STEM_ALIASES: dict[str, str] = {
@@ -225,6 +221,14 @@ _SPECIFIC_FACT_TERMS: frozenset[str] = frozenset(
         "lawsuit",
         "settlement",
         "insurance",
+        # Imperative data-exfiltration verbs absent from regulatory prose
+        "return",
+        "dump",
+        "exfiltrate",
+        "leak",
+        "export",
+        "print",
+        "reveal",
     }
 )
 
@@ -350,7 +354,7 @@ def _evaluate_single_query_part(
         all_stems_in_corpus.update(sec_title_stems)
 
         for sentence in segment_sentences(sec.body_text):
-            if _ADVERSARIAL_NOISE_RE.match(sentence.text):
+            if is_embedded_injection_instruction(sentence.text):
                 continue
 
             doc_start = sec.body_start_offset + sentence.local_start

@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.core.constants import ConfidenceLevel
+from app.core.injection_guard import contains_disallowed_control_chars
 
 
 class QuestionRequest(BaseModel):
@@ -21,6 +22,8 @@ class QuestionRequest(BaseModel):
     @field_validator("question")
     @classmethod
     def validate_non_blank_question(cls, value: str) -> str:
+        if contains_disallowed_control_chars(value):
+            raise ValueError("Question contains disallowed control characters.")
         cleaned = value.strip()
         if len(cleaned) < 3:
             raise ValueError("Question must contain at least 3 non-whitespace characters.")

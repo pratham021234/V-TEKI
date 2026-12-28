@@ -12,11 +12,13 @@ import re
 from dataclasses import dataclass
 
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_engine, supports_fts5
 
 _TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_]+")
+MAX_SEARCH_TOKENS = 24
 
 
 @dataclass(frozen=True)
@@ -84,14 +86,16 @@ def ensure_fts5_index(engine: Engine | None = None) -> bool:
     return True
 
 
-def tokenize_query(query: str) -> list[str]:
-    """Extract lowercase deduplicated alphanumeric search tokens in deterministic order."""
+def tokenize_query(query: str, max_tokens: int = MAX_SEARCH_TOKENS) -> list[str]:
+    """Extract bounded lowercase deduplicated alphanumeric search tokens deterministically."""
     seen: set[str] = set()
     tokens: list[str] = []
     for match in _TOKEN_PATTERN.findall(query.lower()):
         if match not in seen:
             seen.add(match)
             tokens.append(match)
+            if len(tokens) >= max_tokens:
+                break
     return tokens
 
 
@@ -215,8 +219,12 @@ def search_authorized_sections(
                 ORDER BY d.document_id ASC, ds.sequence_order ASC;
                 """
             )
-            rows = list(session.execute(fts_sql, params).fetchall())
-            backend = "sqlite_fts5"
+            try:
+                rows = list(session.execute(fts_sql, params).fetchall())
+                backend = "sqlite_fts5"
+            except OperationalError:
+                # Safely fail closed on hostile or malformed FTS5 syntax without leaking SQL errors.
+                return [], 0, "sqlite_fts5"
 
     if not use_fts5:
         # Controlled SQL keyword fallback — STILL strictly filters access_level IN (...) in SQL.
