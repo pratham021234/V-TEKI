@@ -1,0 +1,109 @@
+{
+  "demo_database_path": "D:\\Projects\\V-TEKI\\Product_3\\option-c-agentic-workforce\\data\\workflowguard_demo.db",
+  "employees_seeded": 10,
+  "scenario_count": 10,
+  "scenarios": [
+    {
+      "scenario": "1_invoice_below_threshold",
+      "request_id": "REQ-2026-00001",
+      "category": "invoice",
+      "status": "PENDING_APPROVAL",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-005",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "2_invoice_above_threshold",
+      "request_id": "REQ-2026-00002",
+      "category": "invoice",
+      "status": "PENDING_APPROVAL",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-007",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "3_system_access_pending",
+      "request_id": "REQ-2026-00003",
+      "category": "system_access",
+      "status": "PENDING_APPROVAL",
+      "requester_id": "EMP-003",
+      "assigned_approver_id": "EMP-009",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "4_leave_pending",
+      "request_id": "REQ-2026-00004",
+      "category": "leave",
+      "status": "PENDING_APPROVAL",
+      "requester_id": "EMP-002",
+      "assigned_approver_id": "EMP-006",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "5_equipment_pending",
+      "request_id": "REQ-2026-00005",
+      "category": "equipment",
+      "status": "PENDING_APPROVAL",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-005",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "6_incomplete_needs_info",
+      "request_id": "REQ-2026-00006",
+      "category": "invoice",
+      "status": "NEEDS_INFO",
+      "requester_id": "EMP-004",
+      "assigned_approver_id": null,
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "7_policy_blocked_ambiguous",
+      "request_id": "REQ-2026-00007",
+      "category": "invoice",
+      "status": "NEEDS_INFO",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": null,
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "8_rejected_request",
+      "request_id": "REQ-2026-00008",
+      "category": "invoice",
+      "status": "REJECTED",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-008",
+      "execution_id": null,
+      "external_reference": null
+    },
+    {
+      "scenario": "9_completed_simulated_execution",
+      "request_id": "REQ-2026-00009",
+      "category": "invoice",
+      "status": "COMPLETED",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-005",
+      "execution_id": "f19cea9d-e6d5-45e9-b2c1-0be63402a378",
+      "external_reference": "SIM-ERP-3FD410C1B2"
+    },
+    {
+      "scenario": "10_failed_then_retried_execution",
+      "request_id": "REQ-2026-00010",
+      "category": "system_access",
+      "status": "COMPLETED",
+      "requester_id": "EMP-001",
+      "assigned_approver_id": "EMP-010",
+      "execution_id": "6119f2a3-e961-442b-bc0a-6407ef871aa1",
+      "external_reference": "SIM-IAM-9A92F84947",
+      "attempts": 2
+    }
+  ],
+  "simulated_notice": "All integrations are local deterministic mocks. Zero real side effects occurred."
+}

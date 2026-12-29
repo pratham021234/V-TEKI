@@ -1,0 +1,9 @@
+﻿WorkFlowGuard Stage 10 Security & Architecture Review Summary
+Document: docs/security_architecture_review.md
+
+Severity Totals:
+- Critical: 0 (within documented assessment scope)
+- High: 2 (SEC-01 dev X-Employee-Id header auth, SEC-02 distributed exactly-once boundary)
+- Medium: 4 (SEC-03 unscoped request GET reads, SEC-04 SQLite single-writer & JSON attempts, SEC-05 API gateway hardening, SEC-06 OS-level audit tamper-resistance)
+- Low: 3 (SEC-07 rule-based parsing recall, SEC-08 static UI employee selector, SEC-09 plain-text logging)
+- Informational: 2 (SEC-10 identity-scoped Streamlit caching, SEC-11 simulated adapters & upstream Starlette warning)

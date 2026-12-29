@@ -1,0 +1,58 @@
+{
+  "primary_db": {
+    "path": "D:\\Projects\\V-TEKI\\Product_3\\option-c-agentic-workforce\\data\\workflowguard.db",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "table_count": 7,
+    "tables": [
+      "approvals",
+      "audit_logs",
+      "employees",
+      "idempotency_records",
+      "request_extractions",
+      "requests",
+      "tool_executions"
+    ],
+    "counts": {
+      "approvals": 16,
+      "audit_logs": 280,
+      "employees": 11,
+      "idempotency_records": 35,
+      "request_extractions": 29,
+      "requests": 29,
+      "tool_executions": 6
+    }
+  },
+  "demo_db": {
+    "path": "D:\\Projects\\V-TEKI\\Product_3\\option-c-agentic-workforce\\data\\workflowguard_demo.db",
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": [],
+    "table_count": 7,
+    "tables": [
+      "approvals",
+      "audit_logs",
+      "employees",
+      "idempotency_records",
+      "request_extractions",
+      "requests",
+      "tool_executions"
+    ],
+    "counts": {
+      "approvals": 8,
+      "audit_logs": 112,
+      "employees": 10,
+      "idempotency_records": 12,
+      "request_extractions": 10,
+      "requests": 10,
+      "tool_executions": 2
+    }
+  }
+}

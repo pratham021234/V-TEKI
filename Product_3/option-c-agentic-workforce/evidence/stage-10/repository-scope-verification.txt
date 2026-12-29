@@ -1,0 +1,14 @@
+git -C D:\Projects\V-TEKI\Product_3 status -s
+M option-c-agentic-workforce/README.md
+?? option-c-agentic-workforce/data/demo_manifest.json
+?? option-c-agentic-workforce/docs/architecture_overview.md
+?? option-c-agentic-workforce/docs/demo_environment.md
+?? option-c-agentic-workforce/docs/demo_walkthrough.md
+?? option-c-agentic-workforce/docs/product_case_study.md
+?? option-c-agentic-workforce/docs/security_architecture_review.md
+?? option-c-agentic-workforce/evidence/stage-10/
+?? option-c-agentic-workforce/evidence/stage-9/full-regression-test-results.txt
+?? option-c-agentic-workforce/scripts/reset_demo.py
+?? option-c-agentic-workforce/scripts/setup_demo.py
+
+Other products modified: 0

@@ -1,7 +1,8 @@
-"""Request management list and full detail page (Stage 9)."""
+"""VIEW 02 — Request Registry & 3-Zone Request Inspector."""
 
 from __future__ import annotations
 
+import html
 from datetime import date
 from typing import Any
 
@@ -12,10 +13,12 @@ from app.ui.api_client import ApiClientError, WorkFlowGuardAPIClient
 from app.ui.components import (
     render_api_error,
     render_empty_state,
+    render_kv_rows,
     render_page_header,
     render_section_label,
     render_simulation_disclaimer,
     render_status_badge,
+    render_vertical_timeline,
 )
 from app.ui.formatting import (
     format_category,
@@ -24,6 +27,7 @@ from app.ui.formatting import (
     format_role,
     format_status_label,
     format_timestamp,
+    get_status_accent,
 )
 from app.ui.state import (
     KEY_SELECTED_REQUEST_ID,
@@ -47,10 +51,45 @@ _STATUSES = (
 )
 
 
+def _render_registry_rows(items: list[dict[str, Any]]) -> None:
+    """Compact registry table with 3px semantic left-edge state indicator."""
+    body_rows = []
+    for r in items:
+        st_code = r.get("status")
+        accent = get_status_accent(st_code)
+        rev = "YES" if r.get("requires_review") else ("NO" if r.get("requires_review") is False else "—")
+        rev_color = "#D97706" if rev == "YES" else "#6B6A65"
+        body_rows.append(
+            f"<tr>"
+            f'<td class="wfg-reg-edge" style="background:{accent};"></td>'
+            f'<td class="wfg-mono" style="font-weight:600;white-space:nowrap;">{html.escape(str(r.get("request_id") or ""))}</td>'
+            f'<td style="white-space:nowrap;">{html.escape(format_category(r.get("category")))}</td>'
+            f'<td style="white-space:nowrap;">{html.escape(str(r.get("employee_name") or "—"))} '
+            f'<span class="wfg-mono" style="color:#6B6A65;font-size:0.70rem;">({html.escape(str(r.get("employee_id") or ""))})</span></td>'
+            f'<td>{render_status_badge(st_code)}</td>'
+            f'<td class="wfg-mono" style="font-size:0.68rem;font-weight:600;color:{rev_color};">{rev}</td>'
+            f'<td class="wfg-mono" style="font-size:0.70rem;color:#6B6A65;white-space:nowrap;">{html.escape(format_timestamp(r.get("created_at")))}</td>'
+            f'<td style="color:#52525B;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{html.escape(str(r.get("original_text_preview") or ""))}</td>'
+            f"</tr>"
+        )
+    st.markdown(
+        '<div class="wfg-registry">'
+        '<table class="wfg-reg-table">'
+        "<thead><tr>"
+        '<th style="width:4px;padding:0;"></th>'
+        "<th>Request ID</th><th>Category</th><th>Requester</th>"
+        "<th>Status</th><th>Review</th><th>Created (UTC)</th><th>Preview</th>"
+        "</tr></thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>"
+        "</table></div>",
+        unsafe_allow_html=True,
+    )
+
+
 def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, Any], request_id: str) -> None:
-    top_l, top_r = st.columns([5, 1.5])
+    top_l, top_r = st.columns([5, 1.4], vertical_alignment="center")
     with top_l:
-        st.markdown(f"#### Request `{request_id}`")
+        render_section_label(f"Request Inspector · {request_id}", tag="3-ZONE FORENSIC VIEW")
     with top_r:
         if st.button("Refresh Detail", key="wfg_req_detail_refresh", width="stretch"):
             invalidate_scoped_cache(st.session_state)
@@ -67,20 +106,24 @@ def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, A
     extraction = detail.get("extraction")
     policy = detail.get("policy_decision")
     approval = detail.get("approval")
+    accent = get_status_accent(status)
 
-    # Summary strip
+    # Inspector identity strip
     st.markdown(
-        f'<div class="wfg-detail-card">'
-        f'{render_status_badge(status)} &nbsp; '
-        f'<strong>Category:</strong> {format_category(detail.get("category"))} &nbsp;·&nbsp; '
-        f'<strong>Requester:</strong> {req_emp.get("full_name", "—")} ({req_emp.get("employee_id", "—")}) &nbsp;·&nbsp; '
-        f'<strong>Created:</strong> {format_timestamp(detail.get("created_at"))}'
+        f'<div class="wfg-detail-card" style="border-left:3px solid {accent};display:flex;'
+        f'justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">'
+        f'<div>{render_status_badge(status)} &nbsp; '
+        f'<span class="wfg-mono" style="font-weight:600;">{html.escape(request_id)}</span> &nbsp;·&nbsp; '
+        f'{html.escape(format_category(detail.get("category")))}</div>'
+        f'<div class="wfg-mono" style="font-size:0.70rem;color:#6B6A65;">'
+        f'REQ: {html.escape(str(req_emp.get("full_name", "—")))} ({html.escape(str(req_emp.get("employee_id", "—")))}) · '
+        f'{html.escape(format_timestamp(detail.get("created_at")))}</div>'
         f"</div>",
         unsafe_allow_html=True,
     )
 
-    # Action controls for pre-approval workflow stages
-    act_cols = st.columns([1.6, 1.8, 2.0, 2.0])
+    # Workflow action controls (identical backend conditions & permissions)
+    act_cols = st.columns([1.8, 1.9, 2.0, 2.2])
     if status in ("SUBMITTED", "VALIDATING", "NEEDS_INFO"):
         with act_cols[0]:
             label = "Reclassify & Extract" if extraction else "Classify & Extract"
@@ -115,26 +158,36 @@ def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, A
                 navigate_to(st.session_state, "Execution Monitor", request_id=request_id)
                 st.rerun()
 
-    # Original request text
-    render_section_label("Original Request Text (Immutable)")
-    st.code(str(detail.get("original_text") or ""), language=None)
+    # ── ZONE A — RAW INTAKE (recessed paper tray) ─────────────────────────
+    st.markdown(
+        '<div class="wfg-zone-raw">'
+        '<div class="wfg-zone-eyebrow wfg-zone-eyebrow-muted">ZONE A · ORIGINAL REQUEST / UNTRUSTED INPUT (IMMUTABLE)</div>'
+        f'<div class="wfg-zone-raw-text">{html.escape(str(detail.get("original_text") or ""))}</div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
-    # Extraction & Missing info
+    # ── ZONE B (Extraction) | ZONE C (Deterministic Policy & State) ──────
     col_ext, col_pol = st.columns(2)
     with col_ext:
-        render_section_label("Structured Extraction")
         if not extraction:
-            render_empty_state("Not Yet Extracted", "Run Classify & Extract to generate structured fields.")
+            st.markdown(
+                '<div class="wfg-zone-extraction">'
+                '<div class="wfg-zone-eyebrow wfg-zone-eyebrow-indigo">ZONE B · EXTRACTION / INTERPRETED (NOT AUTHORIZATION)</div>'
+                '<div style="font-size:0.80rem;color:#6B6A65;">Not yet extracted. Run Classify &amp; Extract to generate structured fields.</div>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
         else:
-            ext_rows = [
+            ext_rows: list[tuple[str, str]] = [
                 ("Category", format_category(extraction.get("category"))),
-                ("Rule Confidence", f"{float(extraction['confidence']):.2f}" if extraction.get("confidence") is not None else "N/A"),
-                ("Requires Review", "Yes" if extraction.get("requires_review") else "No"),
+                ("Rule Score", f"{float(extraction['confidence']):.2f}" if extraction.get("confidence") is not None else "N/A"),
+                ("Requires Review", "YES" if extraction.get("requires_review") else "NO"),
             ]
-            if extraction.get("amount") is not None:
-                ext_rows.append(("Normalized Amount", format_idr(extraction.get("amount"), extraction.get("currency"))))
             if extraction.get("amount_text"):
                 ext_rows.append(("Raw Amount Text", str(extraction.get("amount_text"))))
+            if extraction.get("amount") is not None:
+                ext_rows.append(("Normalized Amount", format_idr(extraction.get("amount"), extraction.get("currency"))))
             if extraction.get("invoice_number"):
                 ext_rows.append(("Invoice Number", str(extraction.get("invoice_number"))))
             if extraction.get("system_name"):
@@ -147,23 +200,25 @@ def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, A
                 ext_rows.append(("Equipment Type", str(extraction.get("equipment_type"))))
             ext_data = extraction.get("extracted_data") or {}
             if ext_data.get("requested_access_level"):
-                ext_rows.append(("Requested Access Level", str(ext_data["requested_access_level"])))
+                ext_rows.append(("Access Level", str(ext_data["requested_access_level"])))
             if ext_data.get("supplier_name"):
                 ext_rows.append(("Supplier Name", str(ext_data["supplier_name"])))
             if ext_data.get("quantity") is not None:
                 ext_rows.append(("Quantity", str(ext_data["quantity"])))
-
-            st.dataframe(
-                pd.DataFrame(ext_rows, columns=["Field", "Value"]),
-                width="stretch",
-                hide_index=True,
-            )
             mon = extraction.get("monetary_normalization")
             if isinstance(mon, dict) and mon:
-                st.caption(
-                    f"Monetary normalization: **{mon.get('status', '—')}**"
-                    + (f" ({mon.get('error_code')})" if mon.get("error_code") else "")
-                )
+                mon_txt = str(mon.get("status") or "—")
+                if mon.get("error_code"):
+                    mon_txt += f" ({mon['error_code']})"
+                ext_rows.append(("Monetary Parse", mon_txt))
+
+            st.markdown(
+                '<div class="wfg-zone-extraction">'
+                '<div class="wfg-zone-eyebrow wfg-zone-eyebrow-indigo">ZONE B · EXTRACTION / INTERPRETED (NOT AUTHORIZATION)</div>'
+                f"{render_kv_rows(ext_rows)}"
+                "</div>",
+                unsafe_allow_html=True,
+            )
 
             missing = detail.get("missing_fields") or []
             warnings = detail.get("warnings") or []
@@ -173,62 +228,80 @@ def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, A
                 st.info(str(w))
 
     with col_pol:
-        render_section_label("Policy Decision & Approval")
         if not policy:
-            render_empty_state("No Policy Decision", "Evaluate policy once extraction is complete.")
+            st.markdown(
+                '<div class="wfg-zone-policy">'
+                '<div class="wfg-zone-eyebrow wfg-zone-eyebrow-ink">ZONE C · POLICY &amp; DETERMINISTIC STATE</div>'
+                '<div style="font-size:0.80rem;color:#6B6A65;">No policy decision persisted yet. Evaluate policy once extraction completes.</div>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
         else:
-            pol_rows = [
-                ("Policy ID / Version", f"{policy.get('policy_id')} (v{policy.get('policy_version')})"),
-                ("Decision", str(policy.get("decision"))),
+            pol_rows: list[tuple[str, str]] = [
+                ("Policy", f"{policy.get('policy_id')} · v{policy.get('policy_version')}"),
+                ("Verdict", str(policy.get("decision"))),
                 ("Rule Matched", str(policy.get("rule_matched") or "—")),
                 ("Required Role", format_role(policy.get("required_approver_role"))),
                 ("Assigned Approver", f"{policy.get('assigned_approver_name') or '—'} ({policy.get('assigned_approver_id') or '—'})"),
-                ("Selection Strategy", str(policy.get("selection_strategy") or "—")),
-                ("Human Intervention", "Required" if policy.get("requires_human_intervention") else "No"),
-                ("Evaluated At", format_timestamp(policy.get("evaluated_at"))),
+                ("Strategy", str(policy.get("selection_strategy") or "—")),
+                ("Human Intervention", "REQUIRED" if policy.get("requires_human_intervention") else "NO"),
+                ("Evaluated (UTC)", format_timestamp(policy.get("evaluated_at"))),
             ]
-            st.dataframe(
-                pd.DataFrame(pol_rows, columns=["Field", "Value"]),
-                width="stretch",
-                hide_index=True,
+            reason_html = (
+                f'<div style="margin-top:0.45rem;padding-top:0.4rem;border-top:1px solid #D4D3CC;'
+                f'font-size:0.76rem;color:#3F3F46;"><strong>Reason:</strong> {html.escape(str(policy["decision_reason"]))}</div>'
+                if policy.get("decision_reason")
+                else ""
             )
-            if policy.get("decision_reason"):
-                st.caption(f"Reason: {policy['decision_reason']}")
-
-        if approval:
             st.markdown(
-                f'<div class="wfg-detail-card">'
-                f'<strong>Approval Record:</strong> {render_status_badge(approval.get("decision"))} '
-                f'&nbsp;·&nbsp; Approver: <strong>{approval.get("approver_id")}</strong> ({format_role(approval.get("approver_role"))})<br>'
-                f'<span style="font-size:0.8rem;color:#475569;">Policy v{approval.get("policy_version")} '
-                f'· Decided: {format_timestamp(approval.get("decided_at"))}</span>'
-                + (
-                    f'<br><span style="font-size:0.82rem;color:#334155;">Comment: {approval.get("decision_comment")}</span>'
-                    if approval.get("decision_comment")
-                    else ""
-                )
-                + "</div>",
+                '<div class="wfg-zone-policy">'
+                '<div class="wfg-zone-eyebrow wfg-zone-eyebrow-ink">ZONE C · POLICY &amp; DETERMINISTIC STATE</div>'
+                f"{render_kv_rows(pol_rows)}{reason_html}"
+                "</div>",
                 unsafe_allow_html=True,
             )
 
-    # Execution summary (if present and caller is authorized)
+        if approval:
+            app_accent = get_status_accent(approval.get("decision"))
+            comment_html = (
+                f'<div style="font-size:0.78rem;color:#3F3F46;margin-top:0.25rem;">Comment: {html.escape(str(approval["decision_comment"]))}</div>'
+                if approval.get("decision_comment")
+                else ""
+            )
+            st.markdown(
+                f'<div class="wfg-detail-card" style="border-left:3px solid {app_accent};">'
+                f'<div class="wfg-zone-eyebrow wfg-zone-eyebrow-muted">APPROVAL RECORD (SEPARATE FROM POLICY)</div>'
+                f'{render_status_badge(approval.get("decision"))} &nbsp; '
+                f'<span class="wfg-mono" style="font-size:0.75rem;font-weight:600;">{html.escape(str(approval.get("approver_id")))}</span> '
+                f'<span style="font-size:0.74rem;color:#6B6A65;">({html.escape(format_role(approval.get("approver_role")))}) · '
+                f'v{html.escape(str(approval.get("policy_version")))} · '
+                f'{html.escape(format_timestamp(approval.get("decided_at")))}</span>'
+                f"{comment_html}</div>",
+                unsafe_allow_html=True,
+            )
+
+    # ── Execution summary (if present & caller authorized) ────────────────
     if status in ("APPROVED", "EXECUTING", "COMPLETED", "FAILED"):
-        render_section_label("Simulated Execution Summary")
+        render_section_label("Simulated Execution Status", tag="MOCK ADAPTER")
         try:
             ex = client.get_request_execution(request_id)
             render_simulation_disclaimer()
+            ex_accent = get_status_accent(ex.get("execution_status"))
+            err_html = (
+                f'<div style="color:#991B1B;font-family:var(--wfg-font-mono);font-size:0.74rem;margin-top:0.4rem;">'
+                f'ERROR: {html.escape(str(ex.get("error_code")))} — {html.escape(str(ex.get("error_message") or ""))}</div>'
+                if ex.get("error_code")
+                else ""
+            )
             st.markdown(
-                f'<div class="wfg-detail-card">'
+                f'<div class="wfg-exec-panel" style="--wfg-exec-accent:{ex_accent};">'
                 f'{render_status_badge(ex.get("execution_status"))} &nbsp; '
-                f'<strong>Adapter:</strong> <code>{ex.get("integration_name")}</code> &nbsp;·&nbsp; '
-                f'<strong>Attempts:</strong> {ex.get("attempt_number")} / {ex.get("max_attempts")} &nbsp;·&nbsp; '
-                f'<strong>Reference:</strong> <code>{ex.get("external_reference") or "—"}</code>'
-                + (
-                    f'<br><span style="color:#991B1B;font-size:0.82rem;">Latest Error: {ex.get("error_code")} — {ex.get("error_message")}</span>'
-                    if ex.get("error_code")
-                    else ""
-                )
-                + "</div>",
+                f'<span class="wfg-mono" style="font-weight:600;">{html.escape(str(ex.get("integration_name")))}</span>'
+                f'<div class="wfg-exec-keys">'
+                f'<div><div class="wfg-exec-key-lbl">Execution ID</div><div class="wfg-exec-key-val">{html.escape(str(ex.get("execution_id")))}</div></div>'
+                f'<div><div class="wfg-exec-key-lbl">Attempts</div><div class="wfg-exec-key-val">{ex.get("attempt_number")} / {ex.get("max_attempts")}</div></div>'
+                f'<div><div class="wfg-exec-key-lbl">Simulated Ref</div><div class="wfg-exec-key-val">{html.escape(str(ex.get("external_reference") or "—"))}</div></div>'
+                f"</div>{err_html}</div>",
                 unsafe_allow_html=True,
             )
             attempts = ex.get("attempts") or []
@@ -257,63 +330,47 @@ def _render_request_detail(client: WorkFlowGuardAPIClient, employee: dict[str, A
             else:
                 render_api_error(err, context="Execution Summary")
 
-    # Request audit timeline (restricted to requester or assigned approver)
-    render_section_label("Audit Timeline")
+    # ── Request Audit Timeline ────────────────────────────────────────────
+    render_section_label("Request Audit Timeline", tag="APPEND-ONLY LOG")
     try:
         timeline = client.get_request_timeline(request_id)
-        entries = timeline.get("entries") or []
-        if not entries:
-            render_empty_state("No Audit Events", "No audit events recorded for this request.")
-        else:
-            st.dataframe(
-                pd.DataFrame(
-                    [
-                        {
-                            "Timestamp (UTC)": format_timestamp(e.get("timestamp")),
-                            "Action": e.get("action"),
-                            "Actor": e.get("actor_id") or "—",
-                            "Outcome": format_status_label(e.get("outcome")),
-                            "Summary": e.get("summary"),
-                        }
-                        for e in entries
-                    ]
-                ),
-                width="stretch",
-                hide_index=True,
-            )
-            st.caption(str(timeline.get("missing_event_note") or ""))
+        render_vertical_timeline(timeline.get("entries") or [])
+        if timeline.get("missing_event_note"):
+            st.caption(str(timeline["missing_event_note"]))
     except ApiClientError as err:
         render_api_error(err, context="Request Timeline")
 
 
 def render(client: WorkFlowGuardAPIClient, employee: dict[str, Any]) -> None:
     render_page_header(
-        "Requests",
-        "Browse persisted employee requests using backend filters and inspect full workflow details.",
+        "Request Registry",
+        "Incoming workforce requests and their current policy-governed state.",
+        eyebrow="REGISTRY / REQUEST LEDGER",
     )
 
-    f1, f2, f3, f4, f5 = st.columns([1.4, 1.5, 1.3, 1.2, 1.2])
-    with f1:
-        cat_choice = st.selectbox("Category", _CATEGORIES, key="wfg_req_cat")
-    with f2:
-        status_choice = st.selectbox("Status", _STATUSES, key="wfg_req_status")
-    with f3:
-        emp_filter = st.text_input("Requester ID", placeholder="e.g. EMP-001", key="wfg_req_emp")
-    with f4:
-        date_from_val: date | None = st.date_input("From (UTC)", value=None, key="wfg_req_from")
-    with f5:
-        date_to_val: date | None = st.date_input("To (UTC)", value=None, key="wfg_req_to")
-
-    p1, p2, p3 = st.columns([1, 1, 4])
-    with p1:
-        page_size = st.selectbox("Per page", [10, 20, 50], index=1, key="wfg_req_pagesize")
-    with p2:
-        page = st.number_input("Page", min_value=1, value=1, step=1, key="wfg_req_page")
-    with p3:
-        st.markdown("<div style='height:1.65rem;'></div>", unsafe_allow_html=True)
-        if st.button("Refresh List", key="wfg_req_refresh"):
-            invalidate_scoped_cache(st.session_state)
-            st.rerun()
+    with st.container(border=True):
+        f1, f2, f3, f4, f5, f6, f7, f8 = st.columns(
+            [1.3, 1.4, 1.2, 1.15, 1.15, 0.9, 0.85, 1.05],
+            vertical_alignment="bottom",
+        )
+        with f1:
+            cat_choice = st.selectbox("Category", _CATEGORIES, key="wfg_req_cat")
+        with f2:
+            status_choice = st.selectbox("Status", _STATUSES, key="wfg_req_status")
+        with f3:
+            emp_filter = st.text_input("Requester ID", placeholder="EMP-001", key="wfg_req_emp")
+        with f4:
+            date_from_val: date | None = st.date_input("From (UTC)", value=None, key="wfg_req_from")
+        with f5:
+            date_to_val: date | None = st.date_input("To (UTC)", value=None, key="wfg_req_to")
+        with f6:
+            page_size = st.selectbox("Rows", [10, 20, 50], index=1, key="wfg_req_pagesize")
+        with f7:
+            page = st.number_input("Page", min_value=1, value=1, step=1, key="wfg_req_page")
+        with f8:
+            if st.button("Refresh", key="wfg_req_refresh", width="stretch"):
+                invalidate_scoped_cache(st.session_state)
+                st.rerun()
 
     try:
         listing = client.list_requests(
@@ -335,37 +392,21 @@ def render(client: WorkFlowGuardAPIClient, employee: dict[str, Any]) -> None:
 
     st.caption(
         f"Showing {len(items)} of {total} requests (page {listing.get('page', 1)} of {max(total_pages, 1)}). "
-        "Note: Assigned approver and normalized monetary amount are loaded in Request Detail (not returned on the list endpoint)."
+        "Assigned approver and normalized monetary amount load inside the Request Inspector below."
     )
 
     if not items:
-        render_empty_state("No Matching Requests", "Adjust filters or submit a new request from the New Request page.")
+        render_empty_state("No Matching Requests", "Adjust filters or submit a request via the Intake Terminal.")
     else:
-        df = pd.DataFrame(
-            [
-                {
-                    "Request ID": r.get("request_id"),
-                    "Category": format_category(r.get("category")),
-                    "Requester": f"{r.get('employee_name')} ({r.get('employee_id')})",
-                    "Status": format_status_label(r.get("status")),
-                    "Review": "Yes" if r.get("requires_review") else ("No" if r.get("requires_review") is False else "—"),
-                    "Created (UTC)": format_timestamp(r.get("created_at")),
-                    "Preview": r.get("original_text_preview"),
-                }
-                for r in items
-            ]
-        )
-        st.dataframe(df, width="stretch", hide_index=True)
-
+        _render_registry_rows(items)
         available_ids = [r["request_id"] for r in items if r.get("request_id")]
         current_sel = st.session_state.get(KEY_SELECTED_REQUEST_ID)
         select_options = available_ids if not current_sel or current_sel in available_ids else [current_sel] + available_ids
         default_idx = select_options.index(current_sel) if current_sel in select_options else 0
-        chosen = st.selectbox("Inspect Request Detail", options=select_options, index=default_idx, key="wfg_req_picker")
+        chosen = st.selectbox("Open Request in Inspector", options=select_options, index=default_idx, key="wfg_req_picker")
         if chosen:
             st.session_state[KEY_SELECTED_REQUEST_ID] = chosen
 
     selected_id = st.session_state.get(KEY_SELECTED_REQUEST_ID)
     if selected_id:
-        st.divider()
         _render_request_detail(client, employee, selected_id)

@@ -1,0 +1,23 @@
+{
+  "database_path": "D:\\Projects\\V-TEKI\\Product_3\\option-c-agentic-workforce\\data\\workflowguard.db",
+  "expected_counts_pre_stage_10": {
+    "approvals": 16,
+    "audit_logs": 280,
+    "employees": 11,
+    "idempotency_records": 35,
+    "request_extractions": 29,
+    "requests": 29,
+    "tool_executions": 6
+  },
+  "actual_counts_post_stage_10": {
+    "approvals": 16,
+    "audit_logs": 280,
+    "employees": 11,
+    "idempotency_records": 35,
+    "request_extractions": 29,
+    "requests": 29,
+    "tool_executions": 6
+  },
+  "strictly_preserved": true,
+  "schema_migrations_performed": 0
+}

@@ -1,0 +1,14 @@
+﻿NOTE: Stage 10 made zero modifications to app/ or tests/. This full regression artifact records the verified 286-test run over the exact unchanged application codebase.
+
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+......................................................................   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+286 passed, 1 warning in 461.82s (0:07:41)
+

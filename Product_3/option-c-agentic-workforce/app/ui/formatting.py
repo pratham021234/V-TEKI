@@ -6,37 +6,44 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-# Semantic status palette: green=success, amber=pending/review, red=rejected/failed, blue=active/info
-STATUS_STYLES: dict[str, tuple[str, str, str]] = {
-    # status: (label, text_hex, bg_hex)
-    "SUBMITTED": ("Submitted", "#1E40AF", "#DBEAFE"),
-    "VALIDATING": ("Validating", "#1E40AF", "#EFF6FF"),
-    "NEEDS_INFO": ("Needs Info", "#92400E", "#FEF3C7"),
-    "PENDING_APPROVAL": ("Pending Approval", "#92400E", "#FEF3C7"),
-    "APPROVED": ("Approved", "#166534", "#DCFCE7"),
-    "REJECTED": ("Rejected", "#991B1B", "#FEE2E2"),
-    "EXECUTING": ("Executing", "#1E40AF", "#DBEAFE"),
-    "COMPLETED": ("Completed", "#166534", "#DCFCE7"),
-    "FAILED": ("Failed", "#991B1B", "#FEE2E2"),
-    "CANCELLED": ("Cancelled", "#475569", "#F1F5F9"),
-    "PENDING": ("Pending", "#92400E", "#FEF3C7"),
-    "RUNNING": ("Running", "#1E40AF", "#DBEAFE"),
-    "SUCCEEDED": ("Succeeded", "#166534", "#DCFCE7"),
-    "pending": ("Pending", "#92400E", "#FEF3C7"),
-    "approved": ("Approved", "#166534", "#DCFCE7"),
-    "rejected": ("Rejected", "#991B1B", "#FEE2E2"),
-    "success": ("Success", "#166534", "#DCFCE7"),
-    "failure": ("Failure", "#991B1B", "#FEE2E2"),
-    "info": ("Info", "#334155", "#F1F5F9"),
+# Tactile Switchboard semantic palette (never color-only: every entry includes a label)
+# status: (label, ink_hex, bg_hex, accent_border_hex)
+STATUS_STYLES: dict[str, tuple[str, str, str, str]] = {
+    "SUBMITTED": ("Submitted", "#18181B", "#E7E6DF", "#52525B"),
+    "VALIDATING": ("Validating", "#3730A3", "#EEF2FF", "#4F46E5"),
+    "NEEDS_INFO": ("Needs Info", "#92400E", "#FEF3C7", "#D97706"),
+    "PENDING_APPROVAL": ("Pending Approval", "#92400E", "#FEF3C7", "#D97706"),
+    "APPROVED": ("Approved", "#065F46", "#ECFDF5", "#059669"),
+    "REJECTED": ("Rejected", "#991B1B", "#FEF2F2", "#DC2626"),
+    "EXECUTING": ("Executing", "#115E59", "#F0FDFA", "#0D9488"),
+    "COMPLETED": ("Completed", "#065F46", "#ECFDF5", "#059669"),
+    "FAILED": ("Failed", "#991B1B", "#FEF2F2", "#DC2626"),
+    "CANCELLED": ("Cancelled", "#52525B", "#E7E6DF", "#71717A"),
+    "PENDING": ("Pending", "#92400E", "#FEF3C7", "#D97706"),
+    "RUNNING": ("Running", "#115E59", "#F0FDFA", "#0D9488"),
+    "SUCCEEDED": ("Succeeded", "#065F46", "#ECFDF5", "#059669"),
+    "pending": ("Pending", "#92400E", "#FEF3C7", "#D97706"),
+    "approved": ("Approved", "#065F46", "#ECFDF5", "#059669"),
+    "rejected": ("Rejected", "#991B1B", "#FEF2F2", "#DC2626"),
+    "success": ("Success", "#065F46", "#ECFDF5", "#059669"),
+    "failure": ("Failure", "#991B1B", "#FEF2F2", "#DC2626"),
+    "info": ("Info", "#3F3F46", "#E7E6DF", "#6B6A65"),
 }
 
 CATEGORY_LABELS: dict[str, str] = {
     "invoice": "Invoice Payment",
     "system_access": "System Access",
-    "leave": "Leave",
+    "leave": "Leave Request",
     "equipment": "Equipment",
     "unknown": "Unknown",
     "unclassified": "Unclassified",
+}
+
+CATEGORY_ADAPTER_META: dict[str, tuple[str, str]] = {
+    "invoice": ("Invoice Payment", "Mock ERP"),
+    "system_access": ("System Access", "Mock IAM"),
+    "leave": ("Leave Request", "Mock HR"),
+    "equipment": ("Equipment", "Mock Procurement"),
 }
 
 
@@ -51,7 +58,13 @@ def format_status_label(status: str | None) -> str:
 def get_status_colors(status: str | None) -> tuple[str, str]:
     if status and status in STATUS_STYLES:
         return STATUS_STYLES[status][1], STATUS_STYLES[status][2]
-    return "#334155", "#F1F5F9"
+    return "#3F3F46", "#E7E6DF"
+
+
+def get_status_accent(status: str | None) -> str:
+    if status and status in STATUS_STYLES:
+        return STATUS_STYLES[status][3]
+    return "#6B6A65"
 
 
 def format_category(category: str | None) -> str:

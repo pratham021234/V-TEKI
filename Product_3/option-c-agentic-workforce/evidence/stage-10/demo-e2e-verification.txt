@@ -1,0 +1,15 @@
+Health: HTTP 200 | {'connected': True, 'dialect': 'sqlite', 'tables_count': 7, 'error': None}
+Overview: total=10 pending=5 completed=2 needs_info=2 rejected=1 attempts=3 retries=1
+Failures: logical=1 attempts=1 recovered=1 unresolved=0 recovery_rate=1.0
+Auth checks: unauth=401 staff_overview=403 wrong_manager_approve=403 self_approve=403
+Scenario 1_invoice_below_threshold: REQ-2026-00001 -> PENDING_APPROVAL (cat=invoice)
+Scenario 2_invoice_above_threshold: REQ-2026-00002 -> PENDING_APPROVAL (cat=invoice)
+Scenario 3_system_access_pending: REQ-2026-00003 -> PENDING_APPROVAL (cat=system_access)
+Scenario 4_leave_pending: REQ-2026-00004 -> PENDING_APPROVAL (cat=leave)
+Scenario 5_equipment_pending: REQ-2026-00005 -> PENDING_APPROVAL (cat=equipment)
+Scenario 6_incomplete_needs_info: REQ-2026-00006 -> NEEDS_INFO (cat=invoice)
+Scenario 7_policy_blocked_ambiguous: REQ-2026-00007 -> NEEDS_INFO (cat=invoice)
+Scenario 8_rejected_request: REQ-2026-00008 -> REJECTED (cat=invoice)
+Scenario 9_completed_simulated_execution: REQ-2026-00009 -> COMPLETED (cat=invoice)
+Scenario 10_failed_then_retried_execution: REQ-2026-00010 -> COMPLETED (cat=system_access)
+Scenario 10 execution timeline entries: 8 (simulated=True)

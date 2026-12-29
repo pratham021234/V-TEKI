@@ -1,0 +1,67 @@
+﻿=== Duplicate setup guard ===
+ExitCode: 1 | D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.   from starlette.testclient import TestClient as TestClient  # noqa [ERROR] Demo setup failed: Demo database already contains 10 request(s): D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\data\workflowguard_demo.db. Run `python scripts/reset_demo.py --recreate` to rebuild cleanly.
+
+=== Primary DB protection guard (setup_demo.py) ===
+ExitCode: 1 | D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.   from starlette.testclient import TestClient as TestClient  # noqa [ERROR] Demo setup failed: Refusing to run demo setup against the primary database: D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\data\workflowguard.db. Use a separate demo database file (e.g., data/workflowguard_demo.db).
+
+=== Primary DB protection guard (reset_demo.py) ===
+ExitCode: 1 | D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.   from starlette.testclient import TestClient as TestClient  # noqa [ERROR] Refusing to delete the primary database: D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\data\workflowguard.db
+
+=== Reset and recreate isolated demo DB ===
+ExitCode: 0
+D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-29 18:32:17,914 | INFO | app.main | Starting WorkFlowGuard v0.1.0 (env=development, db_dialect=sqlite).
+2026-12-29 18:32:17,914 | INFO | app.database.init_db | Database schema verified (7 tables present).
+2026-12-29 18:32:17,914 | INFO | app.main | Startup database initialization verified 7 tables.
+2026-12-29 18:32:18,015 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:18,105 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00001/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,193 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00001/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,208 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00001 "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,265 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:18,348 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00002/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,432 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00002/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,432 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00002 "HTTP/1.1 200 OK"
+2026-12-29 18:32:18,598 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:19,264 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00003/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,348 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00003/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,366 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00003 "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,431 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:19,515 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00004/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,614 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00004/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,614 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00004 "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,706 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:19,805 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00005/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,881 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00005/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,881 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00005 "HTTP/1.1 200 OK"
+2026-12-29 18:32:19,964 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:20,084 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00006/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,084 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00006 "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,166 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:20,248 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00007/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,332 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00007/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,332 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00007 "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,415 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:20,498 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00008/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,581 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00008/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,581 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00008 "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,664 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00008/reject "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,734 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:20,831 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00009/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,915 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00009/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:20,930 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00009 "HTTP/1.1 200 OK"
+2026-12-29 18:32:21,030 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00009/approve "HTTP/1.1 200 OK"
+2026-12-29 18:32:21,131 | INFO | app.integrations.base | integration_simulation_succeeded integration=mock_erp_finance category=invoice operation=create_payment_instruction request_id=REQ-2026-00009 simulated=True external_reference=SIM-ERP-3FD410C1B2
+2026-12-29 18:32:21,264 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00009/execute "HTTP/1.1 200 OK"
+2026-12-29 18:32:21,415 | INFO | httpx | HTTP Request: POST http://testserver/api/requests "HTTP/1.1 201 Created"
+2026-12-29 18:32:22,165 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00010/classify "HTTP/1.1 200 OK"
+2026-12-29 18:32:22,265 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00010/evaluate-policy "HTTP/1.1 200 OK"
+2026-12-29 18:32:22,281 | INFO | httpx | HTTP Request: GET http://testserver/api/requests/REQ-2026-00010 "HTTP/1.1 200 OK"
+2026-12-29 18:32:22,387 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00010/approve "HTTP/1.1 200 OK"
+2026-12-29 18:32:22,448 | WARNING | app.integrations.base | integration_simulation_failed integration=mock_iam_access category=system_access operation=provision_system_role request_id=REQ-2026-00010 simulated=True error_code=SIMULATED_SERVICE_UNAVAILABLE
+2026-12-29 18:32:22,581 | INFO | app.integrations.base | integration_simulation_succeeded integration=mock_iam_access category=system_access operation=provision_system_role request_id=REQ-2026-00010 simulated=True external_reference=SIM-IAM-9A92F84947
+2026-12-29 18:32:22,648 | INFO | httpx | HTTP Request: POST http://testserver/api/requests/REQ-2026-00010/retry "HTTP/1.1 200 OK"
+2026-12-29 18:32:22,648 | INFO | app.main | Shutting down WorkFlowGuard; database engine disposed.
+Demo reset complete for: D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\data\workflowguard_demo.db
+Removed files: ['workflowguard_demo.db', 'demo_manifest.json']
+Recreated demo environment with 10 scenarios.
