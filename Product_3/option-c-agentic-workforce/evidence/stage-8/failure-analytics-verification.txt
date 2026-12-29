@@ -1,0 +1,35 @@
+GET /api/analytics/failures?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "failed_logical_executions": 1,
+  "failed_attempts": 1,
+  "recovered_executions": 1,
+  "unresolved_failed_executions": 0,
+  "retry_count": 1,
+  "retry_recovery_rate": 1.0,
+  "recovery_required_count": 0,
+  "exhausted_retry_count": 0,
+  "failure_codes": {
+    "SIMULATED_SERVICE_UNAVAILABLE": 1
+  },
+  "failures_by_category": {
+    "system_access": 1
+  },
+  "failures_by_integration": {
+    "mock_iam_access": 1
+  },
+  "denominators": {
+    "retry_recovery_rate": "recovered_executions / failed_logical_executions (executions that had at least one failed attempt)",
+    "failed_logical_executions": "count of distinct tool_executions that experienced >= 1 failed attempt or ended FAILED"
+  },
+  "simulated": true
+}

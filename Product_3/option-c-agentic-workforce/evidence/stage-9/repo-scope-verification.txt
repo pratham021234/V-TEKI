@@ -1,0 +1,20 @@
+{
+  "git_status_s": "?? option-c-agentic-workforce/",
+  "database_integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_check": [],
+  "table_count": 7,
+  "live_db_counts": {
+    "approvals": 16,
+    "audit_logs": 280,
+    "employees": 11,
+    "idempotency_records": 35,
+    "request_extractions": 29,
+    "requests": 29,
+    "tool_executions": 6
+  },
+  "schema_migrations_performed": 0
+}

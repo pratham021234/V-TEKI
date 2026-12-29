@@ -1,0 +1,10 @@
+﻿=== Run 1: python -m app.database.init_db ===
+2026-12-28 22:04:50,904 | INFO | __main__ | Database schema verified (7 tables present).
+Database URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Tables verified (7): approvals, audit_logs, employees, idempotency_records, request_extractions, requests, tool_executions
+ExitCode: 0
+=== Run 2: python -m app.database.init_db ===
+2026-12-28 22:04:52,329 | INFO | __main__ | Database schema verified (7 tables present).
+Database URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Tables verified (7): approvals, audit_logs, employees, idempotency_records, request_extractions, requests, tool_executions
+ExitCode: 0

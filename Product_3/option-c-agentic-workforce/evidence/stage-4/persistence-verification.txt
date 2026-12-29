@@ -1,0 +1,11 @@
+SERVER 2 (restarted) /health: HTTP 200 db_connected=True
+RESTART GET REQ-2026-00012 (s1_manager_invoice_8_5m): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=manager | assigned=EMP-005 | policy_version=1.0.0
+RESTART GET REQ-2026-00013 (s2_exact_threshold_10m): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=manager | assigned=EMP-005 | policy_version=1.0.0
+RESTART GET REQ-2026-00014 (s3_finance_invoice_12_5m): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=finance_approver | assigned=EMP-007 | policy_version=1.0.0
+RESTART GET REQ-2026-00015 (s4_system_access_salesforce): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=it_admin | assigned=EMP-009 | policy_version=1.0.0
+RESTART GET REQ-2026-00016 (s5_leave_valid): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=manager | assigned=EMP-006 | policy_version=1.0.0
+RESTART GET REQ-2026-00017 (s6_equipment_laptop): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=manager | assigned=EMP-005 | policy_version=1.0.0
+RESTART GET REQ-2026-00018 (s7_ambiguous_invoice): HTTP 200 | status=NEEDS_INFO | decision=BLOCKED | role=None | assigned=None | policy_version=1.0.0
+RESTART GET REQ-2026-00019 (s8_injection_attempt): HTTP 200 | status=PENDING_APPROVAL | decision=ROUTED | role=finance_approver | assigned=EMP-008 | policy_version=1.0.0
+RESTART GET REQ-2026-00020 (s9_missing_manager_approver): HTTP 200 | status=NEEDS_INFO | decision=NO_ELIGIBLE_APPROVER | role=manager | assigned=None | policy_version=1.0.0
+SERVER 2 stopped cleanly.

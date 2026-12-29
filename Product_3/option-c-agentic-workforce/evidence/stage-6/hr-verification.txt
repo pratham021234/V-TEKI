@@ -1,0 +1,34 @@
+VALID:
+{
+  "success": true,
+  "integration_name": "mock_hr_leave",
+  "operation": "register_approved_leave",
+  "external_reference": "SIM-HR-5A872937FC",
+  "result": {
+    "category": "leave",
+    "request_id": "SYN-REQ-HR-001",
+    "employee_id": "EMP-002",
+    "leave_type": "annual",
+    "start_date": "2027-01-05",
+    "end_date": "2027-01-07",
+    "duration_days": 3,
+    "registration_status": "SIMULATED_LEAVE_REGISTERED",
+    "real_hr_record_modified": false
+  },
+  "error_code": null,
+  "error_message": null,
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.047819Z"
+}
+INVALID_DATES:
+{
+  "success": false,
+  "integration_name": "mock_hr_leave",
+  "operation": "register_approved_leave",
+  "external_reference": null,
+  "result": {},
+  "error_code": "INVALID_PAYLOAD",
+  "error_message": "Value error, end_date cannot be before start_date.",
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.047819Z"
+}

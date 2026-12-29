@@ -1,0 +1,5 @@
+DB URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Counts -> employees=11, requests=23, approvals=10, audit_logs=187
+  REQ-2026-00021 | req_status=APPROVED | app_decision=approved | approved_at=2026-12-28 17:37:01.729594 | comment='Verified invoice and approved by manager.'
+  REQ-2026-00022 | req_status=REJECTED | app_decision=rejected | approved_at=None | comment='Missing supporting delivery receipt.'
+  REQ-2026-00023 | req_status=APPROVED | app_decision=approved | approved_at=2026-12-28 17:37:02.520433 | comment='High-value invoice approved by Finance.'

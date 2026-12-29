@@ -1,0 +1,6 @@
+SERVER 1 /health: HTTP 200 db_connected=True
+invoice_erp (REQ-2026-00024) | HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | ref=SIM-ERP-69601E1841 | simulated=True
+system_access_iam (REQ-2026-00025) | HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | ref=SIM-IAM-EBE8397456 | simulated=True
+leave_hr (REQ-2026-00026) | HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | ref=SIM-HR-450E07F11E | simulated=True
+equipment_proc (REQ-2026-00027) | HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | ref=SIM-PROC-D68D5D5A03 | simulated=True
+SERVER 1 stopped cleanly.

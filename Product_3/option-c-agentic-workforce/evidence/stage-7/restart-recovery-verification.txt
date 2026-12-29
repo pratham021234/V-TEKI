@@ -1,0 +1,8 @@
+SERVER 2 (restarted) /health: HTTP 200 db_connected=True
+RESTART GET REQ-2026-00024: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=1 | ref=SIM-ERP-69601E1841
+RESTART GET REQ-2026-00025: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=1 | ref=SIM-IAM-EBE8397456
+RESTART GET REQ-2026-00026: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=1 | ref=SIM-HR-450E07F11E
+RESTART GET REQ-2026-00027: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=1 | ref=SIM-PROC-D68D5D5A03
+RESTART GET REQ-2026-00028: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=2 | ref=SIM-IAM-7587D5889D
+RESTART GET REQ-2026-00029: HTTP 200 | req_status=COMPLETED | exec_status=SUCCEEDED | attempts=1 | ref=SIM-IAM-8D7B1B23FD
+SERVER 2 stopped cleanly.

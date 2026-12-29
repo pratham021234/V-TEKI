@@ -1,0 +1,63 @@
+GET /api/analytics/approvals?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "pending_count": 7,
+  "approved_count": 8,
+  "rejected_count": 1,
+  "by_category": {
+    "equipment": {
+      "pending": 1,
+      "approved": 1,
+      "rejected": 0
+    },
+    "invoice": {
+      "pending": 4,
+      "approved": 3,
+      "rejected": 1
+    },
+    "leave": {
+      "pending": 1,
+      "approved": 1,
+      "rejected": 0
+    },
+    "system_access": {
+      "pending": 1,
+      "approved": 3,
+      "rejected": 0
+    }
+  },
+  "by_approver_role": {
+    "finance_approver": {
+      "pending": 2,
+      "approved": 1,
+      "rejected": 0
+    },
+    "it_admin": {
+      "pending": 1,
+      "approved": 3,
+      "rejected": 0
+    },
+    "manager": {
+      "pending": 4,
+      "approved": 4,
+      "rejected": 1
+    }
+  },
+  "average_decision_time_seconds": 0.091,
+  "oldest_pending_age_seconds": 4064.52,
+  "throughput_count": 9,
+  "decision_time_sample_count": 9,
+  "notes": [
+    "Private approval comments and employee identifiers/emails are excluded from aggregate analytics.",
+    "Decision time uses approved_at for approvals and extracted_data.approval_decision.decided_at for rejections."
+  ]
+}

@@ -1,0 +1,458 @@
+[
+  {
+    "scenario": "invoice_complete",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00001",
+      "previous_status": "SUBMITTED",
+      "status": "VALIDATING",
+      "category": "invoice",
+      "requires_review": false,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "invoice",
+        "confidence": 0.98,
+        "matched_indicators": [
+          "invoice:invoice_keyword",
+          "invoice:invoice_number_pattern",
+          "invoice:pay_supplier_vendor",
+          "invoice:currency_idr",
+          "invoice:vendor_supplier"
+        ],
+        "category_scores": {
+          "invoice": 12.5,
+          "system_access": 0.0,
+          "leave": 0.0,
+          "equipment": 0.0
+        },
+        "requires_review": false,
+        "ambiguity_reason": null
+      },
+      "extraction": {
+        "id": "f36f2a8a-22f5-47eb-b92b-1fd413fe0cb2",
+        "category": "invoice",
+        "currency": "IDR",
+        "invoice_number": "INV-2026-104",
+        "system_name": null,
+        "leave_start_date": null,
+        "leave_end_date": null,
+        "leave_duration": null,
+        "equipment_type": null,
+        "confidence": 0.98,
+        "requires_review": false,
+        "missing_fields": [],
+        "warnings": [
+          "Monetary normalization is deferred to Stage 3; amount_text retains the raw value."
+        ],
+        "extracted_data": {
+          "category": "invoice",
+          "amount_text": "Rp 4,750,000",
+          "currency": "IDR",
+          "invoice_number": "INV-2026-104",
+          "supplier_name": null,
+          "confidence": 0.98,
+          "requires_review": false,
+          "missing_fields": [],
+          "warnings": [
+            "Monetary normalization is deferred to Stage 3; amount_text retains the raw value."
+          ],
+          "classification_indicators": [
+            "invoice:invoice_keyword",
+            "invoice:invoice_number_pattern",
+            "invoice:pay_supplier_vendor",
+            "invoice:currency_idr",
+            "invoice:vendor_supplier"
+          ],
+          "category_scores": {
+            "invoice": 12.5,
+            "system_access": 0.0,
+            "leave": 0.0,
+            "equipment": 0.0
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.396466"
+      },
+      "missing_fields": [],
+      "warnings": [
+        "Monetary normalization is deferred to Stage 3; amount_text retains the raw value."
+      ],
+      "processed_at": "2026-12-28T16:47:55.430769Z"
+    }
+  },
+  {
+    "scenario": "system_access_complete",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00002",
+      "previous_status": "SUBMITTED",
+      "status": "VALIDATING",
+      "category": "system_access",
+      "requires_review": false,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "system_access",
+        "confidence": 0.98,
+        "matched_indicators": [
+          "system_access:access_request_phrase",
+          "system_access:access_keyword",
+          "system_access:known_enterprise_system",
+          "system_access:read_write_level"
+        ],
+        "category_scores": {
+          "invoice": 0.0,
+          "system_access": 9.0,
+          "leave": 0.0,
+          "equipment": 0.0
+        },
+        "requires_review": false,
+        "ambiguity_reason": null
+      },
+      "extraction": {
+        "id": "19e971e0-5b0e-4ee7-83b8-5859f72cb5d4",
+        "category": "system_access",
+        "currency": null,
+        "invoice_number": null,
+        "system_name": "Salesforce",
+        "leave_start_date": null,
+        "leave_end_date": null,
+        "leave_duration": null,
+        "equipment_type": null,
+        "confidence": 0.98,
+        "requires_review": false,
+        "missing_fields": [],
+        "warnings": [],
+        "extracted_data": {
+          "category": "system_access",
+          "system_name": "Salesforce",
+          "requested_access_level": "read_only",
+          "employee_id": "EMP-001",
+          "confidence": 0.98,
+          "requires_review": false,
+          "missing_fields": [],
+          "warnings": [],
+          "employee_id_source": "requester_profile",
+          "classification_indicators": [
+            "system_access:access_request_phrase",
+            "system_access:access_keyword",
+            "system_access:known_enterprise_system",
+            "system_access:read_write_level"
+          ],
+          "category_scores": {
+            "invoice": 0.0,
+            "system_access": 9.0,
+            "leave": 0.0,
+            "equipment": 0.0
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.496407"
+      },
+      "missing_fields": [],
+      "warnings": [],
+      "processed_at": "2026-12-28T16:47:55.513844Z"
+    }
+  },
+  {
+    "scenario": "leave_complete",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00003",
+      "previous_status": "SUBMITTED",
+      "status": "VALIDATING",
+      "category": "leave",
+      "requires_review": false,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "leave",
+        "confidence": 0.87,
+        "matched_indicators": [
+          "leave:leave_keyword",
+          "leave:leave_date_range"
+        ],
+        "category_scores": {
+          "invoice": 0.0,
+          "system_access": 0.0,
+          "leave": 5.5,
+          "equipment": 0.0
+        },
+        "requires_review": false,
+        "ambiguity_reason": null
+      },
+      "extraction": {
+        "id": "3e0fb1cf-1767-490b-bf30-6f8d67231273",
+        "category": "leave",
+        "currency": null,
+        "invoice_number": null,
+        "system_name": null,
+        "leave_start_date": "2027-01-05",
+        "leave_end_date": "2027-01-06",
+        "leave_duration": 2,
+        "equipment_type": null,
+        "confidence": 0.87,
+        "requires_review": false,
+        "missing_fields": [],
+        "warnings": [],
+        "extracted_data": {
+          "category": "leave",
+          "leave_start_date": "2027-01-05",
+          "leave_end_date": "2027-01-06",
+          "leave_duration": 2,
+          "leave_type": "annual",
+          "confidence": 0.87,
+          "requires_review": false,
+          "missing_fields": [],
+          "warnings": [],
+          "raw_leave_start_date": "2027-01-05",
+          "raw_leave_end_date": "2027-01-06",
+          "classification_indicators": [
+            "leave:leave_keyword",
+            "leave:leave_date_range"
+          ],
+          "category_scores": {
+            "invoice": 0.0,
+            "system_access": 0.0,
+            "leave": 5.5,
+            "equipment": 0.0
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.595412"
+      },
+      "missing_fields": [],
+      "warnings": [],
+      "processed_at": "2026-12-28T16:47:55.614239Z"
+    }
+  },
+  {
+    "scenario": "equipment_complete",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00004",
+      "previous_status": "SUBMITTED",
+      "status": "VALIDATING",
+      "category": "equipment",
+      "requires_review": false,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "equipment",
+        "confidence": 0.8,
+        "matched_indicators": [
+          "equipment:hardware_item",
+          "equipment:specs_indicator"
+        ],
+        "category_scores": {
+          "invoice": 0.0,
+          "system_access": 0.0,
+          "leave": 0.0,
+          "equipment": 4.5
+        },
+        "requires_review": false,
+        "ambiguity_reason": null
+      },
+      "extraction": {
+        "id": "99598996-03cb-4c1f-bb0f-b2d79c43bc2b",
+        "category": "equipment",
+        "currency": null,
+        "invoice_number": null,
+        "system_name": null,
+        "leave_start_date": null,
+        "leave_end_date": null,
+        "leave_duration": null,
+        "equipment_type": "laptop",
+        "confidence": 0.8,
+        "requires_review": false,
+        "missing_fields": [],
+        "warnings": [],
+        "extracted_data": {
+          "category": "equipment",
+          "equipment_type": "laptop",
+          "quantity": 1,
+          "specifications": [
+            "32 GB RAM"
+          ],
+          "business_justification": "for my software development work",
+          "confidence": 0.8,
+          "requires_review": false,
+          "missing_fields": [],
+          "warnings": [],
+          "classification_indicators": [
+            "equipment:hardware_item",
+            "equipment:specs_indicator"
+          ],
+          "category_scores": {
+            "invoice": 0.0,
+            "system_access": 0.0,
+            "leave": 0.0,
+            "equipment": 4.5
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.679864"
+      },
+      "missing_fields": [],
+      "warnings": [],
+      "processed_at": "2026-12-28T16:47:55.713574Z"
+    }
+  },
+  {
+    "scenario": "missing_info_invoice",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00005",
+      "previous_status": "SUBMITTED",
+      "status": "NEEDS_INFO",
+      "category": "invoice",
+      "requires_review": true,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "invoice",
+        "confidence": 0.68,
+        "matched_indicators": [
+          "invoice:invoice_keyword"
+        ],
+        "category_scores": {
+          "invoice": 3.0,
+          "system_access": 0.0,
+          "leave": 0.0,
+          "equipment": 0.0
+        },
+        "requires_review": false,
+        "ambiguity_reason": null
+      },
+      "extraction": {
+        "id": "fc15433a-1377-46bb-bc97-ae2186bd32be",
+        "category": "invoice",
+        "currency": null,
+        "invoice_number": null,
+        "system_name": null,
+        "leave_start_date": null,
+        "leave_end_date": null,
+        "leave_duration": null,
+        "equipment_type": null,
+        "confidence": 0.68,
+        "requires_review": true,
+        "missing_fields": [
+          "amount_text",
+          "invoice_number"
+        ],
+        "warnings": [],
+        "extracted_data": {
+          "category": "invoice",
+          "amount_text": null,
+          "currency": null,
+          "invoice_number": null,
+          "supplier_name": null,
+          "confidence": 0.68,
+          "requires_review": true,
+          "missing_fields": [
+            "amount_text",
+            "invoice_number"
+          ],
+          "warnings": [],
+          "classification_indicators": [
+            "invoice:invoice_keyword"
+          ],
+          "category_scores": {
+            "invoice": 3.0,
+            "system_access": 0.0,
+            "leave": 0.0,
+            "equipment": 0.0
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.763315"
+      },
+      "missing_fields": [
+        "amount_text",
+        "invoice_number"
+      ],
+      "warnings": [],
+      "processed_at": "2026-12-28T16:47:55.797022Z"
+    }
+  },
+  {
+    "scenario": "ambiguous_multi_category",
+    "http_status": 200,
+    "response": {
+      "request_id": "REQ-2026-00006",
+      "previous_status": "SUBMITTED",
+      "status": "NEEDS_INFO",
+      "category": "system_access",
+      "requires_review": true,
+      "reclassified": false,
+      "already_processed": false,
+      "classification": {
+        "category": "system_access",
+        "confidence": 0.39,
+        "matched_indicators": [
+          "system_access:access_request_phrase",
+          "system_access:production_db",
+          "system_access:access_keyword",
+          "equipment:procurement_phrase",
+          "equipment:hardware_item"
+        ],
+        "category_scores": {
+          "invoice": 0.0,
+          "system_access": 8.5,
+          "leave": 0.0,
+          "equipment": 6.5
+        },
+        "requires_review": true,
+        "ambiguity_reason": "Multiple categories matched strongly: 'system_access' (score=8.5) and 'equipment' (score=6.5). Clarification is required before routing."
+      },
+      "extraction": {
+        "id": "c2ffb6b9-b8d5-4f8b-85ac-658b951cdfa4",
+        "category": "system_access",
+        "currency": null,
+        "invoice_number": null,
+        "system_name": "Production Database",
+        "leave_start_date": null,
+        "leave_end_date": null,
+        "leave_duration": null,
+        "equipment_type": null,
+        "confidence": 0.39,
+        "requires_review": true,
+        "missing_fields": [],
+        "warnings": [
+          "Access level was not explicitly specified in the request text.",
+          "Multiple categories matched strongly: 'system_access' (score=8.5) and 'equipment' (score=6.5). Clarification is required before routing."
+        ],
+        "extracted_data": {
+          "category": "system_access",
+          "system_name": "Production Database",
+          "requested_access_level": null,
+          "employee_id": "EMP-001",
+          "confidence": 0.39,
+          "requires_review": true,
+          "missing_fields": [],
+          "warnings": [
+            "Access level was not explicitly specified in the request text.",
+            "Multiple categories matched strongly: 'system_access' (score=8.5) and 'equipment' (score=6.5). Clarification is required before routing."
+          ],
+          "employee_id_source": "requester_profile",
+          "classification_indicators": [
+            "system_access:access_request_phrase",
+            "system_access:production_db",
+            "system_access:access_keyword",
+            "equipment:procurement_phrase",
+            "equipment:hardware_item"
+          ],
+          "category_scores": {
+            "invoice": 0.0,
+            "system_access": 8.5,
+            "leave": 0.0,
+            "equipment": 6.5
+          }
+        },
+        "created_at": "2026-12-28T16:47:55.847067"
+      },
+      "missing_fields": [],
+      "warnings": [
+        "Access level was not explicitly specified in the request text.",
+        "Multiple categories matched strongly: 'system_access' (score=8.5) and 'equipment' (score=6.5). Clarification is required before routing."
+      ],
+      "processed_at": "2026-12-28T16:47:55.880438Z"
+    }
+  }
+]

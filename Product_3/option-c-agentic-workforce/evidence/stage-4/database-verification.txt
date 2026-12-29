@@ -1,0 +1,2 @@
+DB URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Counts -> employees=11, requests=20, request_extractions=20, approvals=7, audit_logs=146

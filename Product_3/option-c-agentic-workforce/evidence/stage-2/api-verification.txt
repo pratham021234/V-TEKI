@@ -1,0 +1,26 @@
+SERVER 1 /health: status=200 app_status=up db_connected=True tables=7
+SUBMIT invoice_complete: HTTP 201 request_id=REQ-2026-00001 status=SUBMITTED is_duplicate=False
+CLASSIFY invoice_complete: HTTP 200 category=invoice status=VALIDATING requires_review=False missing=[]
+SUBMIT system_access_complete: HTTP 201 request_id=REQ-2026-00002 status=SUBMITTED is_duplicate=False
+CLASSIFY system_access_complete: HTTP 200 category=system_access status=VALIDATING requires_review=False missing=[]
+SUBMIT leave_complete: HTTP 201 request_id=REQ-2026-00003 status=SUBMITTED is_duplicate=False
+CLASSIFY leave_complete: HTTP 200 category=leave status=VALIDATING requires_review=False missing=[]
+SUBMIT equipment_complete: HTTP 201 request_id=REQ-2026-00004 status=SUBMITTED is_duplicate=False
+CLASSIFY equipment_complete: HTTP 200 category=equipment status=VALIDATING requires_review=False missing=[]
+SUBMIT missing_info_invoice: HTTP 201 request_id=REQ-2026-00005 status=SUBMITTED is_duplicate=False
+CLASSIFY missing_info_invoice: HTTP 200 category=invoice status=NEEDS_INFO requires_review=True missing=['amount_text', 'invoice_number']
+SUBMIT ambiguous_multi_category: HTTP 201 request_id=REQ-2026-00006 status=SUBMITTED is_duplicate=False
+CLASSIFY ambiguous_multi_category: HTTP 200 category=system_access status=NEEDS_INFO requires_review=True missing=[]
+DUPLICATE REPLAY invoice_complete: HTTP 200 request_id=REQ-2026-00001 is_duplicate=True
+IDEMPOTENCY CONFLICT invoice_complete: HTTP 409 error=idempotency_conflict
+LIST /api/requests (before restart): HTTP 200 total=6
+SERVER 1 stopped cleanly.
+SERVER 2 (after restart) /health: status=200 db_connected=True
+LIST /api/requests (after restart): HTTP 200 total=6
+PERSIST CHECK REQ-2026-00001: HTTP 200 category=invoice status=VALIDATING has_extraction=True
+PERSIST CHECK REQ-2026-00002: HTTP 200 category=system_access status=VALIDATING has_extraction=True
+PERSIST CHECK REQ-2026-00003: HTTP 200 category=leave status=VALIDATING has_extraction=True
+PERSIST CHECK REQ-2026-00004: HTTP 200 category=equipment status=VALIDATING has_extraction=True
+PERSIST CHECK REQ-2026-00005: HTTP 200 category=invoice status=NEEDS_INFO has_extraction=True
+PERSIST CHECK REQ-2026-00006: HTTP 200 category=system_access status=NEEDS_INFO has_extraction=True
+SERVER 2 stopped cleanly.

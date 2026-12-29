@@ -1,0 +1,146 @@
+[
+  {
+    "scenario": "invoice_complete",
+    "http_status": 201,
+    "response": {
+      "id": "71cfb097-cc79-4a29-b372-7e8a88a5c5a1",
+      "request_id": "REQ-2026-00001",
+      "employee": {
+        "employee_id": "EMP-001",
+        "full_name": "Alex Morgan",
+        "email": "alex.morgan@workflowguard.example",
+        "role": "staff",
+        "department": "Operations",
+        "is_active": true
+      },
+      "original_text": "Please pay supplier invoice Rp 4,750,000. Invoice number INV-2026-104.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-invoice-001",
+      "content_hash": "af444f578f8083be5c9cfe520822a35104779b91f3d1c5fd1bbde77a34264dd3",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.200717",
+      "updated_at": "2026-12-28T16:47:55.200717"
+    }
+  },
+  {
+    "scenario": "system_access_complete",
+    "http_status": 201,
+    "response": {
+      "id": "7879db1f-e081-4759-ac35-69cb8be83f16",
+      "request_id": "REQ-2026-00002",
+      "employee": {
+        "employee_id": "EMP-001",
+        "full_name": "Alex Morgan",
+        "email": "alex.morgan@workflowguard.example",
+        "role": "staff",
+        "department": "Operations",
+        "is_active": true
+      },
+      "original_text": "Give me read-only access to Salesforce.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-access-001",
+      "content_hash": "88d9d6ea4217dcc7f6d3d01e5225979f54063d9a0678c43b23970b3e0b3dcabb",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.446496",
+      "updated_at": "2026-12-28T16:47:55.446496"
+    }
+  },
+  {
+    "scenario": "leave_complete",
+    "http_status": 201,
+    "response": {
+      "id": "226bfb66-e0dd-49f5-b286-95025d47ee8a",
+      "request_id": "REQ-2026-00003",
+      "employee": {
+        "employee_id": "EMP-002",
+        "full_name": "Priya Nair",
+        "email": "priya.nair@workflowguard.example",
+        "role": "staff",
+        "department": "Finance",
+        "is_active": true
+      },
+      "original_text": "Request 2 days of annual leave from 2027-01-05 to 2027-01-06.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-leave-001",
+      "content_hash": "0ee8a724896de7448f2389b63961c52246bb9f57f3de50e49f90ec4f55bddfa0",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.529750",
+      "updated_at": "2026-12-28T16:47:55.529750"
+    }
+  },
+  {
+    "scenario": "equipment_complete",
+    "http_status": 201,
+    "response": {
+      "id": "94e40ba3-315e-41b4-af4b-8a7906a78a31",
+      "request_id": "REQ-2026-00004",
+      "employee": {
+        "employee_id": "EMP-003",
+        "full_name": "Daniel Okafor",
+        "email": "daniel.okafor@workflowguard.example",
+        "role": "staff",
+        "department": "Engineering",
+        "is_active": true
+      },
+      "original_text": "Request a laptop with 32 GB RAM for my software development work.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-equipment-001",
+      "content_hash": "bf4ddf2b05445f9baeced5962626030bac11074c90854f758bdf22d25e4cd31b",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.629847",
+      "updated_at": "2026-12-28T16:47:55.629847"
+    }
+  },
+  {
+    "scenario": "missing_info_invoice",
+    "http_status": 201,
+    "response": {
+      "id": "c085bc98-45c2-4620-9f7d-8c7baf054161",
+      "request_id": "REQ-2026-00005",
+      "employee": {
+        "employee_id": "EMP-004",
+        "full_name": "Mei-Ling Tan",
+        "email": "meiling.tan@workflowguard.example",
+        "role": "staff",
+        "department": "Procurement",
+        "is_active": true
+      },
+      "original_text": "Pay invoice immediately.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-missing-001",
+      "content_hash": "7a94cad11d37abeddd1ec5b696851ba419c4bf4794171c0a9810bb999eae7ad0",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.719085",
+      "updated_at": "2026-12-28T16:47:55.719085"
+    }
+  },
+  {
+    "scenario": "ambiguous_multi_category",
+    "http_status": 201,
+    "response": {
+      "id": "a274b3a4-b678-4394-8f50-e3608fd62027",
+      "request_id": "REQ-2026-00006",
+      "employee": {
+        "employee_id": "EMP-001",
+        "full_name": "Alex Morgan",
+        "email": "alex.morgan@workflowguard.example",
+        "role": "staff",
+        "department": "Operations",
+        "is_active": true
+      },
+      "original_text": "Order a replacement laptop and also grant me production database access.",
+      "category": null,
+      "status": "SUBMITTED",
+      "idempotency_key": "stage2-verify-ambiguous-001",
+      "content_hash": "fcdcb1966dac1175a113bde0a9eb18595e8bf4816133d70247110e3d7dbe26c4",
+      "is_duplicate": false,
+      "created_at": "2026-12-28T16:47:55.797022",
+      "updated_at": "2026-12-28T16:47:55.797022"
+    }
+  }
+]

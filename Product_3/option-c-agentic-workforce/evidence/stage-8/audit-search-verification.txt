@@ -1,0 +1,235 @@
+GET /api/audit/events?page=1&page_size=10&sort=desc
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "items": [
+    {
+      "event_id": "AUD-CEB8383CB600",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "EXECUTION_DUPLICATE_SUPPRESSED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "EXECUTING",
+      "new_status": "EXECUTING",
+      "timestamp": "2026-12-28T18:06:01.862776Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "existing_status": "RUNNING",
+        "external_reference": null
+      }
+    },
+    {
+      "event_id": "AUD-E8D12A87BD94",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "EXECUTION_SUCCEEDED",
+      "category": "system_access",
+      "outcome": "success",
+      "previous_status": "EXECUTING",
+      "new_status": "COMPLETED",
+      "timestamp": "2026-12-28T18:06:01.859904Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "external_reference": "SIM-IAM-8D7B1B23FD",
+        "error_code": null,
+        "simulated": true
+      }
+    },
+    {
+      "event_id": "AUD-F8F310E2CAAF",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "EXECUTION_STARTED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "event_id": "AUD-9315DB87A114",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "EXECUTION_REQUESTED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "event_id": "AUD-F58EEE0DC3A4",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "REQUEST_APPROVED",
+      "category": "system_access",
+      "outcome": "success",
+      "previous_status": "PENDING_APPROVAL",
+      "new_status": "APPROVED",
+      "timestamp": "2026-12-28T18:06:01.697309Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "actor_employee_id": "EMP-010",
+        "assigned_approver_id": "EMP-010",
+        "previous_status": "PENDING_APPROVAL",
+        "new_status": "APPROVED",
+        "previous_decision": "pending",
+        "new_decision": "approved",
+        "decided_at": "2026-12-28T18:06:01.681623+00:00",
+        "policy_version": "1.0.0",
+        "external_action_executed": false
+      }
+    },
+    {
+      "event_id": "AUD-0BB390B68D35",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-010",
+      "action": "HUMAN_APPROVAL_STARTED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "PENDING_APPROVAL",
+      "new_status": "PENDING_APPROVAL",
+      "timestamp": "2026-12-28T18:06:01.697309Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "assigned_approver_id": "EMP-010"
+      }
+    },
+    {
+      "event_id": "AUD-7EA3094F182D",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-001",
+      "action": "POLICY_EVALUATION_COMPLETED",
+      "category": "system_access",
+      "outcome": "success",
+      "previous_status": "VALIDATING",
+      "new_status": "PENDING_APPROVAL",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "policy_id": "WF-POLICY-DEFAULT",
+        "policy_version": "1.0.0",
+        "decision": "ROUTED",
+        "request_category": "system_access",
+        "request_amount": null,
+        "currency": null,
+        "required_approver_role": "it_admin",
+        "assigned_approver_id": "EMP-010",
+        "assigned_approver_name": "Nadia Hassan",
+        "selection_strategy": "least_pending_approvals_then_employee_id",
+        "rule_matched": "system_access_it_admin",
+        "decision_reason": "System access request for 'Salesforce' (level: read_only) requires authorized IT Admin approval. No privileges are granted automatically.",
+        "routing_status": "ASSIGNED",
+        "requires_human_intervention": false,
+        "evaluated_at": "2026-12-28T18:06:01.611079+00:00",
+        "human_approval_granted": false
+      }
+    },
+    {
+      "event_id": "AUD-8FA7E77C944A",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-001",
+      "action": "APPROVER_ASSIGNED",
+      "category": "system_access",
+      "outcome": "success",
+      "previous_status": "VALIDATING",
+      "new_status": "PENDING_APPROVAL",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "required_approver_role": "it_admin",
+        "assigned_approver_id": "EMP-010",
+        "assigned_approver_name": "Nadia Hassan",
+        "selection_strategy": "least_pending_approvals_then_employee_id",
+        "pending_load_at_assignment": 0,
+        "human_approval_granted": false
+      }
+    },
+    {
+      "event_id": "AUD-2AF9B6AE2414",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-001",
+      "action": "APPROVER_ROUTING_STARTED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "required_approver_role": "it_admin"
+      }
+    },
+    {
+      "event_id": "AUD-AC8BE5C165B8",
+      "request_id": "REQ-2026-00029",
+      "actor_id": "EMP-001",
+      "action": "POLICY_RULE_MATCHED",
+      "category": "system_access",
+      "outcome": "info",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "safe_details": {
+        "request_id": "REQ-2026-00029",
+        "policy_id": "WF-POLICY-DEFAULT",
+        "policy_version": "1.0.0",
+        "rule_matched": "system_access_it_admin",
+        "request_category": "system_access",
+        "request_amount": null,
+        "currency": null,
+        "required_approver_role": "it_admin",
+        "decision_reason": "System access request for 'Salesforce' (level: read_only) requires authorized IT Admin approval. No privileges are granted automatically."
+      }
+    }
+  ],
+  "total": 280,
+  "page": 1,
+  "page_size": 10,
+  "total_pages": 28
+}

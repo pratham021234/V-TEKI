@@ -1,0 +1,7 @@
+SERVER 2 (restarted) /health: HTTP 200 db_connected=True tables=7
+RESTART GET REQ-2026-00007 (invoice_dot_thousands): HTTP 200 | status=VALIDATING | amount_text='IDR 12.500.000' | amount='12500000.00' | currency='IDR' | norm_status=NORMALIZED
+RESTART GET REQ-2026-00008 (invoice_comma_thousands): HTTP 200 | status=VALIDATING | amount_text='Rp 4,750,000' | amount='4750000.00' | currency='IDR' | norm_status=NORMALIZED
+RESTART GET REQ-2026-00009 (invoice_ambiguous_amount): HTTP 200 | status=NEEDS_INFO | amount_text='around 5 million' | amount=None | currency=None | norm_status=AMBIGUOUS
+RESTART GET REQ-2026-00010 (invoice_malformed_grouping): HTTP 200 | status=NEEDS_INFO | amount_text='Rp 12,50,000' | amount=None | currency='IDR' | norm_status=INVALID
+RESTART GET REQ-2026-00011 (system_access_non_invoice): HTTP 200 | status=VALIDATING | amount_text=None | amount=None | currency=None | norm_status=None
+SERVER 2 stopped cleanly.

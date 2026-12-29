@@ -1,0 +1,89 @@
+GET /api/analytics/categories?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "categories": [
+    {
+      "category": "invoice",
+      "total_requests": 15,
+      "status_distribution": {
+        "APPROVED": 2,
+        "COMPLETED": 1,
+        "NEEDS_INFO": 4,
+        "PENDING_APPROVAL": 4,
+        "REJECTED": 1,
+        "VALIDATING": 3
+      },
+      "approved_requests": 3,
+      "rejected_requests": 1,
+      "completed_executions": 1,
+      "failed_executions": 0,
+      "retry_attempts": 0,
+      "execution_success_rate": 1.0,
+      "success_rate_denominator": 1,
+      "simulated": true
+    },
+    {
+      "category": "system_access",
+      "total_requests": 7,
+      "status_distribution": {
+        "COMPLETED": 3,
+        "NEEDS_INFO": 1,
+        "PENDING_APPROVAL": 1,
+        "VALIDATING": 2
+      },
+      "approved_requests": 3,
+      "rejected_requests": 0,
+      "completed_executions": 3,
+      "failed_executions": 0,
+      "retry_attempts": 1,
+      "execution_success_rate": 1.0,
+      "success_rate_denominator": 3,
+      "simulated": true
+    },
+    {
+      "category": "leave",
+      "total_requests": 3,
+      "status_distribution": {
+        "COMPLETED": 1,
+        "PENDING_APPROVAL": 1,
+        "VALIDATING": 1
+      },
+      "approved_requests": 1,
+      "rejected_requests": 0,
+      "completed_executions": 1,
+      "failed_executions": 0,
+      "retry_attempts": 0,
+      "execution_success_rate": 1.0,
+      "success_rate_denominator": 1,
+      "simulated": true
+    },
+    {
+      "category": "equipment",
+      "total_requests": 4,
+      "status_distribution": {
+        "COMPLETED": 1,
+        "NEEDS_INFO": 1,
+        "PENDING_APPROVAL": 1,
+        "VALIDATING": 1
+      },
+      "approved_requests": 1,
+      "rejected_requests": 0,
+      "completed_executions": 1,
+      "failed_executions": 0,
+      "retry_attempts": 0,
+      "execution_success_rate": 1.0,
+      "success_rate_denominator": 1,
+      "simulated": true
+    }
+  ],
+  "simulated_metrics_note": "All integration and execution metrics reflect local deterministic mock adapters only, NOT real ERP, IAM, HR, or procurement platforms."
+}

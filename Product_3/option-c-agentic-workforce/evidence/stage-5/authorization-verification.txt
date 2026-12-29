@@ -1,0 +1,3 @@
+UNAUTHORIZED MANAGER (EMP-006 on REQ-2026-00021 assigned to EMP-005): HTTP 403 | error=not_assigned_approver
+SELF-APPROVAL (EMP-001 on REQ-2026-00021): HTTP 403 | error=self_approval_forbidden
+OPPOSITE DECISION (reject approved REQ-2026-00021): HTTP 409 | error=decision_conflict

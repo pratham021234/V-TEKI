@@ -1,0 +1,36 @@
+VALID:
+{
+  "success": true,
+  "integration_name": "mock_procurement_assets",
+  "operation": "create_equipment_request",
+  "external_reference": "SIM-PROC-CFB15550EF",
+  "result": {
+    "category": "equipment",
+    "request_id": "SYN-REQ-PROC-001",
+    "employee_id": "EMP-003",
+    "equipment_description": "laptop",
+    "quantity": 1,
+    "specifications": [
+      "32 GB RAM"
+    ],
+    "justification": "Engineering replacement",
+    "order_status": "SIMULATED_PROCUREMENT_REQUEST_CREATED",
+    "real_order_placed": false
+  },
+  "error_code": null,
+  "error_message": null,
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.051250Z"
+}
+INVALID_QTY:
+{
+  "success": false,
+  "integration_name": "mock_procurement_assets",
+  "operation": "create_equipment_request",
+  "external_reference": null,
+  "result": {},
+  "error_code": "INVALID_PAYLOAD",
+  "error_message": "quantity: Input should be greater than or equal to 1",
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.051689Z"
+}

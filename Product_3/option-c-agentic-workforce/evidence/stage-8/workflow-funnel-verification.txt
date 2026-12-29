@@ -1,0 +1,42 @@
+GET /api/analytics/workflow-funnel?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "current_state_counts": {
+    "SUBMITTED": 0,
+    "VALIDATING": 7,
+    "NEEDS_INFO": 6,
+    "PENDING_APPROVAL": 7,
+    "REJECTED": 1,
+    "APPROVED": 2,
+    "EXECUTING": 0,
+    "COMPLETED": 6,
+    "FAILED": 0,
+    "CANCELLED": 0
+  },
+  "historical_event_counts": {
+    "SUBMITTED": 29,
+    "VALIDATING": 29,
+    "NEEDS_INFO": 5,
+    "PENDING_APPROVAL": 16,
+    "APPROVED": 8,
+    "REJECTED": 1,
+    "EXECUTING": 6,
+    "COMPLETED": 6,
+    "FAILED": 1
+  },
+  "limitations": [
+    "current_state_counts partition requests by their latest persisted status only.",
+    "historical_event_counts count distinct request_ids with at least one matching audit event; stages are non-additive because requests traverse multiple stages.",
+    "Retry attempts are NOT double-counted as separate requests.",
+    "If a request predates an audited event type, historical_event_counts reflects only actually recorded events."
+  ]
+}

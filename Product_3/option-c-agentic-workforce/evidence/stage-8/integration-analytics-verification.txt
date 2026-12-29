@@ -1,0 +1,66 @@
+GET /api/analytics/integrations?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "integrations": [
+    {
+      "integration_name": "mock_erp_finance",
+      "category": "invoice",
+      "total_attempts": 1,
+      "successful_attempts": 1,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "average_duration_ms": 1.18,
+      "most_recent_attempt_at": "2026-12-28T18:05:58.761604Z",
+      "top_failure_codes": {},
+      "simulated": true
+    },
+    {
+      "integration_name": "mock_hr_leave",
+      "category": "leave",
+      "total_attempts": 1,
+      "successful_attempts": 1,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "average_duration_ms": 1.12,
+      "most_recent_attempt_at": "2026-12-28T18:05:59.954750Z",
+      "top_failure_codes": {},
+      "simulated": true
+    },
+    {
+      "integration_name": "mock_iam_access",
+      "category": "system_access",
+      "total_attempts": 4,
+      "successful_attempts": 3,
+      "failed_attempts": 1,
+      "failure_rate": 0.25,
+      "average_duration_ms": 0.85,
+      "most_recent_attempt_at": "2026-12-28T18:06:01.829800Z",
+      "top_failure_codes": {
+        "SIMULATED_SERVICE_UNAVAILABLE": 1
+      },
+      "simulated": true
+    },
+    {
+      "integration_name": "mock_procurement_assets",
+      "category": "equipment",
+      "total_attempts": 1,
+      "successful_attempts": 1,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "average_duration_ms": 0.76,
+      "most_recent_attempt_at": "2026-12-28T18:06:00.414329Z",
+      "top_failure_codes": {},
+      "simulated": true
+    }
+  ],
+  "disclaimer": "All integration and execution metrics reflect local deterministic mock adapters only, NOT real ERP, IAM, HR, or procurement platforms."
+}

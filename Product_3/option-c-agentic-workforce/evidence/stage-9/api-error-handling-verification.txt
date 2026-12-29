@@ -1,0 +1,5 @@
+Unreachable backend: code=timeout is_conn=True msg=Request to /analytics/overview timed out after 2s. Verify the WorkFlowGuard API is running at http://127.0.0.1:19999.
+Missing X-Employee-Id: status=401 code=missing_identity msg=Employee identity is required.
+Staff 403 on Overview: status=403 code=analytics_access_denied msg=Employee 'EMP-001' with role 'staff' is not authorized to access operational analytics.
+Manager 200 on Overview: total_requests=29 completed=6 pending=7 success_rate=1.0
+Unknown Request 404: status=404 code=request_not_found msg=Request 'REQ-DOES-NOT-EXIST' was not found.

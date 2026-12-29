@@ -1,0 +1,3 @@
+QUEUE EMP-005 (contains REQ-2026-00021): HTTP 200 total=4 ids=['REQ-2026-00012', 'REQ-2026-00013', 'REQ-2026-00017', 'REQ-2026-00021']
+QUEUE EMP-006 (excludes REQ-2026-00021): HTTP 200 contains_target=False
+QUEUE OVERRIDE ATTEMPT (EMP-006?employee_id=EMP-005): HTTP 403 error=queue_override_forbidden

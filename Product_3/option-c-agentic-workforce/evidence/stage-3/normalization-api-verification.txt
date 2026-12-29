@@ -1,0 +1,38 @@
+SERVER 1 /health: HTTP 200 db_connected=True tables=7
+
+=== invoice_dot_thousands (REQ-2026-00007) ===
+SUBMIT HTTP 201 | is_duplicate=False
+CLASSIFY HTTP 200 | status=VALIDATING | category=invoice | requires_review=False
+  amount_text='IDR 12.500.000' | amount='12500000.00' | currency='IDR'
+  monetary_normalization={"success": true, "status": "NORMALIZED", "parse_status": "NORMALIZED", "normalized_amount": "12500000.00", "currency": "IDR", "original_amount_text": "IDR 12.500.000", "error_code": null, "error_message": null, "requires_human_review": false}
+  missing_fields=[]
+
+=== invoice_comma_thousands (REQ-2026-00008) ===
+SUBMIT HTTP 201 | is_duplicate=False
+CLASSIFY HTTP 200 | status=VALIDATING | category=invoice | requires_review=False
+  amount_text='Rp 4,750,000' | amount='4750000.00' | currency='IDR'
+  monetary_normalization={"success": true, "status": "NORMALIZED", "parse_status": "NORMALIZED", "normalized_amount": "4750000.00", "currency": "IDR", "original_amount_text": "Rp 4,750,000", "error_code": null, "error_message": null, "requires_human_review": false}
+  missing_fields=[]
+
+=== invoice_ambiguous_amount (REQ-2026-00009) ===
+SUBMIT HTTP 201 | is_duplicate=False
+CLASSIFY HTTP 200 | status=NEEDS_INFO | category=invoice | requires_review=True
+  amount_text='around 5 million' | amount=None | currency=None
+  monetary_normalization={"success": false, "status": "AMBIGUOUS", "parse_status": "AMBIGUOUS", "normalized_amount": null, "currency": null, "original_amount_text": "around 5 million", "error_code": "AMBIGUOUS_AMOUNT", "error_message": "Amount 'around 5 million' is ambiguous or approximate and cannot be normalized automatically. Please provide an exact numeric IDR amount.", "requires_human_review": true}
+  missing_fields=['currency', 'valid_amount']
+
+=== invoice_malformed_grouping (REQ-2026-00010) ===
+SUBMIT HTTP 201 | is_duplicate=False
+CLASSIFY HTTP 200 | status=NEEDS_INFO | category=invoice | requires_review=True
+  amount_text='Rp 12,50,000' | amount=None | currency='IDR'
+  monetary_normalization={"success": false, "status": "INVALID", "parse_status": "INVALID", "normalized_amount": null, "currency": "IDR", "original_amount_text": "Rp 12,50,000", "error_code": "INVALID_GROUPING", "error_message": "Invalid comma thousands grouping in 'Rp 12,50,000'.", "requires_human_review": true}
+  missing_fields=['valid_amount']
+
+=== system_access_non_invoice (REQ-2026-00011) ===
+SUBMIT HTTP 201 | is_duplicate=False
+CLASSIFY HTTP 200 | status=VALIDATING | category=system_access | requires_review=False
+  amount_text=None | amount=None | currency=None
+  monetary_normalization=null
+  missing_fields=[]
+
+SERVER 1 stopped cleanly.

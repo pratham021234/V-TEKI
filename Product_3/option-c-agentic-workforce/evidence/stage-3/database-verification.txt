@@ -1,0 +1,8 @@
+DB URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Counts -> employees=10, requests=11, request_extractions=11, audit_logs=57
+Stage 3 live verification rows:
+  REQ-2026-00007 | cat=invoice | status=VALIDATING | amount=12500000 | currency=IDR | review=0 | missing=[]
+  REQ-2026-00008 | cat=invoice | status=VALIDATING | amount=4750000 | currency=IDR | review=0 | missing=[]
+  REQ-2026-00009 | cat=invoice | status=NEEDS_INFO | amount=None | currency=None | review=1 | missing=["currency", "valid_amount"]
+  REQ-2026-00010 | cat=invoice | status=NEEDS_INFO | amount=None | currency=IDR | review=1 | missing=["valid_amount"]
+  REQ-2026-00011 | cat=system_access | status=VALIDATING | amount=None | currency=None | review=0 | missing=[]

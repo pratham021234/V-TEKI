@@ -1,0 +1,7 @@
+supported_categories: ('equipment', 'invoice', 'leave', 'system_access')
+mapping: {"equipment": "mock_procurement_assets", "invoice": "mock_erp_finance", "leave": "mock_hr_leave", "system_access": "mock_iam_access"}
+BAD None: REJECTED (UNSUPPORTED_CATEGORY)
+BAD '': REJECTED (UNSUPPORTED_CATEGORY)
+BAD 'unknown': REJECTED (UNSUPPORTED_CATEGORY)
+BAD 'payroll': REJECTED (UNSUPPORTED_CATEGORY)
+BAD 'app.integrations.erp_mock.ErpMockAdapter': REJECTED (UNSUPPORTED_CATEGORY)

@@ -1,0 +1,8 @@
+Exposed OpenAPI routes: ['/api/approvals/my-history', '/api/approvals/my-pending', '/api/requests', '/api/requests/{request_id}', '/api/requests/{request_id}/approve', '/api/requests/{request_id}/classify', '/api/requests/{request_id}/evaluate-policy', '/api/requests/{request_id}/reject', '/health']
+Direct execution/integration HTTP endpoints exposed: []
+Unapproved ERP attempt: UNAUTHORIZED_REQUEST_STATE
+Spoofed approved=True ERP attempt: INVALID_PAYLOAD
+No real funds transferred flag: False
+No real account modified flag: False
+No real HR record modified flag: False
+No real order placed flag: False

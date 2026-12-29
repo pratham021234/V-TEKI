@@ -1,0 +1,8 @@
+DB URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Counts -> employees=11, requests=29, approvals=16, tool_executions=6, idempotency_records=35, audit_logs=280
+  REQ-2026-00024 | status=COMPLETED | exec_status=SUCCEEDED | attempt=1 | ref=SIM-ERP-69601E1841
+  REQ-2026-00025 | status=COMPLETED | exec_status=SUCCEEDED | attempt=1 | ref=SIM-IAM-EBE8397456
+  REQ-2026-00026 | status=COMPLETED | exec_status=SUCCEEDED | attempt=1 | ref=SIM-HR-450E07F11E
+  REQ-2026-00027 | status=COMPLETED | exec_status=SUCCEEDED | attempt=1 | ref=SIM-PROC-D68D5D5A03
+  REQ-2026-00028 | status=COMPLETED | exec_status=SUCCEEDED | attempt=2 | ref=SIM-IAM-7587D5889D
+  REQ-2026-00029 | status=COMPLETED | exec_status=SUCCEEDED | attempt=1 | ref=SIM-IAM-8D7B1B23FD

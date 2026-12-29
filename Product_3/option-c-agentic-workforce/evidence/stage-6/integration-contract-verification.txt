@@ -1,0 +1,4 @@
+cat=invoice | class=ErpMockAdapter | is_base=True | simulated=True | success=True | ref=SIM-ERP-716A75A507 | deterministic=True
+cat=system_access | class=IamMockAdapter | is_base=True | simulated=True | success=True | ref=SIM-IAM-F40605DCDD | deterministic=True
+cat=leave | class=HrMockAdapter | is_base=True | simulated=True | success=True | ref=SIM-HR-5A872937FC | deterministic=True
+cat=equipment | class=ProcurementMockAdapter | is_base=True | simulated=True | success=True | ref=SIM-PROC-CFB15550EF | deterministic=True

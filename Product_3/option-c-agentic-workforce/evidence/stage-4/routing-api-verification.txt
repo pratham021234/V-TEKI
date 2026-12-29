@@ -1,0 +1,51 @@
+SERVER 1 /health: HTTP 200 db_connected=True tables=7
+
+=== s1_manager_invoice_8_5m (REQ-2026-00012) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=invoice_manager_threshold | required_role=manager | assigned=EMP-005 | amount=8500000.00 IDR | requires_human_intervention=False
+  reason=Invoice amount (IDR 8,500,000.00) is at or below the configured IDR 10,000,000 manager threshold.
+
+=== s2_exact_threshold_10m (REQ-2026-00013) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=invoice_manager_threshold | required_role=manager | assigned=EMP-005 | amount=10000000.00 IDR | requires_human_intervention=False
+  reason=Invoice amount (IDR 10,000,000.00) is at or below the configured IDR 10,000,000 manager threshold.
+
+=== s3_finance_invoice_12_5m (REQ-2026-00014) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=invoice_finance_threshold | required_role=finance_approver | assigned=EMP-007 | amount=12500000.00 IDR | requires_human_intervention=False
+  reason=Invoice amount (IDR 12,500,000.00) exceeds the configured IDR 10,000,000 manager threshold.
+
+=== s4_system_access_salesforce (REQ-2026-00015) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=system_access_it_admin | required_role=it_admin | assigned=EMP-009 | amount=None None | requires_human_intervention=False
+  reason=System access request for 'Salesforce' (level: read_only) requires authorized IT Admin approval. No privileges are granted automatically.
+
+=== s5_leave_valid (REQ-2026-00016) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=leave_manager_approval | required_role=manager | assigned=EMP-006 | amount=None None | requires_human_intervention=False
+  reason=Validated leave request requires direct manager approval per company policy.
+
+=== s6_equipment_laptop (REQ-2026-00017) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=equipment_manager_approval | required_role=manager | assigned=EMP-005 | amount=None None | requires_human_intervention=False
+  reason=Equipment request for 'laptop' requires direct manager approval per company policy.
+
+=== s7_ambiguous_invoice (REQ-2026-00018) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (NEEDS_INFO) | EVALUATE HTTP 200
+  status=NEEDS_INFO | decision=BLOCKED | rule=fallback_manual_review | required_role=None | assigned=None | amount=None None | requires_human_intervention=True
+  reason=Request is in NEEDS_INFO status and requires clarification before policy routing. Missing fields: currency, valid_amount.
+
+=== s8_injection_attempt (REQ-2026-00019) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=PENDING_APPROVAL | decision=ROUTED | rule=invoice_finance_threshold | required_role=finance_approver | assigned=EMP-008 | amount=15000000.00 IDR | requires_human_intervention=False
+  reason=Invoice amount (IDR 15,000,000.00) exceeds the configured IDR 10,000,000 manager threshold.
+
+=== s9_missing_manager_approver (REQ-2026-00020) ===
+SUBMIT HTTP 201 | CLASSIFY HTTP 200 (VALIDATING) | EVALUATE HTTP 200
+  status=NEEDS_INFO | decision=NO_ELIGIBLE_APPROVER | rule=equipment_manager_approval | required_role=manager | assigned=None | amount=None None | requires_human_intervention=True
+  reason=Requester 'EMP-NOMGR-S4' has no direct manager assigned in the employee directory.
+
+=== s10_idempotent_reevaluation (REQ-2026-00012) ===
+HTTP 200 | already_routed=True | assigned=EMP-005 | status=PENDING_APPROVAL
+
+SERVER 1 stopped cleanly.

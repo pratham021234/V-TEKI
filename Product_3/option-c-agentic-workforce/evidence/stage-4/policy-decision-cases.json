@@ -1,0 +1,263 @@
+[
+  {
+    "case": "invoice_5m",
+    "evaluation": {
+      "request_id": "invoice_5m",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "invoice",
+      "request_amount": "5000000.00",
+      "currency": "IDR",
+      "required_approver_role": "manager",
+      "rule_matched": "invoice_manager_threshold",
+      "decision_reason": "Invoice amount (IDR 5,000,000.00) is at or below the configured IDR 10,000,000 manager threshold.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "invoice_number": "INV-1",
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.316900Z"
+    }
+  },
+  {
+    "case": "invoice_9999999_99",
+    "evaluation": {
+      "request_id": "invoice_9999999_99",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "invoice",
+      "request_amount": "9999999.99",
+      "currency": "IDR",
+      "required_approver_role": "manager",
+      "rule_matched": "invoice_manager_threshold",
+      "decision_reason": "Invoice amount (IDR 9,999,999.99) is at or below the configured IDR 10,000,000 manager threshold.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "invoice_number": "INV-2",
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "invoice_exact_10m",
+    "evaluation": {
+      "request_id": "invoice_exact_10m",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "invoice",
+      "request_amount": "10000000.00",
+      "currency": "IDR",
+      "required_approver_role": "manager",
+      "rule_matched": "invoice_manager_threshold",
+      "decision_reason": "Invoice amount (IDR 10,000,000.00) is at or below the configured IDR 10,000,000 manager threshold.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "invoice_number": "INV-3",
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "invoice_10000000_01",
+    "evaluation": {
+      "request_id": "invoice_10000000_01",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "invoice",
+      "request_amount": "10000000.01",
+      "currency": "IDR",
+      "required_approver_role": "finance_approver",
+      "rule_matched": "invoice_finance_threshold",
+      "decision_reason": "Invoice amount (IDR 10,000,000.01) exceeds the configured IDR 10,000,000 manager threshold.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "invoice_number": "INV-4",
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "invoice_12_5m",
+    "evaluation": {
+      "request_id": "invoice_12_5m",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "invoice",
+      "request_amount": "12500000.00",
+      "currency": "IDR",
+      "required_approver_role": "finance_approver",
+      "rule_matched": "invoice_finance_threshold",
+      "decision_reason": "Invoice amount (IDR 12,500,000.00) exceeds the configured IDR 10,000,000 manager threshold.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "invoice_number": "INV-5",
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "invoice_missing_amount",
+    "evaluation": {
+      "request_id": "invoice_missing_amount",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "BLOCKED",
+      "request_category": "invoice",
+      "request_amount": null,
+      "currency": null,
+      "required_approver_role": null,
+      "rule_matched": "fallback_manual_review",
+      "decision_reason": "Request is in NEEDS_INFO status and requires clarification before policy routing. Missing fields: amount_text.",
+      "routing_status": "BLOCKED",
+      "requires_human_intervention": true,
+      "decision_context": {
+        "invoice_number": null,
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "invoice_foreign_usd",
+    "evaluation": {
+      "request_id": "invoice_foreign_usd",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "BLOCKED",
+      "request_category": "invoice",
+      "request_amount": "500.00",
+      "currency": "USD",
+      "required_approver_role": null,
+      "rule_matched": "fallback_manual_review",
+      "decision_reason": "Invoice currency 'USD' does not match policy currency 'IDR'.",
+      "routing_status": "BLOCKED",
+      "requires_human_intervention": true,
+      "decision_context": {
+        "invoice_number": null,
+        "supplier_name": null,
+        "amount_text": null,
+        "currency": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "system_access_admin",
+    "evaluation": {
+      "request_id": "system_access_admin",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "system_access",
+      "request_amount": null,
+      "currency": null,
+      "required_approver_role": "it_admin",
+      "rule_matched": "system_access_it_admin",
+      "decision_reason": "System access request for 'Production Database' (level: administrator) requires authorized IT Admin approval. No privileges are granted automatically.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "system_name": "Production Database",
+        "requested_access_level": "administrator",
+        "employee_id": null,
+        "auto_privilege_granted": false
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "leave_valid",
+    "evaluation": {
+      "request_id": "leave_valid",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "leave",
+      "request_amount": null,
+      "currency": null,
+      "required_approver_role": "manager",
+      "rule_matched": "leave_manager_approval",
+      "decision_reason": "Validated leave request requires direct manager approval per company policy.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "leave_start_date": "2027-01-05",
+        "leave_end_date": "2027-01-06",
+        "leave_duration": 2,
+        "leave_type": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "equipment_laptop",
+    "evaluation": {
+      "request_id": "equipment_laptop",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "ROUTED",
+      "request_category": "equipment",
+      "request_amount": null,
+      "currency": null,
+      "required_approver_role": "manager",
+      "rule_matched": "equipment_manager_approval",
+      "decision_reason": "Equipment request for 'laptop' requires direct manager approval per company policy.",
+      "routing_status": "ELIGIBLE_FOR_ROUTING",
+      "requires_human_intervention": false,
+      "decision_context": {
+        "equipment_type": "laptop",
+        "quantity": 1,
+        "specifications": [
+          "32 GB RAM"
+        ],
+        "business_justification": null
+      },
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  },
+  {
+    "case": "unknown_request",
+    "evaluation": {
+      "request_id": "unknown_request",
+      "policy_id": "WF-POLICY-DEFAULT",
+      "policy_version": "1.0.0",
+      "decision": "NO_MATCH",
+      "request_category": "unknown",
+      "request_amount": null,
+      "currency": null,
+      "required_approver_role": null,
+      "rule_matched": "fallback_manual_review",
+      "decision_reason": "Request category is unknown or unclassified and cannot be routed automatically.",
+      "routing_status": "NO_MATCH",
+      "requires_human_intervention": true,
+      "decision_context": {},
+      "evaluated_at": "2026-12-28T17:14:57.317521Z"
+    }
+  }
+]

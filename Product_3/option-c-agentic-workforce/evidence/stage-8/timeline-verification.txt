@@ -1,0 +1,444 @@
+=== REQUEST TIMELINE ===
+GET /api/audit/requests/REQ-2026-00029/timeline
+Header X-Employee-Id: EMP-001
+HTTP Status: 200
+
+{
+  "request_id": "REQ-2026-00029",
+  "current_status": "COMPLETED",
+  "category": "system_access",
+  "entries": [
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-BAD39A2A7D3B",
+      "action": "REQUEST_SUBMITTED",
+      "actor_id": "EMP-001",
+      "previous_status": null,
+      "new_status": "SUBMITTED",
+      "outcome": "info",
+      "summary": "Request Submitted (NONE -> SUBMITTED)",
+      "timestamp": "2026-12-28T18:06:01.449179Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "idempotency_key": "s7-live-conc-001",
+        "text_length": 39
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-A85B3B9CD025",
+      "action": "REQUEST_CLASSIFICATION_STARTED",
+      "actor_id": "EMP-001",
+      "previous_status": "SUBMITTED",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Request Classification Started (SUBMITTED -> VALIDATING)",
+      "timestamp": "2026-12-28T18:06:01.514039Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "reclassify": false
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-524E882372D8",
+      "action": "REQUEST_CLASSIFIED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Request Classified",
+      "timestamp": "2026-12-28T18:06:01.514039Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "category": "system_access",
+        "confidence": 0.98,
+        "requires_review": false,
+        "matched_indicators": [
+          "system_access:access_request_phrase",
+          "system_access:access_keyword",
+          "system_access:known_enterprise_system",
+          "system_access:read_write_level"
+        ],
+        "ambiguity_reason": null
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-3D12207D673F",
+      "action": "REQUEST_EXTRACTION_COMPLETED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Request Extraction Completed",
+      "timestamp": "2026-12-28T18:06:01.514039Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "category": "system_access",
+        "requires_review": false,
+        "missing_fields": [],
+        "warnings": []
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-6509F2E038F9",
+      "action": "POLICY_EVALUATION_STARTED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Policy Evaluation Started",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "policy_id": "WF-POLICY-DEFAULT",
+        "policy_version": "1.0.0",
+        "reevaluate": false
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-AC8BE5C165B8",
+      "action": "POLICY_RULE_MATCHED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Policy Rule Matched",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "policy_id": "WF-POLICY-DEFAULT",
+        "policy_version": "1.0.0",
+        "rule_matched": "system_access_it_admin",
+        "request_category": "system_access",
+        "request_amount": null,
+        "currency": null,
+        "required_approver_role": "it_admin",
+        "decision_reason": "System access request for 'Salesforce' (level: read_only) requires authorized IT Admin approval. No privileges are granted automatically."
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-2AF9B6AE2414",
+      "action": "APPROVER_ROUTING_STARTED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "VALIDATING",
+      "outcome": "info",
+      "summary": "Approver Routing Started",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "required_approver_role": "it_admin"
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-8FA7E77C944A",
+      "action": "APPROVER_ASSIGNED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "PENDING_APPROVAL",
+      "outcome": "success",
+      "summary": "Approver Assigned (VALIDATING -> PENDING_APPROVAL) [approver=EMP-010]",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "required_approver_role": "it_admin",
+        "assigned_approver_id": "EMP-010",
+        "assigned_approver_name": "Nadia Hassan",
+        "selection_strategy": "least_pending_approvals_then_employee_id",
+        "pending_load_at_assignment": 0,
+        "human_approval_granted": false
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-7EA3094F182D",
+      "action": "POLICY_EVALUATION_COMPLETED",
+      "actor_id": "EMP-001",
+      "previous_status": "VALIDATING",
+      "new_status": "PENDING_APPROVAL",
+      "outcome": "success",
+      "summary": "Policy Evaluation Completed (VALIDATING -> PENDING_APPROVAL) [approver=EMP-010]",
+      "timestamp": "2026-12-28T18:06:01.614195Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "policy_id": "WF-POLICY-DEFAULT",
+        "policy_version": "1.0.0",
+        "decision": "ROUTED",
+        "request_category": "system_access",
+        "request_amount": null,
+        "currency": null,
+        "required_approver_role": "it_admin",
+        "assigned_approver_id": "EMP-010",
+        "assigned_approver_name": "Nadia Hassan",
+        "selection_strategy": "least_pending_approvals_then_employee_id",
+        "rule_matched": "system_access_it_admin",
+        "decision_reason": "System access request for 'Salesforce' (level: read_only) requires authorized IT Admin approval. No privileges are granted automatically.",
+        "routing_status": "ASSIGNED",
+        "requires_human_intervention": false,
+        "evaluated_at": "2026-12-28T18:06:01.611079+00:00",
+        "human_approval_granted": false
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-0BB390B68D35",
+      "action": "HUMAN_APPROVAL_STARTED",
+      "actor_id": "EMP-010",
+      "previous_status": "PENDING_APPROVAL",
+      "new_status": "PENDING_APPROVAL",
+      "outcome": "info",
+      "summary": "Human Approval Started [approver=EMP-010]",
+      "timestamp": "2026-12-28T18:06:01.697309Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "assigned_approver_id": "EMP-010"
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-F58EEE0DC3A4",
+      "action": "REQUEST_APPROVED",
+      "actor_id": "EMP-010",
+      "previous_status": "PENDING_APPROVAL",
+      "new_status": "APPROVED",
+      "outcome": "success",
+      "summary": "Request Approved (PENDING_APPROVAL -> APPROVED) [approver=EMP-010]",
+      "timestamp": "2026-12-28T18:06:01.697309Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "actor_employee_id": "EMP-010",
+        "assigned_approver_id": "EMP-010",
+        "previous_status": "PENDING_APPROVAL",
+        "new_status": "APPROVED",
+        "previous_decision": "pending",
+        "new_decision": "approved",
+        "decided_at": "2026-12-28T18:06:01.681623+00:00",
+        "policy_version": "1.0.0",
+        "external_action_executed": false
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-9315DB87A114",
+      "action": "EXECUTION_REQUESTED",
+      "actor_id": "EMP-010",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Requested (APPROVED -> EXECUTING) [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-F8F310E2CAAF",
+      "action": "EXECUTION_STARTED",
+      "actor_id": "EMP-010",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Started (APPROVED -> EXECUTING) [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-E8D12A87BD94",
+      "action": "EXECUTION_SUCCEEDED",
+      "actor_id": "EMP-010",
+      "previous_status": "EXECUTING",
+      "new_status": "COMPLETED",
+      "outcome": "success",
+      "summary": "Execution Succeeded (EXECUTING -> COMPLETED) [ref=SIM-IAM-8D7B1B23FD] [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.859904Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "external_reference": "SIM-IAM-8D7B1B23FD",
+        "error_code": null,
+        "simulated": true
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-CEB8383CB600",
+      "action": "EXECUTION_DUPLICATE_SUPPRESSED",
+      "actor_id": "EMP-010",
+      "previous_status": "EXECUTING",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Duplicate Suppressed [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.862776Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "existing_status": "RUNNING",
+        "external_reference": null
+      }
+    }
+  ],
+  "missing_event_note": "Only persisted audit events are returned; missing stages are never fabricated."
+}
+
+=== EXECUTION TIMELINE ===
+GET /api/audit/executions/53d2fc59-536a-49c2-ab1f-46e3e61b641f/timeline
+Header X-Employee-Id: EMP-010
+HTTP Status: 200
+
+{
+  "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+  "request_id": "REQ-2026-00029",
+  "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+  "execution_status": "SUCCEEDED",
+  "attempt_number": 1,
+  "simulated": true,
+  "entries": [
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-9315DB87A114",
+      "action": "EXECUTION_REQUESTED",
+      "actor_id": "EMP-010",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Requested (APPROVED -> EXECUTING) [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-F8F310E2CAAF",
+      "action": "EXECUTION_STARTED",
+      "actor_id": "EMP-010",
+      "previous_status": "APPROVED",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Started (APPROVED -> EXECUTING) [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.793616Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role"
+      }
+    },
+    {
+      "entry_type": "execution_attempt",
+      "event_id": null,
+      "action": "ATTEMPT_1_SUCCEEDED",
+      "actor_id": null,
+      "previous_status": null,
+      "new_status": "SUCCEEDED",
+      "outcome": "success",
+      "summary": "Simulated attempt #1 on mock_iam_access -> SUCCEEDED [ref=SIM-IAM-8D7B1B23FD]",
+      "timestamp": "2026-12-28T18:06:01.829800Z",
+      "metadata": {
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "duration_ms": 0.59,
+        "error_code": null,
+        "external_reference": "SIM-IAM-8D7B1B23FD",
+        "simulated": true
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-E8D12A87BD94",
+      "action": "EXECUTION_SUCCEEDED",
+      "actor_id": "EMP-010",
+      "previous_status": "EXECUTING",
+      "new_status": "COMPLETED",
+      "outcome": "success",
+      "summary": "Execution Succeeded (EXECUTING -> COMPLETED) [ref=SIM-IAM-8D7B1B23FD] [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.859904Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "external_reference": "SIM-IAM-8D7B1B23FD",
+        "error_code": null,
+        "simulated": true
+      }
+    },
+    {
+      "entry_type": "audit_event",
+      "event_id": "AUD-CEB8383CB600",
+      "action": "EXECUTION_DUPLICATE_SUPPRESSED",
+      "actor_id": "EMP-010",
+      "previous_status": "EXECUTING",
+      "new_status": "EXECUTING",
+      "outcome": "info",
+      "summary": "Execution Duplicate Suppressed [attempt=1]",
+      "timestamp": "2026-12-28T18:06:01.862776Z",
+      "metadata": {
+        "request_id": "REQ-2026-00029",
+        "execution_id": "53d2fc59-536a-49c2-ab1f-46e3e61b641f",
+        "attempt_number": 1,
+        "integration_name": "mock_iam_access",
+        "operation": "provision_system_role",
+        "approval_id": "3237ca9e-795e-4ae7-8ca3-9681790d7334",
+        "policy_version": "1.0.0",
+        "execution_key": "EXEC:REQ-2026-00029:provision_system_role",
+        "existing_status": "RUNNING",
+        "external_reference": null
+      }
+    }
+  ]
+}

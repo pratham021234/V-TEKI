@@ -1,0 +1,62 @@
+# WorkFlowGuard Synthetic Company Approval Policy
+# ---------------------------------------------------------------------------
+# NOTICE: This is a SYNTHETIC policy created strictly for the V-TEKI_AI
+# Product 3 (Option C: WorkFlowGuard) technical assessment.
+# It does NOT represent any real company's financial or security policy.
+#
+# Core principle: AI may assist with understanding request text, but
+# deterministic policy rules ALWAYS govern approval routing and authorization.
+# ---------------------------------------------------------------------------
+
+policy_id: "WF-POLICY-DEFAULT"
+policy_version: "1.0.0"
+effective_date: "2026-12-28"
+environment: "synthetic_assessment"
+description: >
+  Deterministic approval routing and authorization guardrails for the
+  fictional WorkFlowGuard enterprise operations environment.
+
+rules:
+  invoice:
+    description: "Supplier invoice payment requests"
+    currency: "IDR"
+    manager_approval:
+      rule_id: "invoice_manager_threshold"
+      max_amount: 10000000
+      inclusive: true
+      approver_role: "manager"
+    finance_approval:
+      rule_id: "invoice_finance_threshold"
+      above_amount: 10000000
+      inclusive: false
+      approver_role: "finance_approver"
+
+  system_access:
+    rule_id: "system_access_it_admin"
+    description: "Software, CRM, database, and privilege access requests"
+    approver_role: "it_admin"
+    requires_approval: true
+
+  leave:
+    rule_id: "leave_manager_approval"
+    description: "Employee paid or unpaid leave requests"
+    approver_role: "manager"
+    requires_approval: true
+
+  equipment:
+    rule_id: "equipment_manager_approval"
+    description: "Hardware and workplace equipment procurement requests"
+    approver_role: "manager"
+    requires_approval: true
+
+  fallback:
+    rule_id: "fallback_manual_review"
+    incomplete_or_ambiguous_status: "NEEDS_INFO"
+    unknown_category_approver_role: "manual_review"
+
+security:
+  self_approval_allowed: false
+  consequential_actions_require_approval: true
+  request_text_can_override_policy: false
+  incomplete_or_ambiguous_requires_review: true
+  trust_client_supplied_role: false

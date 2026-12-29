@@ -1,0 +1,5 @@
+REQUESTER EXECUTE (EMP-001 on REQ-2026-00024): HTTP 403 error=unauthorized_executor
+UNRELATED APPROVER EXECUTE (EMP-006 on REQ-2026-00024): HTTP 403 error=unauthorized_executor
+SPOOFED failure_mode BODY (REQ-2026-00024): HTTP 422 error=validation_error
+SCOPED READ requester (EMP-001 on REQ-2026-00024): HTTP 200
+SCOPED READ unrelated (EMP-004 on REQ-2026-00024): HTTP 403 error=execution_read_forbidden

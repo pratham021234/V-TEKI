@@ -1,0 +1,51 @@
+GET /api/analytics/overview?period=all
+Headers: {'X-Employee-Id': 'EMP-005'}
+HTTP Status: 200
+
+{
+  "time_window": {
+    "period": "all",
+    "from_utc": null,
+    "to_utc": null,
+    "inclusive": true,
+    "timezone": "UTC"
+  },
+  "total_requests": 29,
+  "requests_in_window": 29,
+  "requests_by_status": {
+    "APPROVED": 2,
+    "COMPLETED": 6,
+    "NEEDS_INFO": 6,
+    "PENDING_APPROVAL": 7,
+    "REJECTED": 1,
+    "VALIDATING": 7
+  },
+  "requests_by_category": {
+    "equipment": 4,
+    "invoice": 15,
+    "leave": 3,
+    "system_access": 7
+  },
+  "pending_approval_count": 7,
+  "approved_count": 8,
+  "rejected_count": 1,
+  "completed_execution_count": 6,
+  "failed_execution_count": 0,
+  "currently_executing_count": 0,
+  "total_execution_attempts": 7,
+  "retry_count": 1,
+  "execution_success_rate": 1.0,
+  "execution_failure_rate": 0.0,
+  "average_execution_duration_ms": 0.92,
+  "approval_rate": 0.8889,
+  "needs_info_count": 6,
+  "policy_blocked_count": 2,
+  "idempotency_record_count": 35,
+  "denominators": {
+    "execution_success_rate": "completed_execution_count / (completed_execution_count + failed_execution_count)",
+    "execution_failure_rate": "failed_execution_count / (completed_execution_count + failed_execution_count)",
+    "approval_rate": "approved_count / (approved_count + rejected_count)",
+    "retry_count": "sum(max(0, attempt_number - 1)) across logical tool_executions (retries are never counted as requests)"
+  },
+  "simulated_metrics_note": "All integration and execution metrics reflect local deterministic mock adapters only, NOT real ERP, IAM, HR, or procurement platforms."
+}

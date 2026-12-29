@@ -1,0 +1,2 @@
+FastAPI /health (8003): HTTP 200 | {"application":"WorkFlowGuard","application_status":"up","status":"ok","environment":"development","version":"0.1.0","timestamp":"2026-12-29T04:11:04.509238Z","database":{"connected":true,"dialect":"sqlite","tables_count":7,"error":null}}
+WorkFlowGuard Streamlit /_stcore/health (8502): HTTP 200 | ok

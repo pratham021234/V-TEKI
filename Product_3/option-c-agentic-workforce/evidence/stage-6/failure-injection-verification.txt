@@ -1,0 +1,12 @@
+invoice | mode=connection_failure | success=False | simulated=True | ref=None | error_code=SIMULATED_CONNECTION_FAILURE
+invoice | mode=service_unavailable | success=False | simulated=True | ref=None | error_code=SIMULATED_SERVICE_UNAVAILABLE
+invoice | mode=external_rejection | success=False | simulated=True | ref=None | error_code=SIMULATED_EXTERNAL_REJECTION
+system_access | mode=connection_failure | success=False | simulated=True | ref=None | error_code=SIMULATED_CONNECTION_FAILURE
+system_access | mode=service_unavailable | success=False | simulated=True | ref=None | error_code=SIMULATED_SERVICE_UNAVAILABLE
+system_access | mode=external_rejection | success=False | simulated=True | ref=None | error_code=SIMULATED_EXTERNAL_REJECTION
+leave | mode=connection_failure | success=False | simulated=True | ref=None | error_code=SIMULATED_CONNECTION_FAILURE
+leave | mode=service_unavailable | success=False | simulated=True | ref=None | error_code=SIMULATED_SERVICE_UNAVAILABLE
+leave | mode=external_rejection | success=False | simulated=True | ref=None | error_code=SIMULATED_EXTERNAL_REJECTION
+equipment | mode=connection_failure | success=False | simulated=True | ref=None | error_code=SIMULATED_CONNECTION_FAILURE
+equipment | mode=service_unavailable | success=False | simulated=True | ref=None | error_code=SIMULATED_SERVICE_UNAVAILABLE
+equipment | mode=external_rejection | success=False | simulated=True | ref=None | error_code=SIMULATED_EXTERNAL_REJECTION

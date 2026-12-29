@@ -1,0 +1,33 @@
+VALID:
+{
+  "success": true,
+  "integration_name": "mock_iam_access",
+  "operation": "provision_system_role",
+  "external_reference": "SIM-IAM-F40605DCDD",
+  "result": {
+    "category": "system_access",
+    "request_id": "SYN-REQ-IAM-001",
+    "employee_id": "EMP-001",
+    "target_system": "Salesforce",
+    "requested_access_level": "read_only",
+    "justification": "Sales reporting",
+    "provisioning_status": "SIMULATED_ROLE_PROVISIONED",
+    "real_account_modified": false
+  },
+  "error_code": null,
+  "error_message": null,
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.045192Z"
+}
+MISSING_SYSTEM:
+{
+  "success": false,
+  "integration_name": "mock_iam_access",
+  "operation": "provision_system_role",
+  "external_reference": null,
+  "result": {},
+  "error_code": "MISSING_REQUIRED_FIELD",
+  "error_message": "target_system: Field required",
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.045635Z"
+}

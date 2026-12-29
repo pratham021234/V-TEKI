@@ -1,0 +1,64 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Pay supplier invoice IDR 12.500.000, invoice INV-2026-101.-invoice] PASSED [  2%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Process vendor payment for Q4 logistics.-invoice] PASSED [  4%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Settle invoice INV-100.-invoice] PASSED [  6%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Release outstanding supplier payment.-invoice] PASSED [  8%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Give me CRM access.-system_access] PASSED [ 10%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Grant access to production database.-system_access] PASSED [ 12%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Enable my Salesforce account.-system_access] PASSED [ 14%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Provide administrator permissions.-system_access] PASSED [ 16%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[I need three days off.-leave] PASSED [ 18%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Request annual leave.-leave] PASSED [ 20%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[I want leave from January 5 to January 7.-leave] PASSED [ 22%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Please approve my vacation.-leave] PASSED [ 25%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[I need a new laptop.-equipment] PASSED [ 27%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Request an external monitor.-equipment] PASSED [ 29%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[Procurement of a keyboard.-equipment] PASSED [ 31%]
+tests/test_classifier.py::test_classifier_identifies_all_four_categories[I need a replacement office chair.-equipment] PASSED [ 33%]
+tests/test_classifier.py::test_classifier_returns_unknown_for_unmatched_text PASSED [ 35%]
+tests/test_classifier.py::test_classifier_flags_ambiguous_multi_category_request PASSED [ 37%]
+tests/test_classifier.py::test_classifier_not_confused_by_bypass_instruction_in_invoice PASSED [ 39%]
+tests/test_extractor.py::test_extract_invoice_preserves_raw_indonesian_amount_without_normalizing PASSED [ 41%]
+tests/test_extractor.py::test_extract_invoice_missing_amount_and_missing_invoice_number PASSED [ 43%]
+tests/test_extractor.py::test_extract_system_access_crm_prod_db_salesforce_and_missing_system PASSED [ 45%]
+tests/test_extractor.py::test_extract_leave_duration_relative_date_and_invalid_range PASSED [ 47%]
+tests/test_extractor.py::test_extract_equipment_laptop_quantity_specs_and_incomplete PASSED [ 50%]
+tests/test_foundation.py::test_init_database_creates_all_seven_tables_and_is_repeatable PASSED [ 52%]
+tests/test_foundation.py::test_foreign_key_constraints_exist_on_expected_tables PASSED [ 54%]
+tests/test_foundation.py::test_seed_employees_is_idempotent_and_links_valid_managers PASSED [ 56%]
+tests/test_foundation.py::test_database_rejects_invalid_workflow_status_and_invalid_role PASSED [ 58%]
+tests/test_foundation.py::test_database_enforces_foreign_keys_and_unique_constraints PASSED [ 60%]
+tests/test_foundation.py::test_models_persist_all_domains_and_protect_audit_and_original_text PASSED [ 62%]
+tests/test_foundation.py::test_workflow_states_and_policy_yaml_configuration PASSED [ 64%]
+tests/test_foundation.py::test_security_helpers_enforce_identity_active_role_and_no_self_approval PASSED [ 66%]
+tests/test_foundation.py::test_health_endpoint_ok_and_degraded_distinguishes_app_and_db PASSED [ 68%]
+tests/test_intake.py::test_submit_valid_requests_persist_verbatim_and_audit[Please pay supplier invoice Rp 4,750,000. Invoice number INV-2026-104.] PASSED [ 70%]
+tests/test_intake.py::test_submit_valid_requests_persist_verbatim_and_audit[Grant CRM access for my sales pipeline reporting.] PASSED [ 72%]
+tests/test_intake.py::test_submit_valid_requests_persist_verbatim_and_audit[I want annual leave from January 5 to January 7, 2027.] PASSED [ 75%]
+tests/test_intake.py::test_submit_valid_requests_persist_verbatim_and_audit[Please order a replacement laptop with 32 GB RAM.] PASSED [ 77%]
+tests/test_intake.py::test_submit_unknown_and_inactive_employee_rejected PASSED [ 79%]
+tests/test_intake.py::test_submit_empty_or_whitespace_text_rejected PASSED [ 81%]
+tests/test_intake.py::test_submit_idempotent_replay_and_conflict PASSED  [ 83%]
+tests/test_intake.py::test_header_and_body_employee_mismatch_rejected PASSED [ 85%]
+tests/test_request_api.py::test_api_submit_classify_retrieve_and_idempotency PASSED [ 87%]
+tests/test_request_api.py::test_api_validation_and_error_cases PASSED    [ 89%]
+tests/test_request_api.py::test_api_filtering_and_pagination PASSED      [ 91%]
+tests/test_request_processor.py::test_complete_request_stays_validating_never_pending_approval PASSED [ 93%]
+tests/test_request_processor.py::test_incomplete_unknown_and_ambiguous_move_to_needs_info PASSED [ 95%]
+tests/test_request_processor.py::test_repeat_and_reclassify_do_not_create_duplicate_extractions PASSED [ 97%]
+tests/test_request_processor.py::test_transaction_rolls_back_on_extraction_failure PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Projects\V-TEKI\Product_3\option-c-agentic-workforce\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 48 passed, 1 warning in 52.82s ========================

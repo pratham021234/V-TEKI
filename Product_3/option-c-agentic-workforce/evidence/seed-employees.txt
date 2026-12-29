@@ -1,0 +1,23 @@
+﻿=== Run 1: python -m scripts.seed_employees ===
+2026-12-28 22:05:08,807 | INFO | app.database.init_db | Database schema verified (7 tables present).
+2026-12-28 22:05:09,706 | INFO | __main__ | Synthetic employee seed completed: {'inserted': 10, 'existing': 0, 'manager_links_updated': 9, 'total': 10}
+Seed complete: inserted=10, existing=0, manager_links_updated=9, total=10
+ExitCode: 0
+=== Run 2: python scripts/seed_employees.py ===
+2026-12-28 22:05:12,313 | INFO | app.database.init_db | Database schema verified (7 tables present).
+2026-12-28 22:05:12,354 | INFO | __main__ | Synthetic employee seed completed: {'inserted': 0, 'existing': 10, 'manager_links_updated': 0, 'total': 10}
+Seed complete: inserted=0, existing=10, manager_links_updated=0, total=10
+ExitCode: 0
+=== Verification ===
+Total employees: 10
+By role: {'staff': 4, 'manager': 2, 'finance_approver': 2, 'it_admin': 2}
+  EMP-001 | Alex Morgan | staff | Operations | manager=EMP-005 | active=True
+  EMP-002 | Priya Nair | staff | Finance | manager=EMP-006 | active=True
+  EMP-003 | Daniel Okafor | staff | Engineering | manager=EMP-005 | active=True
+  EMP-004 | Mei-Ling Tan | staff | Procurement | manager=EMP-006 | active=True
+  EMP-005 | Jordan Hayes | manager | Operations | manager=EMP-007 | active=True
+  EMP-006 | Sofia Alvarez | manager | Corporate Services | manager=EMP-007 | active=True
+  EMP-007 | Kenji Watanabe | finance_approver | Finance | manager=None | active=True
+  EMP-008 | Elena Kowalski | finance_approver | Treasury | manager=EMP-007 | active=True
+  EMP-009 | Marcus Bennett | it_admin | IT Security | manager=EMP-006 | active=True
+  EMP-010 | Nadia Hassan | it_admin | Infrastructure | manager=EMP-009 | active=True

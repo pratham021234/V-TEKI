@@ -1,0 +1,10 @@
+SUBMIT: HTTP 201 request_id=REQ-2026-00001 status=SUBMITTED
+CLASSIFY: category=invoice status=VALIDATING amount=7250000.00
+EVALUATE_POLICY: status=PENDING_APPROVAL assigned_approver=EMP-005
+MY_PENDING: total=1 contains=REQ-2026-00001
+APPROVE: status=APPROVED decision=approved
+EXECUTE: status=COMPLETED ref=SIM-ERP-E4390AF140 simulated=True
+TIMELINES: request_entries=16 execution_entries=4
+REJECT: request_id=REQ-2026-00002 status=REJECTED decision=rejected
+RETRY: request_id=REQ-2026-00003 status=COMPLETED attempts=2 ref=SIM-IAM-46E062A6AD
+STAFF_ANALYTICS_GUARD: HTTP 403 (analytics_access_denied)

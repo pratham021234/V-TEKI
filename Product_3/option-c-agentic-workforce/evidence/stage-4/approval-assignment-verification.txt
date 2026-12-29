@@ -1,0 +1,16 @@
+REQ-2026-00012 (s1_manager_invoice_8_5m) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 0e2a0752-9efb-4ed6-b0c1-9b5e5927e954 | approver=EMP-005 (Jordan Hayes, role=manager) | required_role=manager | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00013 (s2_exact_threshold_10m) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 9b942690-8b16-49c6-87e3-84c5ff780ee3 | approver=EMP-005 (Jordan Hayes, role=manager) | required_role=manager | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00014 (s3_finance_invoice_12_5m) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 1caf1838-0722-4a55-bdaf-4d7302cf0aad | approver=EMP-007 (Kenji Watanabe, role=finance_approver) | required_role=finance_approver | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00015 (s4_system_access_salesforce) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL cf8ad145-6037-4183-84e4-1062caa6f70c | approver=EMP-009 (Marcus Bennett, role=it_admin) | required_role=it_admin | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00016 (s5_leave_valid) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 555f5012-500d-43fd-be9d-2e63b2441490 | approver=EMP-006 (Sofia Alvarez, role=manager) | required_role=manager | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00017 (s6_equipment_laptop) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 4996884f-3609-4803-976e-b2805de08d07 | approver=EMP-005 (Jordan Hayes, role=manager) | required_role=manager | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00018 (s7_ambiguous_invoice) | status=NEEDS_INFO | approvals_count=0
+REQ-2026-00019 (s8_injection_attempt) | status=PENDING_APPROVAL | approvals_count=1
+  APPROVAL 6b02e567-221a-413c-a0af-0e336f2dfa53 | approver=EMP-008 (Elena Kowalski, role=finance_approver) | required_role=finance_approver | decision=pending | approved_at=None | policy_version=1.0.0
+REQ-2026-00020 (s9_missing_manager_approver) | status=NEEDS_INFO | approvals_count=0

@@ -1,0 +1,2 @@
+REJECT MISSING/BLANK REASON REQ-2026-00022: HTTP 422 | error=validation_error
+MANAGER REJECT REQ-2026-00022 by EMP-005: HTTP 200 | body={"request_id": "REQ-2026-00022", "approval_id": "10e1e19e-e3c3-4269-ab89-ee6077426b31", "status": "REJECTED", "decision": "rejected", "approver_id": "EMP-005", "approver_name": "Jordan Hayes", "approver_role": "manager", "decision_comment": "Missing supporting delivery receipt.", "decided_at": "2026-12-28T17:37:02.130563Z", "approved_at": null, "policy_version": "1.0.0"}

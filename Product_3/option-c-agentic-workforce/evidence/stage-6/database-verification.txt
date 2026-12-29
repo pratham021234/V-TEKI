@@ -1,0 +1,4 @@
+DB URL: sqlite:///D%3A/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db
+Counts -> employees=11, requests=23, request_extractions=23, approvals=10, tool_executions=0, audit_logs=187
+Request states -> APPROVED=2, REJECTED=1, EXECUTING=0, COMPLETED=0
+Preservation status: INTACT (zero schema migrations, zero destructive resets, zero auto-executions)

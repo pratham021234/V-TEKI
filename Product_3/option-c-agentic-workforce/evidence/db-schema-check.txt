@@ -1,0 +1,13 @@
+﻿DB file: D:/Projects/V-TEKI/Product_3/option-c-agentic-workforce/data/workflowguard.db exists: True size_bytes: 241664
+Tables: ['approvals', 'audit_logs', 'employees', 'idempotency_records', 'request_extractions', 'requests', 'tool_executions']
+Expected count: 7 Actual count: 7
+Missing: []
+PRAGMA foreign_keys: 1
+PRAGMA journal_mode: wal
+Table employees: FKs=[(['manager_id'], 'employees', ['id'], 'SET NULL')] | Indexes=['ix_employees_department', 'ix_employees_email', 'ix_employees_employee_id', 'ix_employees_is_active', 'ix_employees_manager_id', 'ix_employees_role', 'ix_employees_role_active']
+Table requests: FKs=[(['employee_id'], 'employees', ['id'], 'RESTRICT')] | Indexes=['ix_requests_category', 'ix_requests_content_hash', 'ix_requests_employee_id', 'ix_requests_employee_status', 'ix_requests_idempotency_key', 'ix_requests_request_id', 'ix_requests_required_approver_role', 'ix_requests_status', 'ix_requests_status_category']
+Table request_extractions: FKs=[(['request_id'], 'requests', ['id'], 'RESTRICT')] | Indexes=['ix_request_extractions_category', 'ix_request_extractions_invoice_number', 'ix_request_extractions_request_id', 'ix_request_extractions_requires_review']
+Table approvals: FKs=[(['request_id'], 'requests', ['id'], 'RESTRICT'), (['approver_employee_id'], 'employees', ['id'], 'RESTRICT')] | Indexes=['ix_approvals_approver_employee_id', 'ix_approvals_decision', 'ix_approvals_request_decision', 'ix_approvals_request_id']
+Table tool_executions: FKs=[(['request_id'], 'requests', ['id'], 'RESTRICT')] | Indexes=['ix_tool_executions_action_type', 'ix_tool_executions_execution_key', 'ix_tool_executions_external_reference', 'ix_tool_executions_request_id', 'ix_tool_executions_request_status', 'ix_tool_executions_status']
+Table audit_logs: FKs=[(['request_id'], 'requests', ['id'], 'RESTRICT')] | Indexes=['ix_audit_logs_action', 'ix_audit_logs_actor_id', 'ix_audit_logs_event_id', 'ix_audit_logs_request_id', 'ix_audit_logs_request_timestamp', 'ix_audit_logs_timestamp']
+Table idempotency_records: FKs=[(['request_id'], 'requests', ['id'], 'RESTRICT')] | Indexes=['ix_idempotency_key_hash', 'ix_idempotency_records_content_hash', 'ix_idempotency_records_idempotency_key', 'ix_idempotency_records_request_id']

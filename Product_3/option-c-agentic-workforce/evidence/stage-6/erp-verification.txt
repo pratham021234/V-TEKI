@@ -1,0 +1,33 @@
+VALID:
+{
+  "success": true,
+  "integration_name": "mock_erp_finance",
+  "operation": "create_payment_instruction",
+  "external_reference": "SIM-ERP-716A75A507",
+  "result": {
+    "category": "invoice",
+    "request_id": "SYN-REQ-ERP-001",
+    "invoice_number": "INV-2026-901",
+    "payee_name": "PT Nusantara Supply",
+    "amount": "8500000.00",
+    "currency": "IDR",
+    "payment_status": "SIMULATED_INSTRUCTION_CREATED",
+    "funds_transferred": false
+  },
+  "error_code": null,
+  "error_message": null,
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.041687Z"
+}
+INVALID_AMOUNT:
+{
+  "success": false,
+  "integration_name": "mock_erp_finance",
+  "operation": "create_payment_instruction",
+  "external_reference": null,
+  "result": {},
+  "error_code": "INVALID_PAYLOAD",
+  "error_message": "amount: Value error, amount must be a normalized non-ambiguous decimal string, got 'around 5 million'.",
+  "simulated": true,
+  "completed_at": "2026-12-28T17:48:22.041687Z"
+}

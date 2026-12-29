@@ -1,0 +1,1 @@
+CONTROLLED FAILURE (REQ-2026-00028) | req_status=FAILED | exec_status=FAILED | error_code=SIMULATED_SERVICE_UNAVAILABLE | ref=None
