@@ -1,0 +1,80 @@
+policy_version: "1.0"
+policies:
+  - id: POL-001
+    name: Restricted data accessible to all staff
+    description: >-
+      Flags columns classified at the restricted sensitivity level inside a data
+      source whose configured access level allows broad all-staff access.
+    condition:
+      scope: column
+      sensitivity_level: restricted
+      access_level_in:
+        - all_staff
+        - public
+    severity: high
+    recommendation: >-
+      Restrict source access to authorized roles, enforce least-privilege controls,
+      and confirm business justification with the data owner.
+    enabled: true
+
+  - id: POL-002
+    name: Missing data owner
+    description: >-
+      Flags registered data sources that do not specify a responsible business or
+      technical data owner.
+    condition:
+      scope: source
+      missing_field: owner
+    severity: medium
+    recommendation: >-
+      Assign an accountable data owner in the source registry before expanding
+      source access or downstream usage.
+    enabled: true
+
+  - id: POL-003
+    name: Missing source description
+    description: >-
+      Flags registered data sources lacking a documented description of their
+      dataset contents.
+    condition:
+      scope: source
+      missing_field: description
+    severity: low
+    recommendation: >-
+      Add a concise description of the data source contents and update cadence in
+      the source registry.
+    enabled: true
+
+  - id: POL-004
+    name: Missing business purpose
+    description: >-
+      Flags registered data sources that do not document a lawful or operational
+      business purpose for collecting and retaining the dataset.
+    condition:
+      scope: source
+      missing_field: business_purpose
+    severity: low
+    recommendation: >-
+      Document the approved business purpose and data retention justification in
+      the source registry.
+    enabled: true
+
+  - id: POL-005
+    name: Sensitive data without adequate access restrictions
+    description: >-
+      Flags confidential or restricted columns stored in sources with missing or
+      overly permissive access-level metadata.
+    condition:
+      scope: column
+      sensitivity_level_in:
+        - confidential
+        - restricted
+      access_level_not_in:
+        - restricted
+        - confidential
+        - privileged
+    severity: high
+    recommendation: >-
+      Review and tighten access controls to restrict exposure of confidential or
+      restricted data elements to approved teams only.
+    enabled: true

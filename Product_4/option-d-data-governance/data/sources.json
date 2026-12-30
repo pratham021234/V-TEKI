@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "SRC-001",
+    "source_name": "Customer CRM",
+    "source_type": "CSV",
+    "file_path": "data/customers.csv",
+    "owner": "Customer Operations",
+    "description": "Synthetic customer contact and registration records from the CRM platform.",
+    "access_level": "all_staff",
+    "business_purpose": "Customer relationship management and account communication"
+  },
+  {
+    "source_id": "SRC-002",
+    "source_name": "HR Records",
+    "source_type": "CSV",
+    "file_path": "data/employees.csv",
+    "owner": null,
+    "description": "Synthetic employee directory, compensation, and national identifier records.",
+    "access_level": "all_staff",
+    "business_purpose": "Human resources administration and payroll management"
+  },
+  {
+    "source_id": "SRC-003",
+    "source_name": "E-Commerce Orders",
+    "source_type": "CSV",
+    "file_path": "data/orders.csv",
+    "owner": "Commerce Operations",
+    "description": "Synthetic order transactions, shipping destinations, and payment references.",
+    "access_level": "internal",
+    "business_purpose": "Order fulfillment, billing reconciliation, and support"
+  },
+  {
+    "source_id": "SRC-004",
+    "source_name": "Application Logs",
+    "source_type": "CSV",
+    "file_path": "data/application_logs.csv",
+    "owner": "Platform Engineering",
+    "description": null,
+    "access_level": "internal",
+    "business_purpose": null
+  }
+]

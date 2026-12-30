@@ -1,0 +1,101 @@
+customer_id,customer_name,email_address,phone_number,city,registration_date,field_01
+CUST-1001,Ethan Chen,ethan.chen.1@example.test,+1-646-555-0101,Yogyakarta,2025-12-21,FLAG_X
+CUST-1002,Elena Shah,elena.shah.2@example.test,+1-415-555-0102,Surabaya,2026-07-01,209
+CUST-1003,Ravi Park,ravi.park.3@customers.example.test,+1-303-555-0103,Manila,2026-07-23,A1
+CUST-1004,Liam Nguyen,liam.nguyen.4@example.test,+1-202-555-0104,Bangkok,2025-10-18,TIER_1
+CUST-1005,Ethan Kim,ethan.kim.5@customers.example.test,+1-303-555-0105,Kuala Lumpur,2026-02-10,TIER_2
+CUST-1006,Ethan Turner,ethan.turner.6@example.test,+1-415-555-0106,Yogyakarta,2026-03-08,FLAG_X
+CUST-1007,Daniel Nair,daniel.nair.7@customers.example.test,+1-202-555-0107,Manila,2025-06-12,A1
+CUST-1008,Alex Morgan,alex.morgan.8@customers.example.test,+1-646-555-0108,Bangkok,2026-07-07,B2
+CUST-1009,Nadia Kim,nadia.kim.9@example.test,,Medan,2026-05-23,FLAG_X
+CUST-1010,Priya Lee,priya.lee.10@example.test,+1-415-555-0110,Jakarta,2025-07-18,209
+CUST-1011,Priya Santos,priya.santos.11@example.test,+1-415-555-0111,Singapore,2025-03-12,209
+CUST-1012,Alex Shah,,+1-646-555-0112,Jakarta,2025-01-08,2026-Q4
+CUST-1013,Ravi Morgan,ravi.morgan.13@example.test,+1-415-555-0113,Kuala Lumpur,2026-01-19,
+CUST-1014,Lucas Patel,lucas.patel.14@example.test,+1-415-555-0114,Bangkok,2025-08-07,N/A
+CUST-1015,Hannah Kim,hannah.kim.15@example.test,+1-303-555-0115,Kuala Lumpur,2026-09-21,104
+CUST-1016,Elena Santos,elena.santos.16@customers.example.test,+1-415-555-0116,Singapore,2025-01-29,TIER_1
+CUST-1017,Noah Okafor,noah.okafor.17@example.test,+1-415-555-0117,Surabaya,2026-05-16,104
+CUST-1018,Nadia Kim,nadia.kim.18@customers.example.test,+1-646-555-0118,Kuala Lumpur,2026-06-20,TIER_2
+CUST-1019,Sofia Santos,sofia.santos.19@customers.example.test,+1-646-555-0119,,2026-04-27,FLAG_X
+CUST-1020,Claire Foster,claire.foster.20@example.test,+1-415-555-0120,Jakarta,2025-01-29,209
+CUST-1021,Sofia Lee,sofia.lee.21@example.test,+1-646-555-0121,Bangkok,2025-09-09,N/A
+CUST-1022,Sofia Santos,sofia.santos.22@customers.example.test,+1-303-555-0122,Jakarta,2025-03-02,N/A
+CUST-1023,Hannah Alvarez,hannah.alvarez.23@example.test,+1-415-555-0123,Bandung,2026-10-28,A1
+CUST-1024,Omar Nguyen,omar.nguyen.24@example.test,+1-415-555-0124,Jakarta,2026-10-23,B2
+CUST-1025,Ravi Bennett,elena.shah.2@example.test,+1-202-555-0125,Yogyakarta,2025-11-17,TIER_1
+CUST-1026,Priya Nair,priya.nair.26@example.test,+1-202-555-0126,Yogyakarta,2025-11-18,
+CUST-1027,Priya Das,priya.das.27@example.test,+1-646-555-0127,Surabaya,2025-04-16,N/A
+CUST-1028,Tariq Turner,tariq.turner.28@customers.example.test,+1-415-555-0128,Denpasar,2025-07-05,B2
+CUST-1029,Tariq Park,tariq.park.29@example.test,+1-202-555-0129,Medan,2025-10-06,N/A
+CUST-1030,Mei Okafor,mei.okafor.30@customers.example.test,+1-646-555-0101,Jakarta,2026-09-28,NONE
+CUST-1031,Daniel Nguyen,daniel.nguyen.31@example.test,+1-415-555-0131,Yogyakarta,2025-11-22,TIER_1
+CUST-1032,Noah Santos,noah.santos.32@customers.example.test,+1-202-555-0132,Medan,2026-07-09,209
+CUST-1033,Sofia Park,sofia.park.33@customers.example.test,+1-646-555-0133,Bangkok,2025-02-16,TIER_2
+CUST-1034,Liam Brooks,liam.brooks.34@example.test,+1-303-555-0134,Jakarta,2026-05-30,TIER_2
+CUST-1035,Samira Patel,samira.patel.35@example.test,+1-202-555-0135,Singapore,2025-07-03,2026-Q4
+CUST-1036,Tariq Santos,tariq.santos.36@example.test,+1-202-555-0136,Bandung,2026-01-07,2026-Q4
+CUST-1037,Priya Rivera,,+1-303-555-0137,Bandung,2025-09-24,FLAG_X
+CUST-1038,Hannah Lee,hannah.lee.38@customers.example.test,+1-202-555-0138,Medan,2025-05-31,A1
+CUST-1039,Omar Keller,omar.keller.39@customers.example.test,+1-646-555-0139,Denpasar,2025-07-01,
+CUST-1040,Nadia Lee,nadia.lee.40@example.test,+1-303-555-0140,Kuala Lumpur,2025-11-08,B2
+CUST-1041,Ravi Brooks,ravi.brooks.41@customers.example.test,,Jakarta,2026-01-28,B2
+CUST-1042,Marcus Chen,marcus.chen.42@example.test,+1-202-555-0142,Surabaya,2026-05-07,NONE
+CUST-1043,Daniel Haddad,daniel.haddad.43@customers.example.test,+1-415-555-0143,Yogyakarta,2025-02-05,B2
+CUST-1044,Nadia Bennett,nadia.bennett.44@example.test,+1-415-555-0144,Yogyakarta,2025-02-09,104
+CUST-1045,Liam Bennett,liam.bennett.45@customers.example.test,+1-202-555-0145,Kuala Lumpur,2026-09-09,2026-Q4
+CUST-1046,Jordan Das,jordan.das.46@customers.example.test,+1-202-555-0146,Bandung,2025-01-25,A1
+CUST-1047,Elena Lee,elena.lee.47@example.test,+1-303-555-0147,Yogyakarta,2025-03-14,N/A
+CUST-1048,Alex Chen,ethan.chen.1@example.test,+1-415-555-0148,Medan,2026-08-26,FLAG_X
+CUST-1049,Maya Alvarez,maya.alvarez.49@customers.example.test,+1-646-555-0149,Medan,2025-05-08,N/A
+CUST-1050,Elena Park,elena.park.50@customers.example.test,+1-646-555-0150,Kuala Lumpur,2026-10-27,A1
+CUST-1051,Liam Morgan,liam.morgan.51@customers.example.test,+1-303-555-0151,Yogyakarta,2025-12-20,TIER_1
+CUST-1052,Noah Brooks,noah.brooks.52@customers.example.test,+1-303-555-0152,Jakarta,2026-05-04,
+CUST-1053,Lucas Das,lucas.das.53@customers.example.test,+1-646-555-0153,Kuala Lumpur,2025-03-06,209
+CUST-1054,Hannah Rivera,hannah.rivera.54@example.test,+1-303-555-0154,Medan,2026-01-20,2026-Q4
+CUST-1055,Noah Lee,noah.lee.55@customers.example.test,+1-202-555-0155,,2025-01-31,TIER_1
+CUST-1056,Elena Santos,elena.santos.56@example.test,+1-202-555-0156,Denpasar,2026-07-14,TIER_1
+CUST-1057,Omar Das,omar.das.57@example.test,+1-646-555-0157,Bangkok,2026-04-24,N/A
+CUST-1058,Jordan Nguyen,jordan.nguyen.58@example.test,+1-646-555-0158,Singapore,2026-10-30,TIER_1
+CUST-1059,Tariq Turner,tariq.turner.59@customers.example.test,+1-415-555-0159,Jakarta,2026-07-27,104
+CUST-1060,Noah Alvarez,noah.alvarez.60@customers.example.test,+1-415-555-0160,Manila,2026-06-29,FLAG_X
+CUST-1061,Lucas Nguyen,lucas.nguyen.61@example.test,+1-303-555-0161,Kuala Lumpur,2026-02-06,N/A
+CUST-1062,Omar Park,omar.park.62@example.test,+1-202-555-0162,Bandung,2026-10-29,104
+CUST-1063,Daniel Alvarez,,+1-646-555-0163,Denpasar,2026-08-01,209
+CUST-1064,Claire Chen,claire.chen.64@example.test,+1-303-555-0105,Denpasar,2026-04-04,A1
+CUST-1065,Priya Turner,priya.turner.65@example.test,+1-646-555-0165,Bandung,2025-09-05,
+CUST-1066,Mei Turner,mei.turner.66@customers.example.test,+1-415-555-0166,Bandung,2026-07-14,TIER_2
+CUST-1067,Tariq Lee,tariq.lee.67@customers.example.test,+1-415-555-0167,Surabaya,2026-05-01,TIER_2
+CUST-1068,Sofia Shah,sofia.shah.68@customers.example.test,+1-303-555-0168,Bangkok,2025-06-01,209
+CUST-1069,Omar Alvarez,omar.alvarez.69@example.test,,Manila,2026-06-18,A1
+CUST-1070,Hannah Okafor,hannah.okafor.70@customers.example.test,+1-646-555-0170,Singapore,2026-03-16,N/A
+CUST-1071,Marcus Foster,marcus.foster.71@example.test,+1-646-555-0171,Manila,2026-08-26,N/A
+CUST-1072,Jordan Foster,ethan.chen.1@example.test,+1-303-555-0172,Denpasar,2026-01-21,209
+CUST-1073,Marcus Das,marcus.das.73@example.test,+1-415-555-0173,Manila,2026-03-06,B2
+CUST-1074,Mei Nguyen,mei.nguyen.74@example.test,+1-646-555-0174,Surabaya,2026-05-15,209
+CUST-1075,Marcus Haddad,marcus.haddad.75@customers.example.test,+1-303-555-0175,Singapore,2025-08-10,N/A
+CUST-1076,Alex Lee,alex.lee.76@customers.example.test,+1-415-555-0176,Kuala Lumpur,2025-04-30,209
+CUST-1077,Samira Foster,samira.foster.77@customers.example.test,+1-303-555-0177,Yogyakarta,2025-06-16,TIER_1
+CUST-1078,Alex Park,alex.park.78@example.test,+1-415-555-0178,Bangkok,2025-03-27,
+CUST-1079,Mei Shah,mei.shah.79@example.test,+1-303-555-0179,Medan,2025-03-17,FLAG_X
+CUST-1080,Claire Brooks,claire.brooks.80@example.test,+1-646-555-0180,Bandung,2025-09-02,TIER_2
+CUST-1081,Ethan Haddad,ethan.haddad.81@example.test,+1-415-555-0181,,2026-03-24,N/A
+CUST-1082,Omar Morgan,omar.morgan.82@customers.example.test,+1-303-555-0182,Bangkok,2026-08-30,B2
+CUST-1083,Sofia Nguyen,sofia.nguyen.83@example.test,+1-303-555-0183,Surabaya,2026-04-10,104
+CUST-1084,Daniel Shah,daniel.shah.84@customers.example.test,+1-415-555-0184,Bandung,2026-02-27,TIER_1
+CUST-1085,Mei Okafor,mei.okafor.85@example.test,+1-415-555-0102,Manila,2026-09-08,N/A
+CUST-1086,Jordan Patel,jordan.patel.86@example.test,+1-202-555-0186,Bandung,2026-02-04,209
+CUST-1087,Maya Patel,maya.patel.87@example.test,+1-415-555-0187,Manila,2025-02-05,FLAG_X
+CUST-1088,Lucas Foster,,+1-646-555-0188,Bangkok,2025-01-26,TIER_2
+CUST-1089,Hannah Shah,hannah.shah.89@example.test,+1-415-555-0189,Bangkok,2025-01-04,TIER_1
+CUST-1090,Lucas Bennett,lucas.bennett.90@customers.example.test,+1-303-555-0190,Bangkok,2025-02-02,B2
+CUST-1091,Priya Foster,elena.shah.2@example.test,+1-415-555-0191,Denpasar,2026-01-22,
+CUST-1092,Claire Chen,claire.chen.92@example.test,+1-303-555-0192,Denpasar,2025-03-21,N/A
+CUST-1093,Samira Nair,samira.nair.93@customers.example.test,+1-646-555-0193,Bandung,2025-11-18,TIER_1
+CUST-1094,Lucas Nair,lucas.nair.94@customers.example.test,+1-415-555-0194,Jakarta,2026-11-02,B2
+CUST-1095,Ravi Nguyen,ravi.nguyen.95@example.test,,Jakarta,2026-07-08,209
+CUST-1096,Maya Patel,maya.patel.96@example.test,+1-303-555-0196,Manila,2025-12-02,104
+CUST-1097,Marcus Lee,marcus.lee.97@example.test,+1-202-555-0197,Medan,2025-08-11,B2
+CUST-1098,Noah Brooks,noah.brooks.98@customers.example.test,+1-202-555-0198,Medan,2026-01-14,FLAG_X
+CUST-1099,Sofia Turner,sofia.turner.99@customers.example.test,,Bandung,2025-01-01,N/A
+CUST-1100,Tariq Park,tariq.park.100@example.test,+1-415-555-0100,Bangkok,2026-07-19,NONE

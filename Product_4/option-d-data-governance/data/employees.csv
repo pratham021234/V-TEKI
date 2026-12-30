@@ -1,0 +1,101 @@
+employee_id,employee_name,work_email,national_id,salary,department,employment_status
+EMP-0001,Tariq Lee,tariq.lee.1@corp.example.test,9900202601010001,17000000,Logistics,ACTIVE
+EMP-0002,Samira Rivera,samira.rivera.2@corp.example.test,9900202601010002,22000000,Human Resources,PROBATION
+EMP-0003,Hannah Lee,hannah.lee.3@corp.example.test,9900202601010003,14000000,Logistics,ACTIVE
+EMP-0004,Sofia Patel,sofia.patel.4@corp.example.test,9900202601010004,10000000,Human Resources,ACTIVE
+EMP-0005,Jordan Lee,jordan.lee.5@corp.example.test,9900202601010005,29000000,Finance,ACTIVE
+EMP-0006,Jordan Park,jordan.park.6@corp.example.test,9900202601010006,7000000,Customer Operations,ACTIVE
+EMP-0007,Hannah Chen,hannah.chen.7@corp.example.test,9900202601010007,10000000,Product,ACTIVE
+EMP-0008,Sofia Nair,sofia.nair.8@corp.example.test,9900202601010008,10000000,Legal,ACTIVE
+EMP-0009,Ethan Keller,ethan.keller.9@corp.example.test,9900202601010009,27000000,Human Resources,PROBATION
+EMP-0010,Noah Santos,noah.santos.10@corp.example.test,9900202601010010,25000000,Legal,PROBATION
+EMP-0011,Tariq Lee,tariq.lee.11@corp.example.test,9900202601010011,12000000,Customer Operations,PROBATION
+EMP-0012,Sofia Santos,sofia.santos.12@corp.example.test,9900202601010012,11000000,Engineering,ACTIVE
+EMP-0013,Daniel Okafor,daniel.okafor.13@corp.example.test,9900202601010013,13000000,Security,ON_LEAVE
+EMP-0014,Jordan Bennett,jordan.bennett.14@corp.example.test,,29000000,Legal,ACTIVE
+EMP-0015,Noah Shah,noah.shah.15@corp.example.test,9900202601010015,7000000,Legal,ACTIVE
+EMP-0016,Ravi Santos,ravi.santos.16@corp.example.test,9900202601010016,13000000,Legal,ACTIVE
+EMP-0017,Omar Shah,omar.shah.17@corp.example.test,9900202601010017,20000000,Finance,ACTIVE
+EMP-0018,Tariq Nair,tariq.nair.18@corp.example.test,9900202601010018,16000000,Legal,PROBATION
+EMP-0019,Ethan Rivera,ethan.rivera.19@corp.example.test,9900202601010019,24000000,Logistics,PROBATION
+EMP-0020,Claire Haddad,claire.haddad.20@corp.example.test,9900202601010020,9000000,Customer Operations,PROBATION
+EMP-0021,Lucas Das,lucas.das.21@corp.example.test,9900202601010021,8000000,Product,PROBATION
+EMP-0022,Sofia Brooks,sofia.brooks.22@corp.example.test,9900202601010022,,Legal,ON_LEAVE
+EMP-0023,Daniel Turner,daniel.turner.23@corp.example.test,9900202601010023,9000000,Product,PROBATION
+EMP-0024,Tariq Lee,tariq.lee.24@corp.example.test,9900202601010024,21000000,Security,ACTIVE
+EMP-0025,Lucas Bennett,lucas.bennett.25@corp.example.test,9900202601010025,27000000,Logistics,ON_LEAVE
+EMP-0026,Lucas Okafor,lucas.okafor.26@corp.example.test,9900202601010026,26000000,Human Resources,ACTIVE
+EMP-0027,Jordan Brooks,jordan.brooks.27@corp.example.test,9900202601010027,15000000,Customer Operations,ON_LEAVE
+EMP-0028,Tariq Das,tariq.das.28@corp.example.test,9900202601010028,10000000,Customer Operations,ACTIVE
+EMP-0029,Alex Chen,alex.chen.29@corp.example.test,9900202601010029,29000000,Product,ACTIVE
+EMP-0030,Samira Shah,samira.shah.30@corp.example.test,9900202601010030,15000000,Logistics,ON_LEAVE
+EMP-0031,Maya Rivera,maya.rivera.31@corp.example.test,9900202601010031,31000000,Logistics,ACTIVE
+EMP-0032,Elena Haddad,elena.haddad.32@corp.example.test,9900202601010032,7000000,Security,ON_LEAVE
+EMP-0033,Lucas Park,,9900202601010033,14000000,Customer Operations,ACTIVE
+EMP-0034,Ravi Haddad,ravi.haddad.34@corp.example.test,9900202601010034,9000000,Logistics,ACTIVE
+EMP-0035,Tariq Keller,tariq.keller.35@corp.example.test,9900202601010035,31000000,Finance,ACTIVE
+EMP-0036,Jordan Rivera,jordan.rivera.36@corp.example.test,9900202601010036,10000000,Human Resources,ACTIVE
+EMP-0037,Tariq Okafor,tariq.okafor.37@corp.example.test,9900202601010037,20000000,Product,ON_LEAVE
+EMP-0038,Mei Das,mei.das.38@corp.example.test,9900202601010038,30000000,Human Resources,ACTIVE
+EMP-0039,Elena Nguyen,elena.nguyen.39@corp.example.test,9900202601010039,28000000,Logistics,ACTIVE
+EMP-0040,Jordan Shah,jordan.shah.40@corp.example.test,9900202601010040,31000000,Security,ON_LEAVE
+EMP-0041,Lucas Shah,lucas.shah.41@corp.example.test,9900202601010041,15000000,Product,ACTIVE
+EMP-0042,Liam Lee,liam.lee.42@corp.example.test,9900202601010042,27000000,Human Resources,ACTIVE
+EMP-0043,Elena Brooks,elena.brooks.43@corp.example.test,9900202601010043,17000000,Security,PROBATION
+EMP-0044,Liam Kim,liam.kim.44@corp.example.test,9900202601010044,32000000,Human Resources,ACTIVE
+EMP-0045,Claire Chen,claire.chen.45@corp.example.test,9900202601010045,29000000,Customer Operations,ACTIVE
+EMP-0046,Noah Alvarez,noah.alvarez.46@corp.example.test,9900202601010046,26000000,Finance,PROBATION
+EMP-0047,Jordan Chen,jordan.chen.47@corp.example.test,9900202601010047,20000000,Human Resources,ACTIVE
+EMP-0048,Tariq Morgan,tariq.morgan.48@corp.example.test,9900202601010048,32000000,Logistics,ACTIVE
+EMP-0049,Daniel Bennett,daniel.bennett.49@corp.example.test,9900202601010049,32000000,Product,ACTIVE
+EMP-0050,Priya Bennett,priya.bennett.50@corp.example.test,9900202601010050,11000000,Human Resources,ACTIVE
+EMP-0051,Priya Nair,priya.nair.51@corp.example.test,9900202601010051,23000000,Product,ON_LEAVE
+EMP-0052,Sofia Turner,sofia.turner.52@corp.example.test,,7000000,Security,ACTIVE
+EMP-0053,Daniel Lee,daniel.lee.53@corp.example.test,9900202601010053,19000000,Legal,ACTIVE
+EMP-0054,Noah Haddad,noah.haddad.54@corp.example.test,9900202601010054,29000000,Legal,PROBATION
+EMP-0055,Jordan Nguyen,jordan.nguyen.55@corp.example.test,9900202601010055,9000000,Finance,PROBATION
+EMP-0056,Daniel Keller,daniel.keller.56@corp.example.test,9900202601010056,14000000,Product,ON_LEAVE
+EMP-0057,Alex Lee,alex.lee.57@corp.example.test,9900202601010057,30000000,Customer Operations,ON_LEAVE
+EMP-0058,Samira Chen,samira.chen.58@corp.example.test,9900202601010058,27000000,Human Resources,ACTIVE
+EMP-0059,Priya Keller,priya.keller.59@corp.example.test,9900202601010059,25000000,Human Resources,ACTIVE
+EMP-0060,Sofia Chen,sofia.chen.60@corp.example.test,9900202601010060,22000000,Customer Operations,PROBATION
+EMP-0061,Ethan Chen,ethan.chen.61@corp.example.test,9900202601010061,27000000,Engineering,ACTIVE
+EMP-0062,Alex Park,alex.park.62@corp.example.test,9900202601010062,10000000,Security,ACTIVE
+EMP-0063,Omar Haddad,omar.haddad.63@corp.example.test,9900202601010063,18000000,Engineering,ACTIVE
+EMP-0064,Elena Okafor,elena.okafor.64@corp.example.test,9900202601010064,27000000,Logistics,ON_LEAVE
+EMP-0065,Ravi Foster,ravi.foster.65@corp.example.test,9900202601010065,14000000,Logistics,ON_LEAVE
+EMP-0066,Mei Shah,mei.shah.66@corp.example.test,9900202601010066,,Security,ON_LEAVE
+EMP-0067,Tariq Kim,tariq.kim.67@corp.example.test,9900202601010067,10000000,Legal,PROBATION
+EMP-0068,Sofia Foster,sofia.foster.68@corp.example.test,9900202601010068,7000000,Customer Operations,PROBATION
+EMP-0069,Elena Das,elena.das.69@corp.example.test,9900202601010069,10000000,Engineering,ACTIVE
+EMP-0070,Priya Rivera,priya.rivera.70@corp.example.test,9900202601010070,18000000,Product,ON_LEAVE
+EMP-0071,Priya Lee,priya.lee.71@corp.example.test,9900202601010071,31000000,Human Resources,PROBATION
+EMP-0072,Elena Shah,elena.shah.72@corp.example.test,9900202601010072,22000000,Finance,ACTIVE
+EMP-0073,Ethan Brooks,ethan.brooks.73@corp.example.test,9900202601010073,22000000,Human Resources,ACTIVE
+EMP-0074,Priya Foster,priya.foster.74@corp.example.test,9900202601010074,25000000,Human Resources,ACTIVE
+EMP-0075,Sofia Turner,sofia.turner.75@corp.example.test,9900202601010075,7000000,Finance,ACTIVE
+EMP-0076,Priya Nair,priya.nair.76@corp.example.test,9900202601010076,31000000,Logistics,ACTIVE
+EMP-0077,Mei Nguyen,,9900202601010077,12000000,Engineering,ACTIVE
+EMP-0078,Mei Haddad,mei.haddad.78@corp.example.test,9900202601010078,29000000,Security,ON_LEAVE
+EMP-0079,Samira Park,samira.park.79@corp.example.test,9900202601010079,14000000,Product,ACTIVE
+EMP-0080,Jordan Kim,jordan.kim.80@corp.example.test,9900202601010080,24000000,Engineering,ACTIVE
+EMP-0081,Maya Das,maya.das.81@corp.example.test,9900202601010081,10000000,Product,ACTIVE
+EMP-0082,Daniel Foster,daniel.foster.82@corp.example.test,9900202601010082,19000000,Human Resources,ACTIVE
+EMP-0083,Jordan Haddad,jordan.haddad.83@corp.example.test,9900202601010083,29000000,Product,ACTIVE
+EMP-0084,Noah Shah,noah.shah.84@corp.example.test,9900202601010084,25000000,Product,ACTIVE
+EMP-0085,Noah Okafor,noah.okafor.85@corp.example.test,9900202601010085,24000000,Customer Operations,ACTIVE
+EMP-0086,Sofia Nair,sofia.nair.86@corp.example.test,9900202601010086,26000000,Logistics,PROBATION
+EMP-0087,Lucas Santos,lucas.santos.87@corp.example.test,,22000000,Legal,ACTIVE
+EMP-0088,Mei Keller,mei.keller.88@corp.example.test,9900202601010088,31000000,Human Resources,ACTIVE
+EMP-0089,Liam Nguyen,liam.nguyen.89@corp.example.test,9900202601010089,26000000,Human Resources,ON_LEAVE
+EMP-0090,Noah Turner,noah.turner.90@corp.example.test,9900202601010090,24000000,Engineering,ACTIVE
+EMP-0091,Jordan Bennett,jordan.bennett.91@corp.example.test,9900202601010091,14000000,Engineering,PROBATION
+EMP-0092,Elena Keller,elena.keller.92@corp.example.test,9900202601010092,10000000,Logistics,ACTIVE
+EMP-0093,Priya Santos,priya.santos.93@corp.example.test,9900202601010093,30000000,Finance,PROBATION
+EMP-0094,Hannah Morgan,hannah.morgan.94@corp.example.test,9900202601010094,15000000,Logistics,ON_LEAVE
+EMP-0095,Mei Okafor,mei.okafor.95@corp.example.test,9900202601010095,19000000,Finance,PROBATION
+EMP-0096,Samira Turner,samira.turner.96@corp.example.test,9900202601010096,30000000,Security,ACTIVE
+EMP-0097,Alex Brooks,alex.brooks.97@corp.example.test,9900202601010097,17000000,Logistics,ON_LEAVE
+EMP-0098,Jordan Brooks,jordan.brooks.98@corp.example.test,9900202601010098,22000000,Security,ON_LEAVE
+EMP-0099,Maya Keller,maya.keller.99@corp.example.test,9900202601010099,30000000,Engineering,ACTIVE
+EMP-0100,Priya Rivera,priya.rivera.100@corp.example.test,9900202601010100,8000000,Customer Operations,ON_LEAVE
