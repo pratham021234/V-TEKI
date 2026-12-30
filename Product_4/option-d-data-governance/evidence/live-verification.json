@@ -1,0 +1,123 @@
+{
+  "project": "DataSentinel (Option D)",
+  "verified_at_utc": "2026-12-30T07:09:25.049284+00:00",
+  "python": "3.11.6 (tags/v3.11.6:8b6ee5b, Oct  2 2023, 14:57:12) [MSC v.1935 64 bit (AMD64)]",
+  "readonly_persisted_db_check": {
+    "base_url": "http://127.0.0.1:8014",
+    "health": {
+      "status": "ok",
+      "service": "DataSentinel",
+      "version": "0.1.0",
+      "environment": "development",
+      "timestamp": "2026-12-30T07:09:29.365563+00:00",
+      "database": {
+        "connected": true,
+        "dialect": "sqlite",
+        "tables_count": 10,
+        "foreign_keys_enabled": true,
+        "error": null
+      }
+    },
+    "openapi_path_count": 24,
+    "sources_count": 4,
+    "source_ids": [
+      "SRC-001",
+      "SRC-002",
+      "SRC-003",
+      "SRC-004"
+    ],
+    "analytics_summary": {
+      "inventory": {
+        "total_sources": 4,
+        "total_discovered_columns": 27,
+        "total_completed_scans": 4,
+        "total_active_classifications": 27
+      },
+      "sensitivity_overview": {
+        "PUBLIC": 0,
+        "INTERNAL": 15,
+        "CONFIDENTIAL": 7,
+        "RESTRICTED": 1,
+        "REVIEW_REQUIRED": 4
+      },
+      "findings_total_active": 11,
+      "remediations": {
+        "total_remediations": 2,
+        "open": 0,
+        "in_progress": 1,
+        "completed": 1,
+        "cancelled": 0,
+        "overdue": 0
+      },
+      "governance_health": {
+        "metadata_completeness_ratio": 0.75,
+        "classification_review_backlog_ratio": 0.1481,
+        "open_high_severity_findings": 8,
+        "remediation_completion_ratio": 0.5
+      }
+    },
+    "findings_count": 11,
+    "audit_events_count": 39,
+    "audit_post_status": 405
+  },
+  "isolated_e2e_workflow": {
+    "health_status": "ok",
+    "sources_processed": [
+      {
+        "source_id": "SRC-001",
+        "source_name": "Customer CRM",
+        "rows": 100,
+        "columns": 7,
+        "review_required": 1
+      },
+      {
+        "source_id": "SRC-002",
+        "source_name": "HR Records",
+        "rows": 100,
+        "columns": 7,
+        "review_required": 0
+      },
+      {
+        "source_id": "SRC-003",
+        "source_name": "E-Commerce Orders",
+        "rows": 100,
+        "columns": 7,
+        "review_required": 0
+      },
+      {
+        "source_id": "SRC-004",
+        "source_name": "Application Logs",
+        "rows": 100,
+        "columns": 6,
+        "review_required": 3
+      }
+    ],
+    "policy_evaluation": {
+      "sources_evaluated": 4,
+      "policies_evaluated": 5,
+      "findings_created": 11,
+      "overlapping_policies_suppressed": 1,
+      "active_findings_count": 11
+    },
+    "signature_classifications": {
+      "national_id": {
+        "type": "NATIONAL_ID",
+        "sensitivity": "RESTRICTED",
+        "confidence": 96.0
+      },
+      "order_number": {
+        "type": "INTERNAL_IDENTIFIER",
+        "sensitivity": "INTERNAL",
+        "confidence": 94.0
+      },
+      "event_details": {
+        "type": "FREE_TEXT_PII",
+        "sensitivity": "REVIEW_REQUIRED",
+        "requires_review": true
+      }
+    },
+    "review_status": "CONFIRMED",
+    "remediation_final_status": "COMPLETED",
+    "audit_events_generated": 31
+  }
+}

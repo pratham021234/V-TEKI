@@ -11,7 +11,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-FK%20%2B%20WAL-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.2%2B-150458?style=flat-square&logo=pandas&logoColor=white)
 ![Pydantic v2](https://img.shields.io/badge/Pydantic-v2-E92063?style=flat-square&logo=pydantic&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-50%20passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-55%20passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 
 > **Project Status:** Assessment Prototype (V-TEKI_AI Solution Engineer Assessment 2027 — Product 4, Option D). Not a production-hardened deployment or legal compliance certification system.  
 > **Data Notice:** All datasets included in this repository are **100% synthetic and fictional** (generated deterministically with seed `202704`). No real personal data is used or stored.
@@ -580,7 +580,7 @@ stateDiagram-v2
 - **Sanitized validation errors:** FastAPI `RequestValidationError` handlers strip raw input values so request payloads are never echoed back in `422` responses.
 - **Database integrity:** SQLite enables `PRAGMA foreign_keys = ON`, `busy_timeout = 5000`, and `journal_mode = WAL` on every connection.
 - **Frontend isolation & XSS safety:** A static audit confirmed `dashboard/` has zero references to `sqlite3`, `sqlalchemy`, `read_csv`, or `open()`. All dynamic values placed in custom HTML blocks are escaped with `html.escape()`.
-- **Read-only audit trail & source files:** Audit endpoints allow `GET` only (`405` on write methods), and remediation workflows never modify source CSV files.
+- **Read-only & append-only audit trail & source files:** Audit endpoints allow `GET` only (`405` on `POST`/`PUT`/`PATCH`/`DELETE`), SQLAlchemy `before_update`/`before_delete` listeners reject ORM mutations on `AuditLog`, and remediation workflows never modify source CSV files.
 
 ### Security Limitations
 - **No authentication or authorization** is implemented in this prototype.
@@ -600,10 +600,10 @@ Run the full automated test suite:
 
 ### Verified Test Suite Result
 
-**50 passed, 0 failed, 1 warning** (`9.22s` on Python `3.11.6`, Windows 11).  
+**55 passed, 0 failed, 1 warning** (`16.65s` on Python `3.11.6`, Windows 11 — verbatim log in [`evidence/pytest-results.txt`](evidence/pytest-results.txt)).  
 *(The single warning is a third-party `StarletteDeprecationWarning` noting `starlette.testclient` prefers `httpx2` over `httpx`.)*
 
-### Test Coverage Map (`tests/`)
+### Test Coverage Map (`tests/` — 12 Modules)
 
 | Test Module | Coverage |
 | --- | --- |
@@ -618,11 +618,12 @@ Run the full automated test suite:
 | `test_policy_engine.py` | YAML validation errors, disabled policy skipping, `POL-001`–`POL-005` evaluation, overlap suppression, honest missing-access wording, auto-resolution |
 | `test_reviews_remediations_analytics.py` | Review decisions/history/FP suppression, remediation transitions/completion notes/CSV immutability, live analytics accuracy, PII leakage sweep |
 | `test_audit_and_dashboard.py` | Read-only `/api/audit-logs`, dashboard config fallback, `APIError` safety, end-to-end API client route/filter verification, formatting helpers & page imports |
+| `test_security_and_privacy.py` | Full-pipeline zero raw-sample persistence scan (raw SQLite bytes, all table rows, API payloads, debug logs including embedded log emails), 422 PII-echo prevention, ORM `AuditLog` append-only enforcement + HTTP `405`, directory/null-byte path rejection, and root `SensitiveDataFilter` attachment |
 
 ### Additional Verification Status
-- **Live HTTP health & OpenAPI:** Verified HTTP `200` on `/health`, `/docs`, `/openapi.json` (24 paths), Streamlit `/_stcore/health`, and Streamlit `/`.
+- **Live HTTP health, OpenAPI & E2E workflow:** Verified HTTP `200` on `/health`, `/docs`, `/openapi.json` (24 paths), and a full isolated end-to-end register → scan → classify → evaluate → review → remediate workflow — saved in [`evidence/live-verification.json`](evidence/live-verification.json) and indexed in [`evidence/README.md`](evidence/README.md).
 - **Streamlit `AppTest` live render check:** Executed all 8 dashboard pages against the live FastAPI backend on `:8004` with `0` exceptions, `0` errors, and `0` warnings, including interactive filter checks across `Data Classification`, `Governance Findings`, `Remediation`, and `Audit History`.
-- **Interactive Chrome visual QA & screenshots:** **Blocked** on the test host because Chrome DevTools remote debugging was not enabled (`DevToolsActivePort` not found). No screenshots are committed or claimed in this repository.
+- **Interactive headless Edge CDP visual QA & screenshots:** **PASS** — all 8/8 live dashboard pages captured at `1440×960` against FastAPI (`:8024`) into [`evidence/screenshots/`](evidence/screenshots/) (`114KB–176KB` each); `01-governance-overview.png`, `03-data-classification.png`, `04-governance-findings.png`, and `08-audit-history.png` visually inspected.
 
 ---
 
@@ -688,7 +689,6 @@ All four CSVs are generated deterministically by [scripts/generate_data.py](scri
 - Synthetic CSV datasets only; no live enterprise database or cloud storage connectors.
 - SQLite is intended for single-node local evaluation rather than high-concurrency multi-user deployment.
 - No legal or regulatory compliance certification.
-- Interactive Chrome visual screenshot QA remains pending on a host with remote debugging enabled.
 
 ### Potential Future Enhancements *(not implemented)*
 - Enterprise authentication and RBAC (e.g., OIDC/OAuth2).

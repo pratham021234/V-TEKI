@@ -40,17 +40,17 @@ flowchart LR
 | `app/core/security.py` | `resolve_safe_data_path()` containment/extension checks and SHA-256 fingerprinting | Foundation (implemented) |
 | `app/database/connection.py` | SQLAlchemy 2.x engine, SQLite pragmas (`foreign_keys`, `WAL`, `busy_timeout`), session generator, health probe | Foundation (implemented) |
 | `app/database/init_db.py` | Idempotent schema creation and CLI (`python -m app.database.init_db`) | Foundation (implemented) |
-| `app/models/*` | 10 SQLAlchemy 2.x ORM models covering sources, scans, profiles, classifications, policies, findings, reviews, remediations, and audits | Foundation (implemented) |
-| `app/schemas/*` | Pydantic 2.x validation schemas for API responses, source registry entries, and YAML policies | Foundation (implemented) |
-| `app/services/config_loader.py` | Safe loading and validation of `data/sources.json` and `data/policies.yaml` | Foundation (implemented) |
-| `app/api/health.py` | `GET /health` with live database connectivity, table count, and FK status | Foundation (implemented) |
-| `app/main.py` | FastAPI app factory, startup/shutdown lifespan, sanitized exception handlers | Foundation (implemented) |
-| Source registration & scan services | API endpoints & orchestration for registering sources and running scans | Next phase |
-| Metadata discovery & profiler | In-memory CSV inspection returning safe aggregate statistics | Next phase |
-| PII detector & sensitivity classifier | Multi-signal deterministic classification with uncertainty scoring | Next phase |
-| Policy engine & finding service | Evaluates `data/policies.yaml` rules against sources and classifications | Next phase |
-| Review, remediation & audit services | Human review workflow, state transitions, and append-only audit events | Next phase |
-| Streamlit governance dashboard | Multi-screen UI for overview, registry, profiling, findings review, and audit trail | Final UI phase |
+| `app/models/*` | 10 SQLAlchemy 2.x ORM models covering sources, scans, profiles, classifications, policies, findings, reviews, remediations, and append-only audits | Implemented |
+| `app/schemas/*` | Pydantic 2.x validation schemas for API responses, source registry entries, classifications, governance workflows, and YAML policies | Implemented |
+| `app/services/config_loader.py` | Safe loading and validation of `data/sources.json` and `data/policies.yaml` | Implemented |
+| `app/api/health.py` | `GET /health` with live database connectivity, table count, and FK status | Implemented |
+| `app/main.py` | FastAPI app factory, startup/shutdown lifespan, sanitized exception handlers | Implemented |
+| `app/services/source_registry.py`, `app/services/scan_service.py` | API endpoints & orchestration for registering sources and running scans | Implemented |
+| `app/services/metadata_discovery.py`, `app/services/profiler.py` | In-memory CSV inspection returning safe aggregate statistics | Implemented |
+| `app/services/pii_detector.py`, `app/services/sensitivity_classifier.py`, `app/services/classification_service.py` | Multi-signal deterministic classification with uncertainty scoring | Implemented |
+| `app/services/policy_engine.py`, `app/services/finding_service.py` | Evaluates `data/policies.yaml` rules against sources and classifications | Implemented |
+| `app/services/remediation_service.py`, `app/services/governance_analytics.py`, `app/api/audit.py` | Human review workflow, non-destructive remediation tracking, analytics, and read-only append-only audit events | Implemented |
+| `dashboard/` | 8-page Streamlit governance dashboard (HTTP-only via `DataSentinelAPIClient`) | Implemented |
 
 ## 4. Database Schema Overview
 

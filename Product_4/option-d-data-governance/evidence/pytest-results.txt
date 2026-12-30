@@ -1,0 +1,71 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\V-TEKI\Product_4\option-d-data-governance\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\V-TEKI\Product_4\option-d-data-governance
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/test_app_and_db.py::test_app_startup_and_health_endpoint PASSED    [  1%]
+tests/test_app_and_db.py::test_database_connectivity_and_expected_tables PASSED [  3%]
+tests/test_app_and_db.py::test_sqlite_foreign_key_enforcement PASSED     [  5%]
+tests/test_app_and_db.py::test_duplicate_active_policy_finding_rejected PASSED [  7%]
+tests/test_app_and_db.py::test_sensitive_data_log_filter_redacts_pii_patterns PASSED [  9%]
+tests/test_audit_and_dashboard.py::test_audit_logs_endpoint_filters_readonly_and_privacy_safe PASSED [ 10%]
+tests/test_audit_and_dashboard.py::test_dashboard_config_fallback_and_env_override PASSED [ 12%]
+tests/test_audit_and_dashboard.py::test_api_client_error_handling_safety PASSED [ 14%]
+tests/test_audit_and_dashboard.py::test_api_client_routes_and_filter_params_end_to_end PASSED [ 16%]
+tests/test_audit_and_dashboard.py::test_formatting_helpers_and_dashboard_modules_import_cleanly PASSED [ 18%]
+tests/test_classification_service.py::test_classify_all_four_synthetic_sources_expected_outcomes PASSED [ 20%]
+tests/test_classification_service.py::test_repeat_classification_and_rescan_do_not_duplicate_active_records PASSED [ 21%]
+tests/test_classification_service.py::test_rescan_preserves_reviewed_classification_and_deactivates_removed_column PASSED [ 23%]
+tests/test_classification_service.py::test_missing_source_and_missing_scan_error_handling PASSED [ 25%]
+tests/test_classification_service.py::test_no_raw_pii_leakage_in_classifications_evidence_or_audit PASSED [ 27%]
+tests/test_classification_service.py::test_openapi_includes_classification_routes PASSED [ 29%]
+tests/test_metadata_discovery.py::test_discover_all_columns_and_exact_counts PASSED [ 30%]
+tests/test_metadata_discovery.py::test_repeat_discovery_does_not_duplicate_source_columns PASSED [ 32%]
+tests/test_metadata_discovery.py::test_malformed_empty_encoding_and_duplicate_column_csvs_rejected PASSED [ 34%]
+tests/test_pii_detection.py::test_email_phone_person_name_and_address_detection PASSED [ 36%]
+tests/test_pii_detection.py::test_national_id_vs_order_number_and_ambiguous_16_digit PASSED [ 38%]
+tests/test_pii_detection.py::test_financial_organizational_free_text_and_unknown_rules PASSED [ 40%]
+tests/test_pii_detection.py::test_weak_evidence_does_not_assert_high_confidence_pii PASSED [ 41%]
+tests/test_policy_engine.py::test_yaml_policy_validation_errors PASSED   [ 43%]
+tests/test_policy_engine.py::test_disabled_policies_are_not_evaluated PASSED [ 45%]
+tests/test_policy_engine.py::test_policy_evaluation_across_all_four_sources_and_overlap_suppression PASSED [ 47%]
+tests/test_policy_engine.py::test_missing_access_level_reported_honestly PASSED [ 49%]
+tests/test_profiling.py::test_profile_statistics_and_persistence PASSED  [ 50%]
+tests/test_profiling.py::test_format_shape_classification_is_abstract_and_safe PASSED [ 52%]
+tests/test_profiling.py::test_profile_handles_header_only_empty_dataframe PASSED [ 54%]
+tests/test_reviews_remediations_analytics.py::test_human_review_workflow_history_and_fp_suppression PASSED [ 56%]
+tests/test_reviews_remediations_analytics.py::test_remediation_workflow_validation_and_csv_immutability PASSED [ 58%]
+tests/test_reviews_remediations_analytics.py::test_governance_analytics_and_privacy_safety_and_openapi PASSED [ 60%]
+tests/test_scan_service.py::test_full_scan_flow_for_all_four_synthetic_sources PASSED [ 61%]
+tests/test_scan_service.py::test_repeat_scan_preserves_history_without_duplicate_columns_or_current_profiles PASSED [ 63%]
+tests/test_scan_service.py::test_failed_scan_recorded_safely_without_leaking_raw_csv_values PASSED [ 65%]
+tests/test_scan_service.py::test_unknown_source_and_scan_ids_return_404 PASSED [ 67%]
+tests/test_scan_service.py::test_privacy_leakage_across_apis_and_persisted_profiles PASSED [ 69%]
+tests/test_scan_service.py::test_openapi_exposes_all_expected_routes PASSED [ 70%]
+tests/test_security_and_privacy.py::test_zero_raw_sample_persistence_in_sqlite_db_apis_and_logs PASSED [ 72%]
+tests/test_security_and_privacy.py::test_validation_errors_do_not_echo_sensitive_inputs PASSED [ 74%]
+tests/test_security_and_privacy.py::test_audit_logs_immutable_via_orm_and_readonly_http PASSED [ 76%]
+tests/test_security_and_privacy.py::test_directory_as_file_and_null_byte_path_rejected PASSED [ 78%]
+tests/test_security_and_privacy.py::test_configure_logging_attaches_sensitive_data_filter PASSED [ 80%]
+tests/test_source_registry.py::test_register_valid_csv_source_and_preserve_missing_metadata PASSED [ 81%]
+tests/test_source_registry.py::test_reject_client_supplied_source_id_and_unsupported_source_type PASSED [ 83%]
+tests/test_source_registry.py::test_reject_nonexistent_bad_extension_traversal_and_external_paths PASSED [ 85%]
+tests/test_source_registry.py::test_list_get_update_and_reject_duplicate_registration PASSED [ 87%]
+tests/test_synthetic_data_and_config.py::test_synthetic_data_generation_and_reproducibility PASSED [ 89%]
+tests/test_synthetic_data_and_config.py::test_workspace_datasets_exist_with_required_columns_and_patterns PASSED [ 90%]
+tests/test_synthetic_data_and_config.py::test_no_real_personal_identifiers_in_generated_data PASSED [ 92%]
+tests/test_synthetic_data_and_config.py::test_source_registry_validation_and_missing_metadata_preserved PASSED [ 94%]
+tests/test_synthetic_data_and_config.py::test_policy_yaml_loading_and_required_policies PASSED [ 96%]
+tests/test_synthetic_data_and_config.py::test_reject_paths_outside_approved_data_directory PASSED [ 98%]
+tests/test_synthetic_data_and_config.py::test_source_registry_rejects_path_traversal PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Projects\V-TEKI\Product_4\option-d-data-governance\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 55 passed, 1 warning in 16.65s ========================

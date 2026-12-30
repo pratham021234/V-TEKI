@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Index, String
+from sqlalchemy import JSON, DateTime, ForeignKey, Index, String, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.connection import Base, utc_now
@@ -44,3 +44,15 @@ class AuditLog(Base):
         default=utc_now,
         nullable=False,
     )
+
+
+@event.listens_for(AuditLog, "before_update")
+def _prevent_audit_log_update(_mapper, _connection, _target: AuditLog) -> None:
+    """Enforce append-only semantics on ORM updates."""
+    raise ValueError("AuditLog records are append-only and cannot be updated.")
+
+
+@event.listens_for(AuditLog, "before_delete")
+def _prevent_audit_log_delete(_mapper, _connection, _target: AuditLog) -> None:
+    """Enforce append-only semantics on ORM deletes."""
+    raise ValueError("AuditLog records are append-only and cannot be deleted.")

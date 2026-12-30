@@ -180,11 +180,20 @@ def create_app() -> FastAPI:
         _request: FastAPIRequest,
         exc: RequestValidationError,
     ) -> JSONResponse:
+        # Omit raw input values so untrusted or sensitive payloads are not echoed in 422 responses.
+        sanitized_errors = [
+            {
+                "loc": list(err.get("loc", ())),
+                "msg": str(err.get("msg", "Invalid input.")),
+                "type": str(err.get("type", "validation_error")),
+            }
+            for err in exc.errors()
+        ]
         return _error_response(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             error="validation_error",
             detail="Request payload validation failed.",
-            metadata={"errors": jsonable_encoder(exc.errors())},
+            metadata={"errors": jsonable_encoder(sanitized_errors)},
         )
 
     @application.exception_handler(StarletteHTTPException)

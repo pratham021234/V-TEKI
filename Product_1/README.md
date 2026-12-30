@@ -218,7 +218,7 @@ Full matrix: [`docs/security.md`](docs/security.md).
 3. Isolation Forest metrics reflect **in-sample descriptive ranking** on the `288` training customers (not out-of-sample validation).
 4. SLA uses elapsed calendar hours (UTC) without a regional holiday calendar or pause on `PENDING_INFORMATION`/reopens.
 5. No live payment rails, streaming ingestion, automatic blocking, or binary uploads.
-6. Automated PNG screenshots remain **`PARTIAL`** in this sandbox (`RR-29`; see [`evidence/screenshots/README.md`](evidence/screenshots/README.md)).
+6. Live PNG screenshots captured via headless Edge CDP on `2026-12-30` (`RR-29`: `PASS`; see [`evidence/screenshots/README.md`](evidence/screenshots/README.md)).
 
 Full details: [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md).
 

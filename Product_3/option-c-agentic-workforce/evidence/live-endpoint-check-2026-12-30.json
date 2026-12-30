@@ -1,0 +1,152 @@
+{
+  "verified_at_utc": "2026-12-30T07:09:46.644581+00:00",
+  "services": [
+    {
+      "name": "Option A - RiskRadar",
+      "base_url": "http://127.0.0.1:8011",
+      "health_status_code": 200,
+      "health_body": {
+        "status": "ok",
+        "app_name": "RiskRadar",
+        "version": "1.0.0",
+        "database_connected": true,
+        "counts": {
+          "customers": 300,
+          "devices": 450,
+          "login_events": 3000,
+          "transactions": 2500,
+          "ingestion_runs": 2,
+          "quarantine_records": 131,
+          "risk_snapshots": 1800,
+          "investigations": 0
+        }
+      },
+      "openapi_status_code": 200,
+      "openapi_path_count": 70,
+      "endpoint_checks": [
+        {
+          "path": "/api/v1/risk/methodology",
+          "headers": {},
+          "status_code": 200,
+          "summary": "keys=['anomaly_detection', 'anomaly_model_version', 'feature_version', 'features', 'formula', 'limitations', 'reason_codes', 'risk_bands']"
+        },
+        {
+          "path": "/api/v1/analytics/methodology",
+          "headers": {},
+          "status_code": 200,
+          "summary": "keys=['anomaly_detection', 'anomaly_model_version', 'feature_version', 'features', 'formula', 'high_value_threshold_version', 'limitations', 'reason_codes']"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Option B - RegIntel",
+      "base_url": "http://127.0.0.1:8012",
+      "health_status_code": 200,
+      "health_body": {
+        "status": "ok",
+        "app_name": "RegIntel",
+        "environment": "development",
+        "fts5_available": true,
+        "database_connected": true
+      },
+      "openapi_status_code": 200,
+      "openapi_path_count": 15,
+      "endpoint_checks": [
+        {
+          "path": "/api/v1/users/demo",
+          "headers": {},
+          "status_code": 200,
+          "summary": "list(len=3)"
+        },
+        {
+          "path": "/api/v1/documents",
+          "headers": {
+            "X-Demo-User-Id": "USER-001"
+          },
+          "status_code": 200,
+          "summary": "items(len=2, total=2)"
+        },
+        {
+          "path": "/api/v1/documents",
+          "headers": {
+            "X-Demo-User-Id": "USER-002"
+          },
+          "status_code": 200,
+          "summary": "items(len=4, total=4)"
+        },
+        {
+          "path": "/api/v1/documents",
+          "headers": {
+            "X-Demo-User-Id": "USER-003"
+          },
+          "status_code": 200,
+          "summary": "items(len=5, total=5)"
+        },
+        {
+          "path": "/api/v1/documents/DOC-005",
+          "headers": {
+            "X-Demo-User-Id": "USER-001"
+          },
+          "status_code": 404,
+          "summary": "keys=['detail']"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Option C - WorkFlowGuard",
+      "base_url": "http://127.0.0.1:8013",
+      "health_status_code": 200,
+      "health_body": {
+        "application": "WorkFlowGuard",
+        "application_status": "up",
+        "status": "ok",
+        "environment": "development",
+        "version": "0.1.0",
+        "timestamp": "2026-12-30T07:10:44.131405Z",
+        "database": {
+          "connected": true,
+          "dialect": "sqlite",
+          "tables_count": 7,
+          "error": null
+        }
+      },
+      "openapi_status_code": 200,
+      "openapi_path_count": 22,
+      "endpoint_checks": [
+        {
+          "path": "/api/requests",
+          "headers": {},
+          "status_code": 200,
+          "summary": "items(len=10, total=10)"
+        },
+        {
+          "path": "/api/analytics/overview",
+          "headers": {
+            "X-Employee-Id": "EMP-005"
+          },
+          "status_code": 200,
+          "summary": "keys=['approval_rate', 'approved_count', 'average_execution_duration_ms', 'completed_execution_count', 'currently_executing_count', 'denominators', 'execution_failure_rate', 'execution_success_rate']"
+        },
+        {
+          "path": "/api/approvals/my-pending",
+          "headers": {
+            "X-Employee-Id": "EMP-005"
+          },
+          "status_code": 200,
+          "summary": "items(len=2, total=2)"
+        },
+        {
+          "path": "/api/audit/events",
+          "headers": {
+            "X-Employee-Id": "EMP-005"
+          },
+          "status_code": 200,
+          "summary": "items(len=20, total=112)"
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}
